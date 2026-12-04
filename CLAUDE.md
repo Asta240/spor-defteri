@@ -10,6 +10,13 @@ Yasin'in kişisel kalori/su/antrenman takip sitesi. Sınav Haftası Asistanı (r
 - Her değişikliği test et (headless Chrome + sahte API), sonra commit ve **doğrudan main'e push et** (önizleme dalı YOK, Yasin istemiyor). Site Vercel'de (main'den otomatik yayın; TR'de VPN gerekir, Yasin için sorun değil).
 - **Sınav Asistanı (ayrı repo) bu kurala dahil değil:** orada sadece `onizleme` dalına at, Yasin açıkça "Sınav Asistanı'nı yayınla" demeden main'e asla push etme.
 
+## Sohbet düzeni (hak tasarrufu)
+- Yasin her işe **yeni sohbet** açar; başlangıç metni "Sohbet Başlatıcı" sayfasından gelir (https://claude.ai/artifact/496TrRXXLFD4CyT7qdwRwh, kenar çubuğunda sabitli). Bu notu + aşağıdaki "Son durum"u okuyup başla. `index.html` çok büyük: tamamını okuma, `grep -n` ile gereken yeri bul.
+- Yasin **"bitti"** deyince: "Son durum"u güncelle (kalıcı bilgiyi "Yapı" ya da ilgili bölüme taşı; yarım kalan/sıradaki işler en fazla 5 kısa madde; eskiyen maddeleri sil, notu şişirme), commit et ve main'e push et. Cevap tek satır: "Kaydedildi, yeni sohbete geçebilirsin."
+
+## Son durum
+- Yarım kalan iş yok.
+
 ## Yapı
 - `index.html` tek dosya. Sol üstte ☰ menü (`#drawer`, `openDrawer/closeDrawer`), sayfalar `VIEWS` + `setTab(key)`: ozet (Günün özeti, ana sayfa: halkalar + sıradaki antrenman `renderHomeWo()` + Hedefler), yemek, su, hareket (bu dördü tarihli, ortak `#datebar`, hepsini `renderDay()` çizer), cards (`renderCards`, antrenman modu `renderSession`), lib (`renderLib`, detay `showEx`), prog (`renderProg`, `drawLift`).
 - Ana sayfa özet kartında Gün | Hafta seçici (`sumMode`, localStorage `sd-sum`). Hafta = seçili günün Pazartesi–Pazar haftası (`renderWeekSum()`): halkalar günlük ortalama (sadece kayıtlı günler), toplam açık, antrenman günü, kilo değişimi, 7 günlük kalori çubukları. Halkalar tıklanınca sayfa açar (gün: kalori/protein → yemek, su → su; hafta → ilerleme).
