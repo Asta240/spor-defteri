@@ -901,6 +901,50 @@
     body.app-on #dnav button[data-v=hesap]{margin:14px 0 0}
     body.app-on #dnav button[data-v=hesap]::before{display:none}
   }
+
+  /* Alışkanlıklar: sade */
+  .htile[data-hbt]{cursor:pointer;transition:border-color .15s,background .15s}
+  .hgrp:not(.editing) .htile[data-hbt]:hover{border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+  .htile.on{background:color-mix(in srgb,var(--accent) 10%,var(--card-2))}
+  .hgrp:not(.editing) .hfq{display:none}
+  .hgrp.editing .hfq{display:block!important}
+  .hgrp .hgrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .hpmore{font-weight:700;color:var(--accent)!important}
+  @media (min-width:1100px){
+    #hbGroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:16px;align-items:start}
+    #hbGroups>.card{margin:0}
+    #hbGroups .hgrid{grid-template-columns:1fr}
+    #vHab>#hbGroups{margin-bottom:16px}
+  }
+
+  /* Bölüm giriş sayfaları */
+  .gsub{margin:-6px 0 16px;color:var(--muted);font-size:15px}
+  .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .gcard{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 20px 18px;min-height:190px;transition:transform .12s,border-color .15s,background .15s}
+  .gcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .gcard:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .gcard .gic{width:54px;height:54px;border-radius:16px;background:var(--accent-soft);display:grid;place-items:center;margin-bottom:14px}
+  .gcard .gic svg.i{width:26px;height:26px;color:var(--accent)}
+  .gcard b{font-size:18px;font-weight:800;letter-spacing:-.01em;text-transform:uppercase}
+  .gcard small{font-size:13px;color:var(--muted);line-height:1.35}
+  .gcard .glive{margin-top:auto;padding-top:12px;font-size:14px;font-weight:700;color:var(--ink)}
+  .gcard .gbar{display:block;height:5px;border-radius:9px;background:var(--card-2);overflow:hidden;margin-top:6px}
+  .gcard .gbar i{display:block;height:100%;background:var(--accent);border-radius:9px}
+  .gcard .gchev{position:absolute;top:18px;right:18px;font-size:22px;color:var(--muted)}
+  @media (max-width:560px){ .ggrid{grid-template-columns:1fr 1fr;gap:10px} .gcard{min-height:170px;padding:14px} .gcard .gic{width:44px;height:44px;border-radius:13px;margin-bottom:10px} .gcard b{font-size:15px} .gcard small{font-size:12px} .gcard .gchev{display:none} .gcard .glive{font-size:13px} }
+  #dnav .dlab[data-grp]{cursor:pointer;display:flex;align-items:center;justify-content:space-between;border-radius:8px}
+  #dnav .dlab[data-grp]:hover{background:var(--bg)}
+  #dnav .dlab .dlgo{opacity:0;transition:opacity .15s;font-size:15px}
+  #dnav .dlab[data-grp]:hover .dlgo,#dnav .dlab.on .dlgo{opacity:1}
+  #dnav .dlab.on{background:var(--accent-soft)}
+  body.app-on #dnav .dlab[data-grp]{padding:5px 10px!important;margin:12px 0 4px!important}
+  .htile.on .spdots i:not(.on){background:var(--line)}
+
+  /* Hatırlatmalar: ana sayfada en üstte */
+  body:not([data-sec=ozet]) #ozMove{display:none!important}
+  #ozMove{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px;padding:12px;margin-bottom:16px}
+  #ozMove>.tip{margin:0!important}
+  #ozMove>.tip[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -968,6 +1012,17 @@
       <button class="ghost" id="next" aria-label="Sonraki gün">›</button>
     </div><div class="seg" id="sumSeg" role="group" aria-label="Özet türü"><button data-m="gun" class="on">Gün</button><button data-m="hafta">Hafta</button></div></div>
 
+    <div class="card" id="ozMove">
+        <div class="tip" id="ozYest" hidden style="margin-top:0">Dünün adım sayısını girmedin.
+          <div class="row" style="margin-top:6px;gap:8px"><input id="ozYestIn" type="number" inputmode="numeric" min="0" placeholder="Dün kaç adım attın?" style="flex:1"><button id="ozYestOk">Kaydet</button></div></div>
+        <div class="tip" id="ozKg" hidden style="margin-top:8px">Son tartından 3 gün geçti, bugün kaç kilosun?
+          <div class="row" style="margin-top:6px;gap:8px"><input id="ozKgIn" type="number" inputmode="decimal" step="0.1" min="30" max="300" placeholder="Kilo (kg)" style="flex:1"><button id="ozKgOk">Kaydet</button></div></div>
+        <div class="tip" id="ozMeas" hidden style="margin-top:8px"><i data-i="ruler"></i> Son ölçümünden 30 gün geçti, kol, omuz, göğüs ve bel ölçülerini girmek ister misin?
+          <div class="row" style="margin-top:6px;gap:8px"><button id="ozMeasGo" class="small-btn">Ölçüleri gir →</button><button id="ozMeasNo" class="ghost small-btn">Sonra</button></div></div>
+        <div class="tip" id="ozWater" hidden style="margin-top:8px"><i data-i="droplet"></i> Su içme zamanı! Bugün <b id="ozWaterN"></b> bardak içtin.
+          <div class="row" style="margin-top:6px;gap:8px"><button id="ozWaterAdd" class="small-btn">+ 1 bardak</button></div></div>
+        <button class="linkish" id="ozProf" hidden>Yakılan otomatik hesaplansın: <b>vücut bilgilerini gir →</b></button>
+      </div>
     <!-- ÖZET (ana sayfa) -->
     <section id="vOzet">
       <div class="card">
@@ -979,17 +1034,6 @@
       <div class="card" id="ozWeek" hidden></div>
       <div class="card" id="ozStreak"></div>
       <div class="card" id="ozTrack" hidden></div>
-      <div class="card" id="ozMove">
-        <div class="tip" id="ozYest" hidden style="margin-top:0">Dünün adım sayısını girmedin.
-          <div class="row" style="margin-top:6px;gap:8px"><input id="ozYestIn" type="number" inputmode="numeric" min="0" placeholder="Dün kaç adım attın?" style="flex:1"><button id="ozYestOk">Kaydet</button></div></div>
-        <div class="tip" id="ozKg" hidden style="margin-top:8px">Son tartından 3 gün geçti, bugün kaç kilosun?
-          <div class="row" style="margin-top:6px;gap:8px"><input id="ozKgIn" type="number" inputmode="decimal" step="0.1" min="30" max="300" placeholder="Kilo (kg)" style="flex:1"><button id="ozKgOk">Kaydet</button></div></div>
-        <div class="tip" id="ozMeas" hidden style="margin-top:8px"><i data-i="ruler"></i> Son ölçümünden 30 gün geçti, kol, omuz, göğüs ve bel ölçülerini girmek ister misin?
-          <div class="row" style="margin-top:6px;gap:8px"><button id="ozMeasGo" class="small-btn">Ölçüleri gir →</button><button id="ozMeasNo" class="ghost small-btn">Sonra</button></div></div>
-        <div class="tip" id="ozWater" hidden style="margin-top:8px"><i data-i="droplet"></i> Su içme zamanı! Bugün <b id="ozWaterN"></b> bardak içtin.
-          <div class="row" style="margin-top:6px;gap:8px"><button id="ozWaterAdd" class="small-btn">+ 1 bardak</button></div></div>
-        <button class="linkish" id="ozProf" hidden>Yakılan otomatik hesaplansın: <b>vücut bilgilerini gir →</b></button>
-      </div>
     </section>
 
     <!-- YEMEK -->
@@ -1131,6 +1175,7 @@
     </section>
 
     <!-- ALIŞKANLIKLAR -->
+    <section id="vGrup" hidden><p class="gsub" id="gSub"></p><div class="ggrid" id="gGrid"></div></section>
     <section id="vHab" hidden>
       <div class="card hsum" id="hbSum"></div>
       <div id="hbGroups"></div>
@@ -1304,23 +1349,23 @@
   <div class="drawer-h"><b>Spor Defteri</b><button class="icon" id="drawerClose" aria-label="Menüyü kapat">✕</button></div>
   <button class="dprof" id="dProf" data-v="hesap"><span class="dav" id="dAv">?</span><span><b id="dName"></b><small id="dSub"></small></span></button>
   <nav id="dnav">
-    <div class="dlab" data-v="ana-g">Ana menü</div>
+    <div class="dlab" data-v="ana-g" data-grp="ana" role="button" tabindex="0">Ana menü<span class="dlgo">›</span></div>
     <button data-v="ozet"><i data-i="home"></i> Günün özeti</button>
     <button data-v="gorev"><i data-i="target"></i> Görevler</button>
     <button data-v="hedef"><i data-i="sliders"></i> Hedefler</button>
     <div class="sep"></div>
-    <div class="dlab" data-v="kalori-g">Kalori</div>
+    <div class="dlab" data-v="kalori-g" data-grp="kalori" role="button" tabindex="0">Kalori<span class="dlgo">›</span></div>
     <button data-v="yemek"><i data-i="utensils"></i> Kalori alımı</button>
     <button data-v="kalori"><i data-i="flame"></i> Kalori yakımı</button>
     <div class="sep"></div>
-    <div class="dlab" data-v="gun-g">Günlük giriş</div>
+    <div class="dlab" data-v="gun-g" data-grp="gun" role="button" tabindex="0">Günlük giriş<span class="dlgo">›</span></div>
     <button data-v="su"><i data-i="droplet"></i> Su</button>
     <button data-v="adim"><i data-i="shoe"></i> Adım</button>
     <button data-v="hab"><i data-i="check"></i> Alışkanlıklar</button>
     <button data-v="supp"><i data-i="pill"></i> Takviyeler</button>
     <button data-v="hareket"><i data-i="scale"></i> Kilo ve ölçüler</button>
     <div class="sep"></div>
-    <div class="dlab" data-v="antr-g">Antrenman</div>
+    <div class="dlab" data-v="antr-g" data-grp="antr" role="button" tabindex="0">Antrenman<span class="dlgo">›</span></div>
     <button data-v="cards"><i data-i="layers"></i> Antrenman</button>
     <button data-v="lib"><i data-i="dumbbell"></i> Hareketler</button>
     <button data-v="prog"><i data-i="trend"></i> İlerleme</button>
@@ -1712,7 +1757,10 @@ const shift = (s, n) => { const d = new Date(s+"T12:00"); d.setDate(d.getDate()+
 const dayName = (s, o) => new Date(s+"T12:00").toLocaleDateString("tr-TR", o);
 const blankDay = () => ({f:[], w:0, wo:"", ca:"", st:"", bu:"", kg:""});
 // Yenilikler: okunmamış maddeler siteyi açınca çıkar, "Tamam"a basınca o maddeler bir daha çıkmaz. Yeni madde EN ÜSTE, başlığı benzersiz olsun.
-const NEWS = {id:"2026-12-04b", items:[
+const NEWS = {id:"2026-12-04c", items:[
+  ["layers", "Bölüm sayfaları", "Menüde Kalori, Günlük giriş, Antrenman gibi grup başlıklarına bas: o bölümün sayfaları büyük kartlarla, bugünkü durumlarıyla açılır."],
+  ["check", "Daha kolay alışkanlıklar", "Alışkanlığın kartına dokunman işaretlemeye yetiyor. Sıklık ayarı Düzenle'de; bilgisayarda Sabah / Gün içi / Akşam yan yana. Hazır liste kısa başlar, “Tümünü göster” ile açılır."],
+  ["bell", "Hatırlatmalar üstte", "Dünün adımı, tartı, ölçü ve su hatırlatmaları artık ana sayfanın en üstünde."],
   ["menu", "Bilgisayarda yan menü", "Geniş ekranda menü solda hep açık duruyor; sayfalar gruplarının altında, açık olan sayfa işaretli. Telefonda ☰ menü aynı."],
   ["home", "Yenilenen ana sayfa", "Tarih ve Gün/Hafta seçici başlığın yanında. Antrenman seçerken her kartta çalışan kaslar ve en son ne zaman yaptığın görünüyor. Henüz yemek girmediysen halkalarda “+ Ekle” çıkıyor. Serilerde rozetlere dokununca adı ve nasıl kazanılacağı yazıyor."],
   ["utensils", "Zurna dürüm", "Yemek aramada “zurna”: tavuk, et ya da karışık döner seç (patatessiz ~1.050–1.200 kcal, ~50 g protein); istersen içinde patates, kaşar, ekstra sos ekle."],
@@ -2043,7 +2091,7 @@ function ask(text, yes, onYes){
 }
 
 // ================= MENÜ / SAYFALAR =================
-const VIEWS = {ozet:["vOzet","Günün özeti"], yemek:["vYemek","Kalori alımı"], su:["vSu","Su"], adim:["vAdim","Adım"], hareket:["vHareket","Kilo ve ölçüler"], hedef:["vHedef","Hedefler"], gorev:["vGorev","Görevler"], hesap:["vHesap","Hesap"], supp:["vSupp","Takviyeler"], hab:["vHab","Alışkanlıklar"], kalori:["vKalori","Kalori yakımı"], cards:["tCards","Antrenman"], lib:["tLib","Hareketler"], prog:["tProg","İlerleme"]};
+const VIEWS = {ozet:["vOzet","Günün özeti"], yemek:["vYemek","Kalori alımı"], su:["vSu","Su"], adim:["vAdim","Adım"], hareket:["vHareket","Kilo ve ölçüler"], hedef:["vHedef","Hedefler"], gorev:["vGorev","Görevler"], hesap:["vHesap","Hesap"], supp:["vSupp","Takviyeler"], hab:["vHab","Alışkanlıklar"], kalori:["vKalori","Kalori yakımı"], cards:["tCards","Antrenman"], lib:["tLib","Hareketler"], prog:["tProg","İlerleme"], grup:["vGrup","Bölüm"]};
 const DATED = ["ozet","gorev","kalori","yemek","su","adim","hareket","supp","hab"];
 const THEMES = [["sec","Bölüm renkleri"],["orange","Turuncu"],["pink","Pembe"],["blue","Mavi"],["cyan","Camgöbeği"],["purple","Mor"],["yellow","Sarı"],["indigo","Lacivert"]];
 function applyTheme(){ const t = (root && root.theme) || "sec", B = document.body;
@@ -2053,7 +2101,9 @@ function setTab(t){
   tab = t; document.body.dataset.sec = t; applyTheme(); try{ localStorage.setItem("sd-tab", t); localStorage.setItem("sd-cardpage", t === "cards" && cardPage ? cardPage : ""); }catch(e){}
   for(const [k, [id]] of Object.entries(VIEWS)) $(id).hidden = k !== t;
   for(const b of $("dnav").querySelectorAll("button[data-v]")) b.classList.toggle("on", b.dataset.v === t);
-  $("vTitle").textContent = VIEWS[t][1];
+  $("vTitle").textContent = t === "grup" ? GRPS[gKey].t : VIEWS[t][1];
+  if(t === "grup"){ document.body.dataset.sec = GRPS[gKey].it[0][0]; lsSet("sd-gkey", gKey); }
+  for(const x of $("dnav").querySelectorAll("[data-grp]")) x.classList.toggle("on", t === "grup" && x.dataset.grp === gKey);
   $("datebar").hidden = !DATED.includes(t); $("taskBtn").hidden = t !== "ozet"; $("sumSeg").hidden = t !== "ozet";
   closeDrawer(); fillDProf(); renderAll(); if(t === "hesap") renderAccount(); window.scrollTo({top: 0});
 }
@@ -2073,6 +2123,42 @@ $("dnav").onclick = e => { const b = e.target.closest("button[data-v]"); if(b){ 
 $("camLink").href = FOTO_URL + "#kalori"; $("txtLink").href = FOTO_URL + "#anlat";
 document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if(g) setTab(g.dataset.go); });
 document.addEventListener("keydown", e => { const g = e.target.closest && e.target.closest("[data-go][role=button]"); if(g && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); setTab(g.dataset.go); } });
+
+// ================= BÖLÜM GİRİŞ SAYFALARI (menüde grup başlığına basınca) =================
+const GRPS = {
+  ana: {t: "Ana menü", d: "Günün özeti, görevler ve hedeflerin", it: [["ozet","home","Günün özeti","Halkalar, antrenman seçimi, seriler"],["gorev","target","Görevler","Günlük ve haftalık görevler, rozetler"],["hedef","sliders","Hedefler","Kalori, protein, su, adım, antrenman hedefleri"]]},
+  kalori: {t: "Kalori", d: "Ne yediğin ve ne yaktığın", it: [["yemek","utensils","Kalori alımı","Listeden, elle ya da yapay zekâ ile yemek ekle"],["kalori","flame","Kalori yakımı","Bazal, adım, antrenman ve kardiyo hesabı"]]},
+  gun: {t: "Günlük giriş", d: "Her gün işaretlediğin şeyler", it: [["su","droplet","Su","Bardak bardak su takibi ve hatırlatma"],["adim","shoe","Adım","Günlük adım, Apple Sağlık senkronu"],["hab","check","Alışkanlıklar","Sabah, gün içi ve akşam rutinlerin"],["supp","pill","Takviyeler","Kreatin, vitamin ve diğerleri"],["hareket","scale","Kilo ve ölçüler","Tartı, ölçüler, vücut analizi, tahlil"]]},
+  antr: {t: "Antrenman", d: "Kartların, hareketler ve gelişimin", it: [["cards","layers","Antrenman","Kartlar, antrenman modu, kardiyo"],["lib","dumbbell","Hareketler","Fotoğraflı yapılış, çalışan kaslar"],["prog","trend","İlerleme","Rekorlar, gelişim, takvim, rozetler"]]}
+};
+let gKey = GRPS[lsGet("sd-gkey")] ? lsGet("sd-gkey") : "ana";
+function grpLive(v){
+  const ds = today(), d = root.days[ds] || blankDay(), g = root.goals, s = sum(d), H = root.habits || [], S = root.supp || [], pc = (a, b) => b ? Math.min(100, a / b * 100) : 0;
+  switch(v){
+    case "ozet": return [d.f.length ? `${fmt(s.k)} / ${fmt(g.k)} kcal` : "Bugün henüz yemek yok", pc(s.k, g.k)];
+    case "gorev": { const T = dailyTasks(ds), n = T.filter(x => x[2]).length; return [`Bugün ${n} / ${T.length} görev`, pc(n, T.length)]; }
+    case "hedef": return [`${fmt(g.k)} kcal · ${fmt(g.p)} g protein · ${fmt(g.st)} adım`];
+    case "yemek": return [d.f.length ? `${fmt(s.k)} / ${fmt(g.k)} kcal · ${fmt(s.p)} g protein` : "Bugün henüz yemek yok", pc(s.k, g.k)];
+    case "kalori": { const B = burnedOf(ds); return [B.v ? `Bugün ${fmt(B.v)} kcal yakıldı` : "Vücut bilgilerini girince hesaplanır"]; }
+    case "su": return [`${wN(d.w)} / ${g.w} bardak`, pc(+d.w || 0, g.w)];
+    case "adim": return [`${fmt(+d.st || 0)} / ${fmt(g.st)} adım`, pc(+d.st || 0, g.st)];
+    case "hab": { const n = H.filter(x => (d.hb || {})[x.id]).length; return H.length ? [`Bugün ${n} / ${H.length}`, pc(n, H.length)] : ["Henüz alışkanlık eklemedin"]; }
+    case "supp": { const n = S.filter(x => (d.sp || {})[x.id]).length; return S.length ? [`Bugün ${n} / ${S.length}`, pc(n, S.length)] : ["Henüz takviye eklemedin"]; }
+    case "hareket": { const lw = lastWeighDay(); return [lw ? `${num(weightOn(ds))} kg · ${agoTxt(lw)} tartıldın` : "Henüz tartı kaydı yok"]; }
+    case "cards": { if(root.session) return ["Aktif antrenman sürüyor"]; if(d.wo) return [`Bugün yapıldı: ${d.wo}`, 100]; const c = nextCard(); return [c ? `Sıradaki: ${c.name}` : "Henüz kartın yok"]; }
+    case "lib": return [`${EX.length} hareket`];
+    case "prog": { const B = badgeList(), n = B.filter(b => b[4]).length; return [`${n} / ${B.length} rozet`, pc(n, B.length)]; }
+  }
+  return [""];
+}
+function renderGrup(){
+  const G = GRPS[gKey]; $("gSub").textContent = G.d;
+  $("gGrid").innerHTML = G.it.map(([v, ic, t, ds]) => { const [live, p] = grpLive(v);
+    return `<button type="button" class="gcard" data-go="${v}"><span class="gic">${I(ic)}</span><b>${t}</b><small>${ds}</small>
+      <span class="glive">${esc(live)}</span>${p != null ? `<span class="gbar"><i style="width:${p}%"></i></span>` : ""}<span class="gchev">›</span></button>`; }).join("");
+}
+document.addEventListener("click", e => { const x = e.target.closest("[data-grp]"); if(!x) return; gKey = x.dataset.grp; listOverride = false; setTab("grup"); });
+document.addEventListener("keydown", e => { const x = e.target.closest && e.target.closest("[data-grp]"); if(x && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); gKey = x.dataset.grp; setTab("grup"); } });
 // ================= SERİLER + ROZETLER =================
 // Seri: bugün tuttuysa bugünden, tutmadıysa dünden geriye sayılır (bugün henüz bozulmuş sayılmaz)
 function streak(ok){ let n = 0, ds = today(); if(!ok(ds)) ds = shift(ds, -1); while(n < 3650 && ok(ds)){ n++; ds = shift(ds, -1); } return n; }
@@ -2311,7 +2397,7 @@ function renderBadges(){
   renderGym(); renderProgTabs();
   $("bdGrid").innerHTML = badgeList().map(([id, ic, name, desc, ok]) => `<div class="bdc ${ok ? "on" : ""}"><span>${I(ic)}</span><b>${esc(name)}</b><small>${ok && root.badges?.[id] ? dayName(root.badges[id], {day:"numeric", month:"short"}) : esc(desc)}</small></div>`).join("");
 }
-function renderAll(){ if(!root) return; applyTheme(); checkBadges(); if(tab === "prog") renderBadges(); if(DATED.includes(tab)) renderDay(); if(tab === "cards") renderCards(); if(tab === "lib") renderLib(); if(tab === "prog") renderProg(); }
+function renderAll(){ if(!root) return; applyTheme(); checkBadges(); if(tab === "grup") renderGrup(); if(tab === "prog") renderBadges(); if(DATED.includes(tab)) renderDay(); if(tab === "cards") renderCards(); if(tab === "lib") renderLib(); if(tab === "prog") renderProg(); }
 
 // Hareket görselleri: tıklayınca oynar, tekrar tıklayınca durur (kütüphane kartında tıklama detayı açar)
 document.addEventListener("click", e => { const a = e.target.closest(".anim"); if(a && !a.closest(".exc")){ e.preventDefault(); a.classList.toggle("play"); } }, true);
@@ -2642,6 +2728,12 @@ const habStreak = id => { const x = (root.habits || []).find(y => y.id === id); 
 const habUnit = x => habW(x) ? "hafta" : "gün";
 const HSEG = [["s","Sabah","zap"],["g","Gün içi","clock"],["a","Akşam","moon"]];
 const habSeg = x => x.t || (/sabah|kahvalt/i.test(x.name) ? "s" : /akşam|yat|gece|uyku/i.test(x.name) ? "a" : "g");
+let habPreAll = false;
+document.addEventListener("click", e => {
+  if(e.target.closest("[data-hbpre]")){ habPreAll = !habPreAll; renderHab(); return; }
+  const t = e.target.closest("[data-hbt]"); if(!t || t.closest(".editing") || e.target.closest("button,select,input,a")) return;
+  const d = day(cur); d.hb = d.hb || {}; if(d.hb[t.dataset.hbt]) delete d.hb[t.dataset.hbt]; else d.hb[t.dataset.hbt] = true; save(); renderHab(); renderTrack();
+});
 function renderHab(){
   const L = root.habits || [], d = root.days[cur] || blankDay(), hb = d.hb || {}, done = L.filter(x => hb[x.id]).length;
   const mon = monOf(cur), wk = Array.from({length: 7}, (_, i) => shift(mon, i)).filter(x => x <= today());
@@ -2658,13 +2750,15 @@ function renderHab(){
     const n = G.filter(x => hb[x.id]).length;
     return `<div class="card hgrp${EDIT["hg-" + k] ? " editing" : ""}" id="hg-${k}"><div class="tch"><span class="hico sm">${I(ic)}</span><b>${t}</b><span class="tcn">${n}/${G.length}</span><span style="flex:1"></span><button type="button" class="ghost small-btn edtog" data-edit-for="hg-${k}">Düzenle</button></div>
       <div class="hgrid">${G.map(x => { const on = !!hb[x.id], st = habStreak(x.id), dots = Array.from({length: 7}, (_, i) => { const ds = shift(cur, i - 6); return `<i class="${((root.days[ds] || {}).hb || {})[x.id] ? "on" : ""}"></i>`; }).join("");
-        return `<div class="htile ${on ? "on" : ""}"><button class="spck" data-hb="${x.id}" aria-label="${esc(x.name)} yaptım">${on ? I("check") : ""}</button>
+        return `<div class="htile ${on ? "on" : ""}" data-hbt="${x.id}"><button class="spck" data-hb="${x.id}" aria-label="${esc(x.name)} yaptım">${on ? I("check") : ""}</button>
           <div class="spi"><b>${esc(x.name)}</b>${habHint(x) ? `<small class="hhint">${habHint(x)}</small>` : ""}<small>${habW(x) ? `Bu hafta ${habWeekN(x.id, mon)}/${x.f}${st > 0 ? ` · ${I("flame", "sm")} ${st} hafta seri` : ""}` : st > 1 ? `${I("flame", "sm")} ${st} gün seri` : on ? "Bugün tamam" : "Bugün yapılmadı"}</small><div class="spdots">${dots}</div>
             <div class="hed">${HSEG.map(([k2, t2]) => `<button type="button" class="ghost ${k2 === k ? "on" : ""}" data-hbmv="${x.id}" data-seg="${k2}">${t2}</button>`).join("")}<button type="button" class="ghost" data-hbup="${x.id}" aria-label="Yukarı">↑</button><button type="button" class="ghost" data-hbdn="${x.id}" aria-label="Aşağı">↓</button></div>
             <select class="hfq" data-hbf="${x.id}" aria-label="${esc(x.name)} sıklığı">${[0, 1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${(+x.f || 0) === n ? "selected" : ""}>${n ? `Haftada ${n} gün` : "Her gün"}</option>`).join("")}</select></div>
           <button class="icon" data-hbrm="${x.id}" aria-label="${esc(x.name)} kaldır">✕</button></div>`; }).join("")}</div></div>`; }).join("");
   for(const [k] of HSEG) syncEd("hg-" + k);
-  $("hbPre").innerHTML = HAB_PRE.filter(n => !L.some(x => x.name === n)).map(n => `<button type="button" data-hbadd="${esc(n)}">+ ${esc(n)}${HAB_PRE_F[n] ? ` <small>haftada ${HAB_PRE_F[n]}</small>` : ""}</button>`).join("");
+  const PRE = HAB_PRE.filter(n => !L.some(x => x.name === n)), PN = habPreAll ? PRE.length : 10;
+  $("hbPre").innerHTML = PRE.slice(0, PN).map(n => `<button type="button" data-hbadd="${esc(n)}">+ ${esc(n)}${HAB_PRE_F[n] ? ` <small>haftada ${HAB_PRE_F[n]}</small>` : ""}</button>`).join("")
+    + (PRE.length > 10 ? `<button type="button" class="ghost hpmore" data-hbpre="1">${habPreAll ? "Daha az göster" : `Tümünü göster (${PRE.length})`}</button>` : "");
 }
 // Ana sayfa: bugünkü takip (alışkanlıklar + takviyeler)
 function renderTrack(){
