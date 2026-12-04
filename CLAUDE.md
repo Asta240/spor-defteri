@@ -15,7 +15,7 @@ Yasin'in kişisel kalori/su/antrenman takip sitesi: **https://spor-defteri-v1.ve
 - Yasin **"bitti"** deyince: "Son durum"u güncelle (kalıcı bilgiyi "Yapı" ya da ilgili bölüme taşı; yarım kalan/sıradaki işler en fazla 5 kısa madde; eskiyen maddeleri sil, notu şişirme), commit et ve main'e push et. Cevap tek satır: "Kaydedildi, yeni sohbete geçebilirsin."
 
 ## Son durum
-- Yarım kalan iş yok.
+- Ana sayfa güzelleştirme önerileri verildi, Yasin henüz seçmedi: (1) "Bugün ne yapıyorsun?" kartında butonların altındaki boşluk (büyük butonlar + kas haritası/son yapılma ya da kart kendi boyunda), (2) gün başında boş halkalarda "+ Ekle" ve yemek girilmeden "Açık" nötr renk, (3) Seriler: 0'da teşvik yazısı, rozet ikonları soluk + adı, etiketler büyük, (4) üstte tarih seçici başlığın yanına, Gün/Hafta aynı satıra, (5) ana sayfada tek vurgu rengi.
 
 ## Yapı
 - `index.html` tek dosya. Sol üstte ☰ menü (`#drawer`, `openDrawer/closeDrawer`), sayfalar `VIEWS` + `setTab(key)`: ozet (Günün özeti, ana sayfa: halkalar + sıradaki antrenman `renderHomeWo()` + Hedefler), yemek, su, hareket (bu dördü tarihli, ortak `#datebar`, hepsini `renderDay()` çizer), cards (`renderCards`, antrenman modu `renderSession`), lib (`renderLib`, detay `showEx`), prog (`renderProg`, `drawLift`).
