@@ -2,7 +2,7 @@
 
 Kişisel proje: imza **Yas** (CardiacAI değil; CardiacAI sadece Sınav Asistanı'nın grup adı).
 
-Yasin'in kişisel kalori/su/antrenman takip sitesi. Sınav Haftası Asistanı (repo Asta240/sinav-asistani) ile aynı altyapı ve görünüm.
+Yasin'in kişisel kalori/su/antrenman takip sitesi: **https://spor-defteri-v1.vercel.app** (repo Asta240/spor-defteri). Sınav Haftası Asistanı (repo Asta240/sinav-asistani) ile aynı altyapı ve görünüm.
 
 ## Çalışma kuralları
 - **Yasin'in istemediği özelliği ekleme.** Gerekiyorsa önce sor.
