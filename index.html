@@ -839,6 +839,48 @@
   .calleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
   .calleg .lw{background:var(--accent)} .calleg .lr{border:1px dashed var(--muted)}
   .skheat.wk{grid-template-columns:repeat(12,1fr)}
+
+  /* Üst satır: başlık + tarih + Gün/Hafta */
+  .vhead{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:4px 0 14px}
+  .vhead .vt{margin:0}
+  .vhead .datebar{margin:0;max-width:none;justify-content:flex-start;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px}
+  .vhead .datebar>button.ghost{border:0;background:transparent;min-height:34px;min-width:34px;padding:0 10px;border-radius:99px}
+  .vhead .datebar>button.ghost:hover:not(:disabled){background:var(--card-2)}
+  .vhead .datebar .dpick{padding:0 6px}
+  .vhead .datebar strong{font-size:15px}
+  .vhead .seg{margin-left:auto}
+  @media (max-width:520px){ .vhead .seg{margin-left:0} }
+  @media (min-width:1000px){ #vOzet>.card:first-child>.bal{grid-row:1} }
+
+  /* Bugün ne yapıyorsun: büyük kart butonları */
+  .choose{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important;gap:10px!important}
+  .choose button.ch{min-height:96px;flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;padding:10px 14px 10px 10px;text-align:left;border-radius:16px;position:relative}
+  .choose button.ch:hover{border-color:var(--accent)}
+  .choose .ch .wcm{width:64px;padding:4px;border-radius:12px}
+  .choose .ch .cht{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .choose .ch .cht b{font-size:16px}
+  .choose .ch .cht small{font-size:12px;font-weight:500;color:var(--muted);opacity:1}
+  .choose .ch .cht small.ago{color:var(--ink)}
+  .choose .ch .tagn{position:absolute;top:8px;right:10px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+  .choose button.ch.sug .cht small.ago{color:var(--accent)}
+  .choose .ch .wcm.rico{display:grid;place-items:center;aspect-ratio:1}
+  .choose .ch .wcm.rico svg.i{width:26px;height:26px;color:var(--muted)}
+  .choose button.ch.rest{color:var(--ink)}
+
+  /* Boş halka: + Ekle */
+  .rv .radd{font-size:15cqw;color:var(--accent)}
+  .ring.empty .p{display:none}
+  .bal .bmrl.nt{color:var(--muted)}
+
+  /* Seriler */
+  .stk small{font-size:13px!important;color:color-mix(in srgb,var(--ink) 72%,transparent)!important;line-height:1.3}
+  .stk{opacity:1!important}
+  .stk:not(.on) b{color:var(--muted)}
+  .stk .go{font-size:12px;font-weight:700;color:var(--accent);margin-top:4px}
+  .bdrow .bd{border:0;padding:0;min-height:0;cursor:pointer}
+  .bdrow .bd.off{opacity:.35;filter:grayscale(1)}
+  .bdrow .bd.off svg.i{color:var(--muted)}
+  .bdrow .bdl{font-size:12px;color:var(--muted);margin-left:4px}
 </style>
 </head>
 <body>
@@ -899,17 +941,17 @@
 
   <!-- UYGULAMA -->
   <div id="vApp" hidden>
-    <h2 class="vt" id="vTitle">Günün özeti</h2>
+    <div class="vhead" id="vHead"><h2 class="vt" id="vTitle">Günün özeti</h2>
     <div class="datebar" id="datebar">
       <button class="ghost" id="prev" aria-label="Önceki gün">‹</button>
       <label class="dpick" title="Tarih seç"><strong id="dlabel">Bugün</strong><i data-i="calendar"></i><input type="date" id="dpick" aria-label="Tarih seç"></label><button class="todayb" id="toToday" hidden>Bugün</button>
       <button class="ghost" id="next" aria-label="Sonraki gün">›</button>
-    </div>
+    </div><div class="seg" id="sumSeg" role="group" aria-label="Özet türü"><button data-m="gun" class="on">Gün</button><button data-m="hafta">Hafta</button></div></div>
 
     <!-- ÖZET (ana sayfa) -->
     <section id="vOzet">
       <div class="card">
-        <div class="sumtop"><div class="seg" id="sumSeg" role="group" aria-label="Özet türü"><button data-m="gun" class="on">Gün</button><button data-m="hafta">Hafta</button></div><span class="small muted" id="sumRange"></span></div>
+        <span id="sumRange" hidden></span>
         <div class="rings" id="rings"></div><div class="bal" id="bal"></div>
         <div class="wstrip" id="wStrip" hidden></div>
       </div>
@@ -1650,7 +1692,8 @@ const shift = (s, n) => { const d = new Date(s+"T12:00"); d.setDate(d.getDate()+
 const dayName = (s, o) => new Date(s+"T12:00").toLocaleDateString("tr-TR", o);
 const blankDay = () => ({f:[], w:0, wo:"", ca:"", st:"", bu:"", kg:""});
 // Yenilikler: okunmamış maddeler siteyi açınca çıkar, "Tamam"a basınca o maddeler bir daha çıkmaz. Yeni madde EN ÜSTE, başlığı benzersiz olsun.
-const NEWS = {id:"2026-11-28a", items:[
+const NEWS = {id:"2026-12-04a", items:[
+  ["home", "Yenilenen ana sayfa", "Tarih ve Gün/Hafta seçici başlığın yanında. Antrenman seçerken her kartta çalışan kaslar ve en son ne zaman yaptığın görünüyor. Henüz yemek girmediysen halkalarda “+ Ekle” çıkıyor. Serilerde rozetlere dokununca adı ve nasıl kazanılacağı yazıyor."],
   ["utensils", "Zurna dürüm", "Yemek aramada “zurna”: tavuk, et ya da karışık döner seç (patatessiz ~1.050–1.200 kcal, ~50 g protein); istersen içinde patates, kaşar, ekstra sos ekle."],
   ["flame", "Boş gün yakım hedefi", "Hedefler → Aktivite'de iki ayrı yakım hedefi var: antrenman günü ve boş gün. Antrenman yapmadığın günlerde özet halkası boş gün hedefini gösterir."],
   ["edit", "Anlatarak kalori hesapla", "Kalori alımı → Ekle → Yapay zekâ: “Anlatarak hesapla” ile fotoğraf olmadan ne yediğini yaz (ör. “kaşarlı sucuklu tost, yanında avokado ve zeytin”). Yapay zekâ bilmediklerini sorar, hesaplar. Yemekhanede menüdeki kaloriyi yazarsan onu ölçü alır."],
@@ -1990,7 +2033,7 @@ function setTab(t){
   for(const [k, [id]] of Object.entries(VIEWS)) $(id).hidden = k !== t;
   for(const b of $("dnav").querySelectorAll("button[data-v]")) b.classList.toggle("on", b.dataset.v === t);
   $("vTitle").textContent = VIEWS[t][1];
-  $("datebar").hidden = !DATED.includes(t); $("taskBtn").hidden = t !== "ozet";
+  $("datebar").hidden = !DATED.includes(t); $("taskBtn").hidden = t !== "ozet"; $("sumSeg").hidden = t !== "ozet";
   closeDrawer(); renderAll(); if(t === "hesap") renderAccount(); window.scrollTo({top: 0});
 }
 $("dProf").onclick = () => setTab("hesap");
@@ -2139,12 +2182,14 @@ function checkBadges(){
 }
 function renderStreaks(){
   const W = woWeekStreak(), A = streak(okWater), P = streak(okProt), B = badgeList(), got = B.filter(b => b[4]);
-  const chip = (ic, n, t, ok) => `<div class="stk ${n ? "on" : ""}"><span class="ic">${I(ic)}</span><b>${n}</b><small>${t}</small>${ok ? `<i title="Bugün tamam">✓</i>` : ""}</div>`;
+  const chip = (ic, n, t, ok, go) => `<div class="stk ${n ? "on" : ""}"><span class="ic">${I(ic)}</span><b>${n}</b><small>${t}</small>${ok ? `<i title="Bugün tamam">✓</i>` : n ? "" : `<span class="go">${go}</span>`}</div>`;
+  const show = [...got.slice(-4), ...B.filter(b => !b[4])].slice(0, 6);
   $("ozStreak").innerHTML = `<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><h2 style="margin:0">${I("flame")} Seriler</h2><button class="linkish small" id="bdGo">${got.length}/${B.length} rozet →</button></div>
-    <div class="stks">${chip("dumbbell", W, "hafta antrenman", woWeekOk(monOf(today())))}${chip("droplet", A, "gün su", okWater(today()))}${chip("egg", P, "gün protein", okProt(today()))}</div>
+    <div class="stks">${chip("dumbbell", W, "hafta antrenman", woWeekOk(monOf(today())), "Bu hafta başla")}${chip("droplet", A, "gün su", okWater(today()), "Bugün başla")}${chip("egg", P, "gün protein", okProt(today()), "Bugün başla")}</div>
     <div class="small muted" style="margin-top:10px">Bu hafta <b style="color:var(--ink)">${Array.from({length: 7}, (_, i) => shift(monOf(today()), i)).filter(woDay).length} gün</b> salon · bu ay <b style="color:var(--ink)">${Object.keys(root.days).filter(k => k.startsWith(today().slice(0, 7)) && woDay(k)).length} gün</b></div>
-    <div class="bdrow">${got.slice(-6).map(b => `<span class="bd on" title="${esc(b[2])}">${I(b[1])}</span>`).join("") || `<span class="small muted">İlk rozet için bugün su ya da protein hedefini tuttur.</span>`}</div>`;
+    <div class="bdrow">${show.map(b => `<button type="button" class="bd ${b[4] ? "on" : "off"}" data-bdi="${b[0]}" title="${esc(b[2])}" aria-label="Rozet: ${esc(b[2])}${b[4] ? ", kazanıldı" : ", henüz kazanılmadı"}">${I(b[1])}</button>`).join("")}<span class="bdl">Rozetler · dokun</span></div>`;
   $("bdGo").onclick = () => setTab("prog");
+  $("ozStreak").querySelector(".bdrow").onclick = e => { const x = e.target.closest("[data-bdi]"); if(!x) return; const b = B.find(z => z[0] === x.dataset.bdi); if(b) toast(b[4] ? `${b[2]}: kazanıldı` : `${b[2]}: ${b[3]}`); };
 }
 // ================= İLERLEME SEKMELERİ + SERİLER =================
 let wkPick = "this";
@@ -2252,9 +2297,9 @@ document.addEventListener("click", e => { const a = e.target.closest(".anim"); i
 // ================= GÜNLÜK SAYFALAR (özet, yemek, su, hareket) =================
 const RG = (t, inner, n) => `<div class="rgrp" style="--n:${n}"><div class="rgh">${t}</div><div class="rgr">${inner}</div></div>`;
 const fmtV = v => (+v || 0) % 1 && Math.abs(v) < 100 ? wN(v) : fmt(v);
-function ring(val, goal, col, label, u, go){
+function ring(val, goal, col, label, u, go, empty){
   const r = 50, C = 2*Math.PI*r, pc = Math.min(val/(goal||1), 1);
-  return `<div class="ring"${go ? ` data-go="${go}" role="button" tabindex="0" aria-label="${label}: ${fmtV(val)} / ${fmt(goal)} ${u}, aç"` : ""}><div class="rw"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--line)" stroke-width="11"/><circle class="p" cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pc)).toFixed(1)}" transform="rotate(-90 60 60)"/></svg><div class="rv">${fmtV(val)}<small>/ ${fmt(goal)}</small></div></div><b>${label}</b></div>`;
+  return `<div class="ring${empty ? " empty" : ""}"${go ? ` data-go="${go}" role="button" tabindex="0" aria-label="${label}: ${empty ? "henüz girilmedi, ekle" : `${fmtV(val)} / ${fmt(goal)} ${u}, aç`}"` : ""}><div class="rw"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--line)" stroke-width="11"/><circle class="p" cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pc)).toFixed(1)}" transform="rotate(-90 60 60)"/></svg><div class="rv">${empty ? `<span class="radd">+ Ekle</span><small>hedef ${fmt(goal)}</small>` : `${fmtV(val)}<small>/ ${fmt(goal)}</small>`}</div></div><b>${label}</b></div>`;
 }
 // Haftanın özeti (seçili günün haftası, Pazartesi–Pazar; gelecek günler sayılmaz)
 let sumMode = lsGet("sd-sum") === "hafta" ? "hafta" : "gun";
@@ -2338,10 +2383,11 @@ function renderDay(){
   if(sumMode === "hafta") renderWeekSum();
   else {
     $("sumRange").textContent = "";
-    const ringsA = ring(s.k, g.k, "var(--bad)", "Kalori", "kcal", "yemek") + ring(s.p, g.p, "var(--good)", "Protein", "g", "yemek") + ring(d.w, g.w, "#4dabf7", "Su", "bardak", "su");
-    const B = burnedOf(cur), net = B.v ? s.k - B.v : null;
+    const noF = !d.f.length, noW = !(+d.w > 0);
+    const ringsA = ring(s.k, g.k, "var(--bad)", "Kalori", "kcal", "yemek", noF) + ring(s.p, g.p, "var(--good)", "Protein", "g", "yemek", noF) + ring(d.w, g.w, "#4dabf7", "Su", "bardak", "su", noW);
+    const B = burnedOf(cur), net = B.v ? s.k - B.v : null, netCls = net == null || noF ? "" : net < 0 ? "neg" : "pos";
     $("rings").innerHTML = RG("Beslenme", ringsA, 3) + RG("Aktivite", ring(+d.st || 0, g.st, "var(--warn)", "Adım", "", "adim") + ring(B.v, buGoal(cur), "#ae3ec9", isWoDay(cur) ? "Yakılan" : "Yakılan · boş gün", "kcal", "kalori"), 2);
-    $("bal").innerHTML = `<div class="rgh">Denge</div><div>Kalan<strong>${fmt(Math.max(g.k - s.k, 0))}</strong></div><div>Yakılan<strong>${burnTxt(B)}</strong>${bmrOn(cur) ? `<span class="bmrl">BMR ${fmt(bmrOn(cur))}${+d.st > 0 ? " + adım " + fmt(stepKcal(cur)) : ""}${+d.wk > 0 ? " + antrenman " + fmt(+d.wk) : ""}${+d.ck > 0 ? " + kardiyo " + fmt(+d.ck) : ""}${+d.xb > 0 ? " + ekstra " + fmt(+d.xb) : ""}</span>` : ""}</div><div>Açık<strong class="${net == null ? "" : net < 0 ? "neg" : "pos"}">${net == null ? "—" : (net > 0 ? "+" : "") + fmt(net)}</strong></div>`;
+    $("bal").innerHTML = `<div class="rgh">Denge</div><div>Kalan<strong>${fmt(Math.max(g.k - s.k, 0))}</strong></div><div>Yakılan<strong>${burnTxt(B)}</strong>${bmrOn(cur) ? `<span class="bmrl">BMR ${fmt(bmrOn(cur))}${+d.st > 0 ? " + adım " + fmt(stepKcal(cur)) : ""}${+d.wk > 0 ? " + antrenman " + fmt(+d.wk) : ""}${+d.ck > 0 ? " + kardiyo " + fmt(+d.ck) : ""}${+d.xb > 0 ? " + ekstra " + fmt(+d.xb) : ""}</span>` : ""}</div><div>Açık<strong class="${netCls}">${net == null ? "—" : (net > 0 ? "+" : "") + fmt(net)}</strong>${noF && net != null ? `<span class="bmrl nt">Yemek girince netleşir</span>` : ""}</div>`;
   }
   renderHomeWo();
   $("adV").textContent = d.st ? fmt(d.st) + " / " + fmt(g.st) : "— / " + fmt(g.st);
@@ -3004,6 +3050,8 @@ function woProgress(c){
   for(const id of ids){ const l = (root.lifts[id] || []).find(z => z.d === today()); if(l){ exN++; n += l.s.length; vol += l.s.reduce((t, z) => t + z[0] * z[1], 0); } }
   return {sets: n, all, ex: exN, exAll: ids.length, vol};
 }
+const cardMusc = c => { const P = new Set(), S = new Set(); for(const x of c.ex || []){ const [a, b] = muscOf(x.id); a.forEach(k => P.add(k)); b.forEach(k => S.add(k)); } P.forEach(k => S.delete(k)); return [[...P], [...S]]; };
+const agoTxt = ds => { const n = Math.round((new Date(today() + "T12:00") - new Date(ds + "T12:00")) / 864e5); return n <= 0 ? "bugün" : n === 1 ? "dün" : n < 7 ? n + " gün önce" : n < 14 ? "1 hafta önce" : n < 60 ? Math.floor(n / 7) + " hafta önce" : Math.floor(n / 30) + " ay önce"; };
 function renderHomeWo(){
   const el = $("ozWo");
   if(cur !== today()){
@@ -3027,8 +3075,10 @@ function renderHomeWo(){
   if(!c && !d.rest){
     const nx = nextCard();
     el.innerHTML = `<h2>Bugün ne yapıyorsun?</h2><p class="small muted" style="margin:4px 0 10px">Sıradaki: <b>${esc(nx.name)}</b></p>
-      <div class="choose">${root.cards.map(x => `<button type="button" data-choose="${x.id}" class="${x.id === nx.id ? "sug" : ""}">${esc(x.name)}${x.id === nx.id ? "<small>sıradaki</small>" : ""}</button>`).join("")}
-      <button type="button" data-rest="1" class="rest">${I("moon")} Boş gün</button></div>`;
+      <div class="choose">${root.cards.map(x => { const [P] = cardMusc(x), last = Object.keys(root.days).filter(k => root.days[k].wo === x.name && k < today()).sort().pop();
+        return `<button type="button" data-choose="${x.id}" class="ch ${x.id === nx.id ? "sug" : ""}">${x.id === nx.id ? `<span class="tagn">sıradaki</span>` : ""}<div class="wcm">${bodySvg(P, [])}</div>
+          <div class="cht"><b>${esc(x.name)}</b><small class="ago">${last ? "Son: " + agoTxt(last) : "Henüz yapılmadı"}</small><small>${x.ex.length} hareket${P.length ? " · " + P.slice(0, 3).map(k => MUS_TR[k]).join(", ") : ""}</small></div></button>`; }).join("")}
+      <button type="button" data-rest="1" class="ch rest"><div class="wcm rico">${I("moon")}</div><div class="cht"><b>Boş gün</b><small>Bugün dinleniyorum</small></div></button></div>`;
     return;
   }
   // 2) Boş gün: adım
