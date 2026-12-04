@@ -12,7 +12,9 @@ Yasin'in kişisel kalori/su/antrenman takip sitesi: **https://spor-defteri-v1.ve
 
 ## Sohbet düzeni (hak tasarrufu)
 - Yasin her işe **yeni sohbet** açar; başlangıç metni "Sohbet Başlatıcı" sayfasından gelir (https://claude.ai/artifact/496TrRXXLFD4CyT7qdwRwh, kenar çubuğunda sabitli). Bu notu + aşağıdaki "Son durum"u okuyup başla. `index.html` çok büyük: tamamını okuma, `grep -n` ile gereken yeri bul.
-- Yasin **"bitti"** deyince: "Son durum"u güncelle (kalıcı bilgiyi "Yapı" ya da ilgili bölüme taşı; yarım kalan/sıradaki işler en fazla 5 kısa madde; eskiyen maddeleri sil, notu şişirme), commit et ve main'e push et. Cevap tek satır: "Kaydedildi, yeni sohbete geçebilirsin."
+- Yasin **"bitti"** deyince: "Son durum"u güncelle (kalıcı bilgiyi "Yapı" ya da ilgili bölüme taşı; yarım kalan/sıradaki işler en fazla 5 kısa madde; eskiyen maddeleri sil, notu şişirme), aşağıdaki "Sohbet no"yu 1 artır, commit et ve main'e push et. Cevap tek satır: "Kaydedildi, yeni sohbete geçebilirsin. Yeni sohbetin adı: Spor Defteri - <yeni no>"
+- Sohbet adları "Spor Defteri - <no>" (Yasin elle koyar; en büyük no = en yeni). Bu sohbetin numarasını sorarsa "Sohbet no"yu söyle.
+- **Sohbet no: 1**
 
 ## Son durum
 - Ana sayfa güzelleştirme önerileri verildi, Yasin henüz seçmedi: (1) "Bugün ne yapıyorsun?" kartında butonların altındaki boşluk (büyük butonlar + kas haritası/son yapılma ya da kart kendi boyunda), (2) gün başında boş halkalarda "+ Ekle" ve yemek girilmeden "Açık" nötr renk, (3) Seriler: 0'da teşvik yazısı, rozet ikonları soluk + adı, etiketler büyük, (4) üstte tarih seçici başlığın yanına, Gün/Hafta aynı satıra, (5) ana sayfada tek vurgu rengi.
