@@ -881,6 +881,26 @@
   .bdrow .bd.off{opacity:.35;filter:grayscale(1)}
   .bdrow .bd.off svg.i{color:var(--muted)}
   .bdrow .bdl{font-size:12px;color:var(--muted);margin-left:4px}
+
+  /* Bilgisayarda yan menü hep açık */
+  @media (min-width:1100px){
+    body.app-on{padding-left:248px}
+    body.app-on .drawer{transform:none;width:248px;max-width:none;box-shadow:none;transition:none;padding:16px 12px 20px;background:color-mix(in srgb,var(--card) 70%,var(--bg))}
+    body.app-on .drawer-bg,body.app-on #drawerClose,body.app-on #menuBtn{display:none!important}
+    body.app-on .drawer-h{display:none}
+    body.app-on .dprof{margin-top:6px}
+    body.app-on .dprof{margin-bottom:10px}
+    body.app-on #dnav{gap:1px}
+    body.app-on #dnav .sep{display:none}
+    body.app-on #dnav .dlab{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 10px 4px}
+    body.app-on #dnav .dlab:first-child{margin-top:4px}
+    body.app-on #dnav button{min-height:36px;padding:7px 10px;font-size:14px;margin-left:16px;position:relative;border-radius:10px}
+    body.app-on #dnav button::before{content:"";position:absolute;left:-9px;top:-1px;bottom:-1px;width:1px;background:var(--line)}
+    body.app-on #dnav button.on::before{left:-10px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--accent)}
+    body.app-on #dnav button svg.i{width:18px;height:18px}
+    body.app-on #dnav button[data-v=hesap]{margin:14px 0 0}
+    body.app-on #dnav button[data-v=hesap]::before{display:none}
+  }
 </style>
 </head>
 <body>
@@ -1692,7 +1712,8 @@ const shift = (s, n) => { const d = new Date(s+"T12:00"); d.setDate(d.getDate()+
 const dayName = (s, o) => new Date(s+"T12:00").toLocaleDateString("tr-TR", o);
 const blankDay = () => ({f:[], w:0, wo:"", ca:"", st:"", bu:"", kg:""});
 // Yenilikler: okunmamış maddeler siteyi açınca çıkar, "Tamam"a basınca o maddeler bir daha çıkmaz. Yeni madde EN ÜSTE, başlığı benzersiz olsun.
-const NEWS = {id:"2026-12-04a", items:[
+const NEWS = {id:"2026-12-04b", items:[
+  ["menu", "Bilgisayarda yan menü", "Geniş ekranda menü solda hep açık duruyor; sayfalar gruplarının altında, açık olan sayfa işaretli. Telefonda ☰ menü aynı."],
   ["home", "Yenilenen ana sayfa", "Tarih ve Gün/Hafta seçici başlığın yanında. Antrenman seçerken her kartta çalışan kaslar ve en son ne zaman yaptığın görünüyor. Henüz yemek girmediysen halkalarda “+ Ekle” çıkıyor. Serilerde rozetlere dokununca adı ve nasıl kazanılacağı yazıyor."],
   ["utensils", "Zurna dürüm", "Yemek aramada “zurna”: tavuk, et ya da karışık döner seç (patatessiz ~1.050–1.200 kcal, ~50 g protein); istersen içinde patates, kaşar, ekstra sos ekle."],
   ["flame", "Boş gün yakım hedefi", "Hedefler → Aktivite'de iki ayrı yakım hedefi var: antrenman günü ve boş gün. Antrenman yapmadığın günlerde özet halkası boş gün hedefini gösterir."],
@@ -1841,7 +1862,7 @@ function startApp(code, r){
   CUR = code; lsSet("sd-code", code);
   root = fixRoot(r);
   if(migDirty){ migDirty = false; setTimeout(() => save(), 0); }
-  $("vLogin").hidden = true; $("vApp").hidden = false; $("syncBox").hidden = false; $("menuBtn").hidden = false;
+  $("vLogin").hidden = true; $("vApp").hidden = false; $("syncBox").hidden = false; $("menuBtn").hidden = false; document.body.classList.add("app-on"); fillDProf();
   $("codeBtn").textContent = label();
   setSync(ONLINE() ? "" : "Sadece bu cihazda");
   setTab(tab);
@@ -2034,12 +2055,13 @@ function setTab(t){
   for(const b of $("dnav").querySelectorAll("button[data-v]")) b.classList.toggle("on", b.dataset.v === t);
   $("vTitle").textContent = VIEWS[t][1];
   $("datebar").hidden = !DATED.includes(t); $("taskBtn").hidden = t !== "ozet"; $("sumSeg").hidden = t !== "ozet";
-  closeDrawer(); renderAll(); if(t === "hesap") renderAccount(); window.scrollTo({top: 0});
+  closeDrawer(); fillDProf(); renderAll(); if(t === "hesap") renderAccount(); window.scrollTo({top: 0});
 }
 $("dProf").onclick = () => setTab("hesap");
 $("taskBtn").onclick = () => setTab("gorev");
-function openDrawer(){ const n = label() || "Hesap"; $("dName").textContent = n; $("dAv").textContent = (n.trim()[0] || "?").toLocaleUpperCase("tr");
-  const P = root && root.profile || {}; $("dSub").textContent = P.h ? `${P.h} cm · ${String(weightOn(today()) || P.w || "").replace(".", ",")} kg` : "Vücut bilgilerini gir";
+function fillDProf(){ const n = label() || "Hesap"; $("dName").textContent = n; $("dAv").textContent = (n.trim()[0] || "?").toLocaleUpperCase("tr");
+  const P = root && root.profile || {}; $("dSub").textContent = P.h ? `${P.h} cm · ${String(weightOn(today()) || P.w || "").replace(".", ",")} kg` : "Vücut bilgilerini gir"; }
+function openDrawer(){ fillDProf();
   document.body.classList.add("drawer-open"); $("drawer").setAttribute("aria-hidden", "false"); $("drawerClose").focus(); }
 function closeDrawer(){ document.body.classList.remove("drawer-open"); $("drawer").setAttribute("aria-hidden", "true"); }
 $("menuBtn").onclick = openDrawer;
