@@ -869,7 +869,7 @@
 
   /* Boş halka: + Ekle */
   .rv .radd{font-size:15cqw;color:var(--accent)}
-  .ring.empty .p{display:none}
+  .ring.rempty .p{display:none}
   .bal .bmrl.nt{color:var(--muted)}
 
   /* Seriler */
@@ -1007,17 +1007,17 @@
   .tkph b{flex:1;font-size:14px} .tkpn{font-size:12px;font-weight:800;color:var(--tc)}
   .tkpbar{height:4px;border-radius:9px;background:var(--card);overflow:hidden;margin:10px 0} .tkpbar i{display:block;height:100%;background:var(--tc);border-radius:9px;transition:width .3s}
   .tkl{display:flex;flex-direction:column;gap:6px}
-  .tki{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 10px 6px 7px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-align:left;font-size:14px;font-weight:600;justify-content:flex-start;transition:background .15s,border-color .15s}
-  .tki:hover{border-color:color-mix(in srgb,var(--tc) 50%,transparent)}
+  .tkx{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 10px 6px 7px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-align:left;font-size:14px;font-weight:600;justify-content:flex-start;transition:background .15s,border-color .15s}
+  .tkx:hover{border-color:color-mix(in srgb,var(--tc) 50%,transparent)}
   .tkc{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;border:2px solid color-mix(in srgb,var(--tc) 55%,var(--line));transition:background .15s,transform .15s}
   .tkc svg.i{width:14px;height:14px;color:#111;opacity:0}
-  .tki.on{background:color-mix(in srgb,var(--tc) 12%,var(--card));border-color:color-mix(in srgb,var(--tc) 30%,transparent)}
-  .tki.on .tkc{background:var(--tc);border-color:var(--tc);animation:tkpop .25s ease} .tki.on .tkc svg.i{opacity:1}
-  .tki.on .tkn{color:color-mix(in srgb,var(--ink) 70%,transparent)}
+  .tkx.on{background:color-mix(in srgb,var(--tc) 12%,var(--card));border-color:color-mix(in srgb,var(--tc) 30%,transparent)}
+  .tkx.on .tkc{background:var(--tc);border-color:var(--tc);animation:tkpop .25s ease} .tkx.on .tkc svg.i{opacity:1}
+  .tkx.on .tkn{color:color-mix(in srgb,var(--ink) 70%,transparent)}
   .tkn{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25} .tkn small{font-size:11px;font-weight:500;color:var(--muted)}
   .tkst{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:800;color:var(--tc)} .tkst svg.i{width:13px;height:13px}
   @keyframes tkpop{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
-  @media (prefers-reduced-motion:reduce){ .tki.on .tkc{animation:none} }
+  @media (prefers-reduced-motion:reduce){ .tkx.on .tkc{animation:none} }
 
   .restg{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
   .rbox{display:flex;align-items:center;gap:12px;background:var(--card-2);border-radius:16px;padding:10px 14px 10px 10px}
@@ -2745,7 +2745,7 @@ let ringN = 0;
 function ring(val, goal, col, label, u, go, empty){
   const r = 50, C = 2*Math.PI*r, pc = Math.min(val/(goal||1), 1), gr = RGRAD[col], gid = "rg" + (++ringN);
   if(gr) col = `url(#${gid})`;
-  return `<div class="ring${empty ? " empty" : ""}"${go ? ` data-go="${go}" role="button" tabindex="0" aria-label="${label}: ${empty ? "henüz girilmedi, ekle" : `${fmtV(val)} / ${fmt(goal)} ${u}, aç`}"` : ""}><div class="rw"><svg viewBox="0 0 120 120" aria-hidden="true">${gr ? `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${gr[0]}"/><stop offset="1" stop-color="${gr[1]}"/></linearGradient></defs>` : ""}<circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--line)" stroke-width="11"/><circle class="p" style="--c:${C.toFixed(1)}" cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pc)).toFixed(1)}" transform="rotate(-90 60 60)"/></svg><div class="rv">${empty ? `<span class="radd">+ Ekle</span><small>hedef ${fmt(goal)}</small>` : `${fmtV(val)}<small>/ ${fmt(goal)}</small>`}</div></div><b>${label}</b></div>`;
+  return `<div class="ring${empty ? " rempty" : ""}"${go ? ` data-go="${go}" role="button" tabindex="0" aria-label="${label}: ${empty ? "henüz girilmedi, ekle" : `${fmtV(val)} / ${fmt(goal)} ${u}, aç`}"` : ""}><div class="rw"><svg viewBox="0 0 120 120" aria-hidden="true">${gr ? `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${gr[0]}"/><stop offset="1" stop-color="${gr[1]}"/></linearGradient></defs>` : ""}<circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--line)" stroke-width="11"/><circle class="p" style="--c:${C.toFixed(1)}" cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pc)).toFixed(1)}" transform="rotate(-90 60 60)"/></svg><div class="rv">${empty ? `<span class="radd">+ Ekle</span><small>hedef ${fmt(goal)}</small>` : `${fmtV(val)}<small>/ ${fmt(goal)}</small>`}</div></div><b>${label}</b></div>`;
 }
 // Haftanın özeti (seçili günün haftası, Pazartesi–Pazar; gelecek günler sayılmaz)
 let sumMode = lsGet("sd-sum") === "hafta" ? "hafta" : "gun";
@@ -3108,7 +3108,7 @@ function renderTrack(){
   const hr = new Date().getHours(), nowSeg = hr < 12 ? "s" : hr < 18 ? "g" : "a", segRank = k => ({s: 0, g: 1, a: 2})[k];
   const todo = H.filter(x => !hb[x.id]).sort((x, y) => Math.abs(segRank(habSeg(x)) - segRank(nowSeg)) - Math.abs(segRank(habSeg(y)) - segRank(nowSeg)));
   const nxt = todo[0] || S.find(x => !sp[x.id]);
-  const item = (x, on, attr, st, sub) => `<button class="tki ${on ? "on" : ""}" ${attr}="${x.id}"><span class="tkc">${I("check")}</span><span class="tkn">${esc(x.name)}${sub ? `<small>${sub}</small>` : ""}</span>${st > 1 ? `<span class="tkst">${I("flame")}${st}</span>` : ""}</button>`;
+  const item = (x, on, attr, st, sub) => `<button class="tkx ${on ? "on" : ""}" ${attr}="${x.id}"><span class="tkc">${I("check")}</span><span class="tkn">${esc(x.name)}${sub ? `<small>${sub}</small>` : ""}</span>${st > 1 ? `<span class="tkst">${I("flame")}${st}</span>` : ""}</button>`;
   const panel = (key, title, ic, L, map, attr, stf, subf) => { if(!L.length) return ""; const n = L.filter(x => map[x.id]).length;
     return `<div class="tkp tk-${key} ${n === L.length ? "full" : ""}"><div class="tkph"><span class="tkpi">${I(ic)}</span><b>${title}</b><span class="tkpn">${n}/${L.length}</span></div>
       <div class="tkpbar"><i style="width:${n / L.length * 100}%"></i></div><div class="tkl">${L.map(x => item(x, map[x.id], attr, stf(x.id), subf(x))).join("")}</div></div>`; };
