@@ -945,6 +945,84 @@
   #ozMove{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px;padding:12px;margin-bottom:16px}
   #ozMove>.tip{margin:0!important}
   #ozMove>.tip[hidden]{display:none!important}
+
+  /* Ana sayfa bölümleri: sıra ve genişlik ayarlı */
+  .hoff{display:none!important}
+  #vOzet{display:flex;flex-direction:column}
+  #vOzet>.ozedit{order:999;display:flex;justify-content:center;margin:4px 0 0}
+  #ozEditBtn svg.i{width:16px;height:16px;margin-right:4px}
+  @media (min-width:1000px){
+    #vOzet{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-flow:row dense;gap:16px;align-items:start}
+    #vOzet>.card{grid-row:auto!important;margin:0}
+    #vOzet>[data-span="3"],#vOzet>#ozWeek,#vOzet>.ozedit{grid-column:1 / -1!important}
+    #vOzet>[data-span="2"]{grid-column:span 2!important}
+    #vOzet>[data-span="1"]{grid-column:span 1!important}
+    #ozWeek{order:0!important}
+    #ozWo,#ozStreak{align-self:stretch}
+  }
+  .hwh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+  .hwh h2{margin:0;display:flex;align-items:center;gap:8px} .hwh h2 svg.i{width:18px;height:18px;color:var(--accent)}
+  .kgw-top{display:flex;align-items:baseline;gap:10px} .kgw-top b{font-size:30px;font-weight:800;letter-spacing:-.02em} .kgw-top b small{font-size:14px;color:var(--muted);font-weight:600}
+  .kgw-top span{font-size:13px;font-weight:800}
+  .kgw-svg{width:100%;height:90px;display:block;margin-top:8px}
+  .c7{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;position:relative}
+  .c7d{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;border-radius:10px;padding:4px 0}
+  .c7d:hover{background:var(--card-2)}
+  .c7b{position:relative;width:100%;max-width:34px;height:110px;background:var(--card-2);border-radius:9px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:0 4px}
+  .c7b::after{content:"";position:absolute;left:0;right:0;top:var(--gy);border-top:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent)}
+  .c7b i{display:block;width:60%;border-radius:6px 6px 2px 2px;background:linear-gradient(#fda4af,#f43f5e)}
+  .c7b i.over{background:linear-gradient(#fdba74,#ea580c)}
+  .c7b u{display:block;width:22%;border-radius:4px 4px 2px 2px;background:linear-gradient(#c4b5fd,#8b5cf6)}
+  .c7d b{font-size:11px;font-weight:800} .c7d span{font-size:11px;color:var(--muted)} .c7d.t span{color:var(--accent);font-weight:800}
+  .c7l{display:flex;gap:14px;margin-top:8px;font-size:11px;color:var(--muted)} .c7l span{display:flex;align-items:center;gap:5px}
+  .c7l i,.c7l u{display:inline-block;width:10px;height:10px;border-radius:3px;background:#f43f5e} .c7l u{background:#8b5cf6}
+  .qw-top{display:flex;align-items:baseline;justify-content:space-between} .qw-top b{font-size:26px;font-weight:800} .qw-top b small{font-size:13px;color:var(--muted)} .qw-top span{font-size:13px;color:var(--muted)}
+  .qw-bar{height:10px;border-radius:9px;background:var(--card-2);overflow:hidden;margin:10px 0 12px} .qw-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#7dd3fc,#3b82f6)}
+  .qw-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .qw-btns button{display:flex;flex-direction:column;gap:0;background:var(--card-2);color:var(--ink);border:1px solid var(--line);border-radius:12px;min-height:54px}
+  .qw-btns button:hover{border-color:#3b82f6} .qw-btns b{font-size:15px;color:#60a5fa} .qw-btns small{font-size:11px;color:var(--muted);font-weight:600}
+  .hwl{display:flex;flex-direction:column;gap:6px}
+  .hwr{display:flex;align-items:center;gap:10px;background:var(--card-2);border-radius:14px;padding:8px 8px 8px 10px}
+  .hwr.off{opacity:.8} .hwr .hwt{flex:1;min-width:0;display:flex;flex-direction:column} .hwr .hwt small{font-size:12px;color:var(--muted)}
+  .hwr .icon{min-width:34px;min-height:34px;padding:0}
+
+  /* Boş gün: kompakt */
+  .restc{display:flex;align-items:center;gap:14px}
+  .restc .rcic{width:48px;height:48px;border-radius:14px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,rgba(167,139,250,.25),rgba(59,130,246,.15))}
+  .restc .rcic svg.i{width:24px;height:24px;color:#a78bfa}
+  .restc .rct{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px} .restc .rct b{font-size:17px} .restc .rct small{font-size:13px;color:var(--muted)} .restc .rct small b{font-size:13px;color:var(--ink)}
+
+  /* Bugünkü takip: yeni */
+  .tkhead{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .tkring{position:relative;width:64px;height:64px;flex:none} .tkring svg{width:100%;height:100%;display:block}
+  .tkring>b{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;font-weight:800} .tkring>b small{font-size:10px;font-weight:700;color:var(--muted)}
+  .tkring>b{display:flex;align-items:center;justify-content:center;gap:1px}
+  .tkht{flex:1;min-width:0} .tkht h2{margin:0} .tkht small{font-size:13px;color:var(--muted)} .tkht small b{color:var(--ink)}
+  .tkgrid{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+  .tkp{--tc:#fbbf24;background:var(--card-2);border-radius:18px;padding:12px;border:1px solid transparent;transition:border-color .2s}
+  .tkp.tk-g{--tc:#38bdf8} .tkp.tk-a{--tc:#a78bfa} .tkp.tk-sp{--tc:#f472b6}
+  .tkp.full{border-color:color-mix(in srgb,var(--tc) 45%,transparent);background:color-mix(in srgb,var(--tc) 7%,var(--card-2))}
+  .tkph{display:flex;align-items:center;gap:8px}
+  .tkpi{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--tc) 18%,transparent)} .tkpi svg.i{width:16px;height:16px;color:var(--tc)}
+  .tkph b{flex:1;font-size:14px} .tkpn{font-size:12px;font-weight:800;color:var(--tc)}
+  .tkpbar{height:4px;border-radius:9px;background:var(--card);overflow:hidden;margin:10px 0} .tkpbar i{display:block;height:100%;background:var(--tc);border-radius:9px;transition:width .3s}
+  .tkl{display:flex;flex-direction:column;gap:6px}
+  .tki{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 10px 6px 7px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-align:left;font-size:14px;font-weight:600;justify-content:flex-start;transition:background .15s,border-color .15s}
+  .tki:hover{border-color:color-mix(in srgb,var(--tc) 50%,transparent)}
+  .tkc{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;border:2px solid color-mix(in srgb,var(--tc) 55%,var(--line));transition:background .15s,transform .15s}
+  .tkc svg.i{width:14px;height:14px;color:#111;opacity:0}
+  .tki.on{background:color-mix(in srgb,var(--tc) 12%,var(--card));border-color:color-mix(in srgb,var(--tc) 30%,transparent)}
+  .tki.on .tkc{background:var(--tc);border-color:var(--tc);animation:tkpop .25s ease} .tki.on .tkc svg.i{opacity:1}
+  .tki.on .tkn{color:color-mix(in srgb,var(--ink) 70%,transparent)}
+  .tkn{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25} .tkn small{font-size:11px;font-weight:500;color:var(--muted)}
+  .tkst{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:800;color:var(--tc)} .tkst svg.i{width:13px;height:13px}
+  @keyframes tkpop{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+  @media (prefers-reduced-motion:reduce){ .tki.on .tkc{animation:none} }
+
+  .restg{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+  .rbox{display:flex;align-items:center;gap:12px;background:var(--card-2);border-radius:16px;padding:10px 14px 10px 10px}
+  .rbox .wcm{width:78px;padding:4px;background:var(--card);border-radius:12px}
+  .rbt{display:flex;flex-direction:column;gap:2px;min-width:0} .rbt .rgh{margin:0} .rbt b{font-size:15px} .rbt small{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -1025,7 +1103,7 @@
       </div>
     <!-- ÖZET (ana sayfa) -->
     <section id="vOzet">
-      <div class="card">
+      <div class="card" id="ozSum">
         <span id="sumRange" hidden></span>
         <div class="rings" id="rings"></div><div class="bal" id="bal"></div>
         <div class="wstrip" id="wStrip" hidden></div>
@@ -1034,6 +1112,10 @@
       <div class="card" id="ozWeek" hidden></div>
       <div class="card" id="ozStreak"></div>
       <div class="card" id="ozTrack" hidden></div>
+      <div class="card hw" id="ozKgW"></div>
+      <div class="card hw" id="ozCal7"></div>
+      <div class="card hw" id="ozWaterW"></div>
+      <div class="ozedit" id="ozEditRow"><button class="ghost small-btn" id="ozEditBtn"><i data-i="sliders"></i> Ana sayfayı düzenle</button></div>
     </section>
 
     <!-- YEMEK -->
@@ -1757,7 +1839,10 @@ const shift = (s, n) => { const d = new Date(s+"T12:00"); d.setDate(d.getDate()+
 const dayName = (s, o) => new Date(s+"T12:00").toLocaleDateString("tr-TR", o);
 const blankDay = () => ({f:[], w:0, wo:"", ca:"", st:"", bu:"", kg:""});
 // Yenilikler: okunmamış maddeler siteyi açınca çıkar, "Tamam"a basınca o maddeler bir daha çıkmaz. Yeni madde EN ÜSTE, başlığı benzersiz olsun.
-const NEWS = {id:"2026-12-04c", items:[
+const NEWS = {id:"2026-12-04d", items:[
+  ["sliders", "Ana sayfayı düzenle", "Ana sayfanın en altındaki “Ana sayfayı düzenle” ile bölümleri ekle, kaldır, sırala. Yeni bölümler: Kilo grafiği, Son 7 gün (kalori + protein çubukları), Hızlı su."],
+  ["check", "Yeni Bugünkü takip", "Yüzde halkası, sıradaki iş ve Sabah / Gün içi / Akşam / Takviyeler panelleri; her biri kendi renginde."],
+  ["moon", "Dinlenme günü kartı", "Boş günde hangi kasların toparlandığı ve sıradaki antrenmanın kasları görünüyor."],
   ["layers", "Bölüm sayfaları", "Menüde Kalori, Günlük giriş, Antrenman gibi grup başlıklarına bas: o bölümün sayfaları büyük kartlarla, bugünkü durumlarıyla açılır."],
   ["check", "Daha kolay alışkanlıklar", "Alışkanlığın kartına dokunman işaretlemeye yetiyor. Sıklık ayarı Düzenle'de; bilgisayarda Sabah / Gün içi / Akşam yan yana. Hazır liste kısa başlar, “Tümünü göster” ile açılır."],
   ["bell", "Hatırlatmalar üstte", "Dünün adımı, tartı, ölçü ve su hatırlatmaları artık ana sayfanın en üstünde."],
@@ -2110,7 +2195,7 @@ function setTab(t){
 $("dProf").onclick = () => setTab("hesap");
 $("taskBtn").onclick = () => setTab("gorev");
 function fillDProf(){ const n = label() || "Hesap"; $("dName").textContent = n; $("dAv").textContent = (n.trim()[0] || "?").toLocaleUpperCase("tr");
-  const P = root && root.profile || {}; $("dSub").textContent = P.h ? `${P.h} cm · ${String(weightOn(today()) || P.w || "").replace(".", ",")} kg` : "Vücut bilgilerini gir"; }
+  const P = root && root.profile || {}; $("dSub").textContent = P.h ? `${P.h} cm · ${String(Math.round((weightOn(today()) || +P.w || 0) * 10) / 10).replace(".", ",")} kg` : "Vücut bilgilerini gir"; }
 function openDrawer(){ fillDProf();
   document.body.classList.add("drawer-open"); $("drawer").setAttribute("aria-hidden", "false"); $("drawerClose").focus(); }
 function closeDrawer(){ document.body.classList.remove("drawer-open"); $("drawer").setAttribute("aria-hidden", "true"); }
@@ -2159,6 +2244,73 @@ function renderGrup(){
 }
 document.addEventListener("click", e => { const x = e.target.closest("[data-grp]"); if(!x) return; gKey = x.dataset.grp; listOverride = false; setTab("grup"); });
 document.addEventListener("keydown", e => { const x = e.target.closest && e.target.closest("[data-grp]"); if(x && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); gKey = x.dataset.grp; setTab("grup"); } });
+
+// ================= ANA SAYFA BÖLÜMLERİ (ekle / çıkar / sırala) =================
+// [anahtar, kutu id, ad, açıklama, PC'de sütun genişliği (3 üzerinden), ikon]
+const HOMEW = [["sum","ozSum","Günün özeti","Halkalar ve denge",3,"home"],["wo","ozWo","Antrenman","Bugün ne yapıyorsun, ilerleme",2,"dumbbell"],["streak","ozStreak","Seriler","Seriler ve rozetler",1,"flame"],
+  ["track","ozTrack","Bugünkü takip","Alışkanlıklar ve takviyeler",3,"check"],["kg","ozKgW","Kilo grafiği","Son 30 tartı, hedefe kalan",1,"scale"],["cal7","ozCal7","Son 7 gün","Günlük kalori ve protein çubukları",2,"chartbar"],["water","ozWaterW","Hızlı su","Tek dokunuşla su ekle",1,"droplet"]];
+const HOME_OFF0 = ["kg","cal7","water"];
+function homeCfg(){
+  const h = root.home || {order: HOMEW.map(w => w[0]), off: HOME_OFF0.slice()};
+  for(const w of HOMEW) if(!h.order.includes(w[0])){ h.order.push(w[0]); if(root.home && !h.off.includes(w[0])) h.off.push(w[0]); }
+  h.order = h.order.filter(k => HOMEW.some(w => w[0] === k)); return h;
+}
+function applyHome(){
+  const h = homeCfg();
+  for(const [k, id, , , span] of HOMEW){ const el = $(id); if(!el) continue; el.style.order = h.order.indexOf(k) + 1; el.dataset.span = span; el.classList.toggle("hoff", h.off.includes(k)); }
+}
+function renderHomeX(){
+  applyHome(); const h = homeCfg(), g = root.goals;
+  if(!h.off.includes("kg")){
+    const ks = Object.keys(root.days).filter(k => +root.days[k].kg > 0).sort(), pts = ks.slice(-30).map(k => [k, +root.days[k].kg]), T = +g.kgT || 0, f1 = v => String(Math.round(v * 10) / 10).replace(".", ",");
+    let body = `<p class="small muted" style="margin:8px 0 0">Kilo girdikçe grafiğin burada çıkar.</p>`;
+    if(pts.length){ const L = pts[pts.length - 1][1], F = pts[0][1], df = Math.round((L - F) * 10) / 10;
+      body = `<div class="kgw-top"><b>${f1(L)}<small> kg</small></b>${pts.length > 1 ? `<span class="${df <= 0 ? "neg" : "pos"}">${df > 0 ? "+" : ""}${f1(df)} kg</span>` : ""}</div>`;
+      if(pts.length > 1){ const vs = pts.map(p => p[1]).concat(T ? [T] : []), mn = Math.min(...vs) - .3, mx = Math.max(...vs) + .3, X = i => i / (pts.length - 1) * 300, Y = v => 76 - (v - mn) / (mx - mn) * 70;
+        const line = pts.map((p, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join(" ");
+        body += `<svg class="kgw-svg" viewBox="0 0 300 80" preserveAspectRatio="none"><defs><linearGradient id="kgwf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".35"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>${T ? `<line x1="0" x2="300" y1="${Y(T).toFixed(1)}" y2="${Y(T).toFixed(1)}" stroke="var(--muted)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>` : ""}<path d="${line} L300 80 L0 80 Z" fill="url(#kgwf)"/><path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>`; }
+      body += `<p class="small muted" style="margin:6px 0 0">${pts.length} tartı · ${agoTxt(pts[pts.length - 1][0])}${T ? ` · hedef ${f1(T)} kg, ${Math.abs(L - T) < .1 ? "hedeftesin" : f1(Math.abs(L - T)) + " kg kaldı"}` : ""}</p>`; }
+    $("ozKgW").innerHTML = `<div class="hwh"><h2>${I("scale")} Kilo</h2><button class="linkish small" data-go="hareket">Tümü →</button></div>${body}`;
+  }
+  if(!h.off.includes("cal7")){
+    const D = Array.from({length: 7}, (_, i) => shift(today(), i - 6)).map(ds => { const d = root.days[ds] || blankDay(); return {ds, s: sum(d), n: (d.f || []).length}; });
+    const mx = Math.max(g.k * 1.15, ...D.map(x => x.s.k)) || 1, gy = (1 - g.k / mx) * 100;
+    $("ozCal7").innerHTML = `<div class="hwh"><h2>${I("chartbar")} Son 7 gün</h2><span class="small muted">çizgi = hedef ${fmt(g.k)} kcal</span></div>
+      <div class="c7" style="--gy:${gy}%">${D.map(x => `<div class="c7d ${x.ds === today() ? "t" : ""}" data-day="${x.ds}" role="button" tabindex="0" title="${dayName(x.ds, {weekday:"long"})}: ${fmt(x.s.k)} kcal, ${fmt(x.s.p)} g protein"><div class="c7b"><i class="${x.s.k > g.k * 1.1 ? "over" : ""}" style="height:${x.n ? x.s.k / mx * 100 : 0}%"></i><u style="height:${x.n ? Math.min(100, x.s.p / (g.p || 1) * 100) : 0}%"></u></div><b>${x.n ? fmt(x.s.k) : "—"}</b><span>${dayName(x.ds, {weekday:"short"})}</span></div>`).join("")}</div>
+      <div class="c7l"><span><i></i>Kalori</span><span><u></u>Protein (hedefe göre)</span></div>`;
+  }
+  if(!h.off.includes("water")){
+    const d = root.days[cur] || blankDay(), pc = Math.min(100, (+d.w || 0) / (g.w || 1) * 100);
+    $("ozWaterW").innerHTML = `<div class="hwh"><h2>${I("droplet")} Su</h2><button class="linkish small" data-go="su">Tümü →</button></div>
+      <div class="qw-top"><b>${wN(d.w)}<small> / ${g.w} bardak</small></b><span>${liters(+d.w || 0)}</span></div><div class="qw-bar"><i style="width:${pc}%"></i></div>
+      <div class="qw-btns">${[[200, "Küçük"], [250, "Bardak"], [500, "Yarım L"]].map(([ml, t]) => `<button data-qml="${ml}"><b>+${ml}</b><small>${t}</small></button>`).join("")}</div>`;
+  }
+}
+document.addEventListener("click", e => { const q = e.target.closest("[data-qml]"); if(q){ addMl(+q.dataset.qml, "Ana sayfadan"); renderHomeX(); toast(`${q.dataset.qml} ml su eklendi`); return; }
+  const c = e.target.closest(".c7d[data-day]"); if(c){ cur = c.dataset.day; sumMode = "gun"; lsSet("sd-sum", "gun"); renderDay(); window.scrollTo({top: 0, behavior: "smooth"}); } });
+function homeSheet(){
+  const h = homeCfg(), on = HOMEW.filter(w => !h.off.includes(w[0])).sort((a, b) => h.order.indexOf(a[0]) - h.order.indexOf(b[0])), off = HOMEW.filter(w => h.off.includes(w[0]));
+  const row = (w, i, isOn) => `<div class="hwr ${isOn ? "" : "off"}"><span class="hico sm">${I(w[5])}</span><div class="hwt"><b>${w[2]}</b><small>${w[3]}</small></div>
+    ${isOn ? `<button class="ghost icon" data-hwm="${w[0]}:-1" ${i === 0 ? "disabled" : ""} aria-label="Yukarı">↑</button><button class="ghost icon" data-hwm="${w[0]}:1" ${i === on.length - 1 ? "disabled" : ""} aria-label="Aşağı">↓</button><button class="ghost small-btn" data-hwt="${w[0]}">Kaldır</button>`
+      : `<button class="small-btn" data-hwt="${w[0]}">+ Ekle</button>`}</div>`;
+  openSheet(`<h2 style="margin:0 0 4px">Ana sayfayı düzenle</h2><p class="small muted" style="margin:0 0 12px">Görmek istediklerini ekle, sırasını değiştir.</p>
+    <div class="hwl">${on.map((w, i) => row(w, i, true)).join("")}</div>${off.length ? `<div class="dlab" style="padding:14px 2px 6px">Eklenebilir</div><div class="hwl">${off.map(w => row(w, 0, false)).join("")}</div>` : ""}
+    <div class="row" style="justify-content:space-between;margin-top:16px"><button class="ghost small-btn" data-hwreset>Varsayılana dön</button><button class="small-btn" data-hwdone>Tamam</button></div>`);
+}
+$("ozEditBtn").onclick = homeSheet;
+$("sheet").addEventListener("click", e => {
+  const t = e.target.closest("[data-hwt],[data-hwm],[data-hwreset],[data-hwdone]"); if(!t) return;
+  if(t.dataset.hwdone != null && t.hasAttribute("data-hwdone")){ closeSheet(); return; }
+  const h = homeCfg();
+  if(t.hasAttribute("data-hwreset")) delete root.home;
+  else {
+    if(t.dataset.hwt){ const k = t.dataset.hwt; if(h.off.includes(k)){ h.off = h.off.filter(x => x !== k); h.order = h.order.filter(x => x !== k); h.order.push(k); } else h.off.push(k); }
+    if(t.dataset.hwm){ const [k, dir] = t.dataset.hwm.split(":"), vis = h.order.filter(x => !h.off.includes(x)), i = vis.indexOf(k), o = vis[i + +dir];
+      if(o){ const a = h.order.indexOf(k), b = h.order.indexOf(o); h.order[a] = o; h.order[b] = k; } }
+    root.home = h;
+  }
+  save(); renderAll(); renderHomeX(); homeSheet();
+});
 // ================= SERİLER + ROZETLER =================
 // Seri: bugün tuttuysa bugünden, tutmadıysa dünden geriye sayılır (bugün henüz bozulmuş sayılmaz)
 function streak(ok){ let n = 0, ds = today(); if(!ok(ds)) ds = shift(ds, -1); while(n < 3650 && ok(ds)){ n++; ds = shift(ds, -1); } return n; }
@@ -2405,9 +2557,12 @@ document.addEventListener("click", e => { const a = e.target.closest(".anim"); i
 // ================= GÜNLÜK SAYFALAR (özet, yemek, su, hareket) =================
 const RG = (t, inner, n) => `<div class="rgrp" style="--n:${n}"><div class="rgh">${t}</div><div class="rgr">${inner}</div></div>`;
 const fmtV = v => (+v || 0) % 1 && Math.abs(v) < 100 ? wN(v) : fmt(v);
+const RGRAD = {"var(--bad)": ["#fda4af", "#f43f5e"], "var(--good)": ["#c4b5fd", "#8b5cf6"], "#4dabf7": ["#7dd3fc", "#3b82f6"], "var(--warn)": ["#86efac", "#10b981"], "#ae3ec9": ["#fde68a", "#f97316"]};
+let ringN = 0;
 function ring(val, goal, col, label, u, go, empty){
-  const r = 50, C = 2*Math.PI*r, pc = Math.min(val/(goal||1), 1);
-  return `<div class="ring${empty ? " empty" : ""}"${go ? ` data-go="${go}" role="button" tabindex="0" aria-label="${label}: ${empty ? "henüz girilmedi, ekle" : `${fmtV(val)} / ${fmt(goal)} ${u}, aç`}"` : ""}><div class="rw"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--line)" stroke-width="11"/><circle class="p" cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pc)).toFixed(1)}" transform="rotate(-90 60 60)"/></svg><div class="rv">${empty ? `<span class="radd">+ Ekle</span><small>hedef ${fmt(goal)}</small>` : `${fmtV(val)}<small>/ ${fmt(goal)}</small>`}</div></div><b>${label}</b></div>`;
+  const r = 50, C = 2*Math.PI*r, pc = Math.min(val/(goal||1), 1), gr = RGRAD[col], gid = "rg" + (++ringN);
+  if(gr) col = `url(#${gid})`;
+  return `<div class="ring${empty ? " empty" : ""}"${go ? ` data-go="${go}" role="button" tabindex="0" aria-label="${label}: ${empty ? "henüz girilmedi, ekle" : `${fmtV(val)} / ${fmt(goal)} ${u}, aç`}"` : ""}><div class="rw"><svg viewBox="0 0 120 120" aria-hidden="true">${gr ? `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${gr[0]}"/><stop offset="1" stop-color="${gr[1]}"/></linearGradient></defs>` : ""}<circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--line)" stroke-width="11"/><circle class="p" cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pc)).toFixed(1)}" transform="rotate(-90 60 60)"/></svg><div class="rv">${empty ? `<span class="radd">+ Ekle</span><small>hedef ${fmt(goal)}</small>` : `${fmtV(val)}<small>/ ${fmt(goal)}</small>`}</div></div><b>${label}</b></div>`;
 }
 // Haftanın özeti (seçili günün haftası, Pazartesi–Pazar; gelecek günler sayılmaz)
 let sumMode = lsGet("sd-sum") === "hafta" ? "hafta" : "gun";
@@ -2765,14 +2920,19 @@ function renderTrack(){
   const H = root.habits || [], S = root.supp || [], d = root.days[cur] || blankDay(), hb = d.hb || {}, sp = d.sp || {};
   $("ozTrack").hidden = !(H.length || S.length);
   if($("ozTrack").hidden) return;
-  const done = H.filter(x => hb[x.id]).length + S.filter(x => sp[x.id]).length, all = H.length + S.length;
-  const row = (x, on, attr, st) => `<button class="trow ${on ? "on" : ""}" ${attr}="${x.id}"><span class="tck">${on ? I("check") : ""}</span><span class="tn">${esc(x.name)}${x.dose ? `<small>${esc(x.dose)}</small>` : attr === "data-hb" && habW(x) ? `<small>Bu hafta ${habWeekN(x.id, monOf(cur))}/${x.f}</small>` : attr === "data-hb" && habHint(x) ? `<small>${habHint(x)}</small>` : ""}</span>${st > 1 ? `<span class="tst">${I("flame")}${st}</span>` : ""}</button>`;
-  const col = (title, ic, L, map, attr, stf) => { const n = L.filter(x => map[x.id]).length;
-    return `<div class="tcol"><div class="tch"><span class="hico sm">${I(ic)}</span><b>${title}</b><span class="tcn">${n}/${L.length}</span></div>
-      <div class="tbar"><i style="width:${L.length ? n / L.length * 100 : 0}%"></i></div>
-      <div class="trows">${attr === "data-hb" ? HSEG.map(([k, t]) => { const G = L.filter(x => habSeg(x) === k); return G.length ? `<div class="tseg">${t}</div>` + G.map(x => row(x, map[x.id], attr, stf(x.id))).join("") : ""; }).join("") : L.map(x => row(x, map[x.id], attr, stf(x.id))).join("")}</div></div>`; };
-  $("ozTrack").innerHTML = `<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:14px"><h2 style="margin:0">${I("check")} Bugünkü takip</h2><span class="tall ${done === all ? "ok" : ""}">${done === all ? "Hepsi tamam" : `${done} / ${all}`}</span></div>
-    <div class="tcols">${H.length ? col("Alışkanlıklar", "check", H, hb, "data-hb", habStreak) : ""}${S.length ? col("Takviyeler", "pill", S, sp, "data-sp", suppStreak) : ""}</div>`;
+  const done = H.filter(x => hb[x.id]).length + S.filter(x => sp[x.id]).length, all = H.length + S.length, pct = all ? done / all : 0;
+  const hr = new Date().getHours(), nowSeg = hr < 12 ? "s" : hr < 18 ? "g" : "a", segRank = k => ({s: 0, g: 1, a: 2})[k];
+  const todo = H.filter(x => !hb[x.id]).sort((x, y) => Math.abs(segRank(habSeg(x)) - segRank(nowSeg)) - Math.abs(segRank(habSeg(y)) - segRank(nowSeg)));
+  const nxt = todo[0] || S.find(x => !sp[x.id]);
+  const item = (x, on, attr, st, sub) => `<button class="tki ${on ? "on" : ""}" ${attr}="${x.id}"><span class="tkc">${I("check")}</span><span class="tkn">${esc(x.name)}${sub ? `<small>${sub}</small>` : ""}</span>${st > 1 ? `<span class="tkst">${I("flame")}${st}</span>` : ""}</button>`;
+  const panel = (key, title, ic, L, map, attr, stf, subf) => { if(!L.length) return ""; const n = L.filter(x => map[x.id]).length;
+    return `<div class="tkp tk-${key} ${n === L.length ? "full" : ""}"><div class="tkph"><span class="tkpi">${I(ic)}</span><b>${title}</b><span class="tkpn">${n}/${L.length}</span></div>
+      <div class="tkpbar"><i style="width:${n / L.length * 100}%"></i></div><div class="tkl">${L.map(x => item(x, map[x.id], attr, stf(x.id), subf(x))).join("")}</div></div>`; };
+  const hsub = x => habW(x) ? `Bu hafta ${habWeekN(x.id, monOf(cur))}/${x.f}` : habHint(x) ? habHint(x).split(":")[0].split(";")[0] : "";
+  const R = 26, C = 2 * Math.PI * R;
+  $("ozTrack").innerHTML = `<div class="tkhead"><div class="tkring"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="tkg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><circle cx="32" cy="32" r="${R}" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="url(#tkg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - pct)).toFixed(1)}" transform="rotate(-90 32 32)"/></svg><b>${Math.round(pct * 100)}<small>%</small></b></div>
+    <div class="tkht"><h2>Bugünkü takip</h2><small>${done === all ? "Hepsi tamam, harika gün!" : `${all - done} kaldı${nxt ? ` · sıradaki: <b>${esc(nxt.name)}</b>` : ""}`}</small></div><button class="ghost small-btn" data-go="hab">Düzenle</button></div>
+    <div class="tkgrid">${HSEG.map(([k, t, ic]) => panel(k, t, ic, H.filter(x => habSeg(x) === k), hb, "data-hb", habStreak, hsub)).join("")}${panel("sp", "Takviyeler", "pill", S, sp, "data-sp", suppStreak, x => esc(x.dose || ""))}</div>`;
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-hb],[data-hbrm],[data-hbadd],[data-hbmv],[data-hbup],[data-hbdn]"); if(!b) return;
@@ -2806,7 +2966,7 @@ document.addEventListener("click", e => {
 });
 $("spForm").onsubmit = e => { e.preventDefault(); const n = $("spName").value.trim(); if(!n) return; root.supp = root.supp || []; root.supp.push({id: Math.random().toString(36).slice(2, 8), name: n, dose: $("spDose").value.trim()}); $("spName").value = $("spDose").value = ""; save(); renderSupp(); };
 function renderHareket(d){
-  checkBadges(); if(tab === "gorev") renderTasks(); if(tab === "ozet"){ renderStreaks(); renderWeekCard(); }
+  checkBadges(); if(tab === "gorev") renderTasks(); if(tab === "ozet"){ renderStreaks(); renderWeekCard(); renderHomeX(); }
   renderSupp(); renderHab(); renderTrack();
   renderMeas();
   if($("hWoS")) $("hWoS").innerHTML = d.wo ? `<span style="color:var(--good);font-weight:700">✓ ${esc(d.wo)}</span>${+d.ca > 0 ? ` · ${fmt(+d.ca)} dk kardiyo` : ""}` : (+d.ca > 0 ? `${fmt(+d.ca)} dk kardiyo` : "Bu gün antrenman yok");
@@ -3199,8 +3359,11 @@ function renderHomeWo(){
   }
   // 2) Boş gün: adım
   if(!c && d.rest){
-    el.innerHTML = `<div class="wohead"><h2>${I("moon")} Boş gün</h2><button class="ghost small-btn" id="woChange">Değiştir</button></div>
-      <p class="small muted" style="margin:4px 0 0">Bugün antrenman yok.</p>`;
+    const nx = nextCard();
+    const {F} = fatigue(), tired = Object.keys(MUS_TR).filter(k => fgLv(F[k])).sort((a, b) => F[b] - F[a]), [NP] = nx ? cardMusc(nx) : [[]];
+    el.innerHTML = `<div class="restc"><span class="rcic">${I("moon")}</span><div class="rct"><b>Dinlenme günü</b><small>Bugün antrenman yok, kasların toparlanıyor.</small></div><button class="ghost small-btn" id="woChange">Değiştir</button></div>
+      <div class="restg"><div class="rbox"><div class="wcm">${bodySvg(k => fgLv(F[k]) ? "f" + fgLv(F[k]) : "m0")}</div><div class="rbt"><span class="rgh">Toparlanma</span><b>${tired.length ? tired.slice(0, 3).map(k => MUS_TR[k]).join(", ") : "Bütün kaslar dinlenmiş"}</b><small>${tired.length ? "hâlâ yorgun, bugün dinlendir" : "Son 3 günde yorulan kas yok"}</small></div></div>
+      ${nx ? `<div class="rbox"><div class="wcm">${bodySvg(NP, [])}</div><div class="rbt"><span class="rgh">Sonraki antrenman</span><b>${esc(nx.name)}</b><small>${NP.slice(0, 3).map(k => MUS_TR[k]).join(", ") || nx.ex.length + " hareket"}</small></div></div>` : ""}</div>`;
     return;
   }
   // 3) Kart seçili / sürüyor / bitti
