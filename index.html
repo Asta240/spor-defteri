@@ -1245,6 +1245,25 @@
 
   .wvibe{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:8px 14px 8px 10px;border-radius:99px;background:color-mix(in srgb,var(--wl) 10%,transparent);font-size:14px;color:var(--wl)}
   .wvibe i{width:14px;height:14px;border-radius:50%;background:var(--wa);margin-right:-12px;border:2px solid var(--wd)} .wvibe i:nth-child(2){background:var(--wb)} .wvibe i:nth-child(3){background:var(--w1);margin-right:2px} .wvibe b{color:var(--wb)}
+
+  /* ---- Akıcılık: filtre/blur yok, sadece transform + opacity ---- */
+  .haur,.wraur,#wrStory .wraur.big{filter:none!important;opacity:1!important}
+  .haur i,.wraur i{will-change:transform;opacity:.55!important}
+  .haur i:nth-child(1){background:radial-gradient(circle,#8b5cf6 0%,transparent 68%)!important;width:70%!important}
+  .haur i:nth-child(2){background:radial-gradient(circle,#f43f5e 0%,transparent 68%)!important;width:60%!important}
+  .haur i:nth-child(3){background:radial-gradient(circle,#3b82f6 0%,transparent 68%)!important;width:64%!important}
+  .wraur i:nth-child(1){background:radial-gradient(circle,var(--w1) 0%,transparent 68%)!important;width:80%!important}
+  .wraur i:nth-child(2){background:radial-gradient(circle,var(--w2) 0%,transparent 68%)!important;width:70%!important}
+  .wraur i:nth-child(3){background:radial-gradient(circle,var(--w3) 0%,transparent 68%)!important;width:76%!important}
+  #wrStory .wraur i{opacity:.7!important;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)!important}
+  #wrStory{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(2,6,4,.93)!important}
+  #wrStory .wsl,#wrStory .wsl.on,#wrStory .wsl.out,#wrStory .wsl.outb{filter:none!important;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)!important;will-change:transform,opacity}
+  #wrStory .wsl.on>*{animation:wup3 .55s cubic-bezier(.2,.8,.2,1) both!important}
+  #wrStory .wsl.on>*:nth-child(2){animation-delay:.06s!important} #wrStory .wsl.on>*:nth-child(3){animation-delay:.12s!important} #wrStory .wsl.on>*:nth-child(4){animation-delay:.18s!important} #wrStory .wsl.on>*:nth-child(5){animation-delay:.24s!important}
+  @keyframes wup3{from{opacity:0;transform:translateY(18px)}}
+  #wrStory .wsl:not(.on):not(.out):not(.outb){visibility:hidden}
+  .wnum,.wtitle,.wtitle span,#hHi span,.wrhero h2{will-change:auto}
+  .hact{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:color-mix(in srgb,var(--bg) 75%,transparent)!important}
 </style>
 </head>
 <body>
@@ -2635,15 +2654,20 @@ let WR = null;
 function wrapSlides(S){
   const M = wrapMonthName(S.ym), sl = [], n = (v, cls) => `<b class="wnum ${cls || ""}" data-cnt="${v}">${fmt(v)}</b>`;
   sl.push(`<span class="wk">Spor Defteri</span><h1 class="wtitle">${TRM[+S.ym.slice(5) - 1]}<br><span>${S.ym.slice(0, 4)}</span></h1><p class="wlead">${S.done ? "Ayın nasıl geçti, birlikte bakalım." : "Ay daha bitmedi ama şimdiye kadar fena değil. Bakalım."}</p><p class="wsm">${S.logged} gün kayıt tuttun.</p><div class="wvibe"><i></i><i></i><i></i> Bu ayın rengi: <b>${vibeOf(S)[0]}</b></div>`);
-  if(S.wo >= 2) sl.push(wQuiz("Sence bu ay kaç kez salona gittin?", [S.wo, S.wo + 3, Math.max(1, S.wo - 3)], v => v + " kez"));
+  const pick = (seed, A) => A[Math.abs(Math.round(seed)) % A.length];
+  if(S.wo >= 2) { const d = pick(S.wo + S.logged, [[2, 4], [-2, 3], [-3, -1], [1, 3], [-4, -2]]).map(x => S.wo + x).filter(v => v > 0);
+    sl.push(wQuiz("Sence bu ay kaç kez salona gittin?", [S.wo, ...d, S.wo + 5].slice(0, 3), v => v + " kez")); }
   if(S.wo) sl.push(`<span class="wk">Antrenman</span><p class="wlead">Bu ay salona</p>${n(S.wo)}<p class="wlead">kez gittin.</p>${S.pWo ? `<p class="wsm">${S.wo > S.pWo ? `Geçen aydan <b>${S.wo - S.pWo} fazla</b>. Yükseliştesin.` : S.wo === S.pWo ? "Geçen ayla aynı tempo." : `Geçen ay ${S.pWo} kezdi; bu ay toparlarsın.`}</p>` : ""}${S.topCard ? `<div class="wpill">${I("layers")} En çok: <b>${esc(S.topCard[0])}</b> · ${S.topCard[1]} kez</div>` : ""}`);
   if(S.vol) { const car = S.vol / 1400; sl.push(`<span class="wk">Toplam kaldırdığın</span>${n(S.vol)}<p class="wunit">kilogram</p><p class="wlead">${car >= 1 ? `Bu, yaklaşık <b>${f1(car)} otomobil</b> demek.` : `Bu, yaklaşık <b>${f1(S.vol / 70)} insan</b> ağırlığı demek.`}</p><p class="wsm">${fmt(S.sets)} set · ${fmt(S.reps)} tekrar</p>`); }
   if(S.topEx || S.prs.length) sl.push(`<span class="wk">Favorin</span>${S.topEx ? `<h2 class="wname">${esc(EXM[S.topEx[0]].tr)}</h2><p class="wsm">${S.topEx[1]} set yaptın</p>` : ""}${S.prs.length ? `<p class="wlead" style="margin-top:22px">${S.prs.length} harekette <b>rekor</b> kırdın</p><div class="wprs">${S.prs.slice(0, 3).map(r => `<div class="wpr"><span>${esc(r.n)}</span><b>${f1(r.from)} → ${f1(r.to)} kg</b></div>`).join("")}</div>` : ""}`);
   if(S.fDays) sl.push(`<span class="wk">Beslenme</span><p class="wlead">Günde ortalama</p>${n(S.avgK)}<p class="wunit">kcal</p><div class="wduo"><div><b>${fmt(S.avgP)} g</b><small>ort. protein</small></div><div><b>${fmt(S.foodN)}</b><small>yemek kaydı</small></div></div>${S.topFood ? `<div class="wpill">${I("utensils")} En çok yediğin: <b>${esc(S.topFood[0])}</b> · ${S.topFood[1]} kez</div>` : ""}`);
-  if(S.steps >= 5000) { const r = v => Math.round(v / 1000) * 1000; sl.push(wQuiz("Sence bu ay kaç adım attın?", [S.steps, r(S.steps * 1.4), r(S.steps * .65)], v => fmt(v))); }
+  if(S.steps >= 5000) { const u = S.steps >= 100000 ? 5000 : 1000, r = v => Math.max(u, Math.round(v / u) * u), c = r(S.steps);
+    const m = pick(S.steps / u, [[.72, .86], [1.18, 1.37], [.8, 1.22], [.66, 1.15], [1.14, .84]]);
+    sl.push(wQuiz("Sence bu ay yaklaşık kaç adım attın?", [c, r(c * m[0]) === c ? c + 2 * u : r(c * m[0]), r(c * m[1]) === c ? c - u : r(c * m[1])], v => fmt(v))); }
   if(S.water || S.steps) sl.push(`<span class="wk">Su ve adım</span>${S.water ? `<div class="wrow"><span class="wico">${I("droplet")}</span><div><b class="wmid">${f1(S.water)} L</b><small>su içtin · ${fmt(Math.round(S.water / 1.5))} tane 1,5 L şişe</small></div></div>` : ""}${S.steps ? `<div class="wrow"><span class="wico">${I("shoe")}</span><div><b class="wmid">${fmt(S.steps)}</b><small>adım attın · yaklaşık ${f1(S.km)} km</small></div></div>` : ""}${S.cardio ? `<div class="wrow"><span class="wico">${I("run")}</span><div><b class="wmid">${fmt(S.cardio)} dk</b><small>kardiyo yaptın</small></div></div>` : ""}`);
   if(S.kgN >= 2) { const dk0 = Math.round((S.kg1 - S.kg0) * 10) / 10, sg = v => (v > 0 ? "+" : "") + f1(v) + " kg";
-    sl.push(wQuiz(dk0 <= 0 ? "Sence bu ay kaç kilo verdin?" : "Sence bu ay kilon ne kadar değişti?", [dk0, Math.round((dk0 - 1.2) * 10) / 10, Math.round((dk0 + 1.1) * 10) / 10], sg)); }
+    const o = pick(S.kgN + S.logged, [[-.8, -1.6], [.7, 1.4], [-.9, .8], [.6, -1.2], [1.1, -.6]]).map(x => Math.round((dk0 + x) * 10) / 10);
+    sl.push(wQuiz(dk0 <= 0 ? "Sence bu ay kaç kilo verdin?" : "Sence bu ay kilon ne kadar değişti?", [dk0, ...o], sg)); }
   if(S.kgN >= 2) { const dk = Math.round((S.kg1 - S.kg0) * 10) / 10; sl.push(`<span class="wk">Kilo</span><p class="wlead">${f1(S.kg0)} kg ile başladın</p><b class="wnum">${dk > 0 ? "+" : ""}${f1(dk)}</b><p class="wunit">kg</p><p class="wlead">Ayı <b>${f1(S.kg1)} kg</b> ile ${S.done ? "bitirdin" : "sürdürüyorsun"}.</p><p class="wsm">${S.kgN} kez tartıldın.</p>`); }
   if(S.stW || S.stP || S.stL) sl.push(`<span class="wk">Seriler</span><p class="wlead">En uzun serilerin</p><div class="wstk">${[["droplet", S.stW, "gün su"], ["egg", S.stP, "gün protein"], ["calendar", S.stL, "gün kayıt"]].filter(x => x[1]).map(([ic, v, t]) => `<div><span class="wico">${I(ic)}</span><b>${v}</b><small>${t}</small></div>`).join("")}</div>${S.habN ? `<p class="wsm" style="margin-top:20px">Alışkanlıklarını <b>${S.habN}</b> kez işaretledin.</p>` : ""}`);
   sl.push(`<span class="wk">Bu ayki unvanın</span><div class="wbadge">${I(S.title[2] === "seed" ? "zap" : S.title[2])}</div><h2 class="wname">${S.title[0]}</h2><p class="wlead">${S.title[1]}</p>`);
@@ -2652,7 +2676,7 @@ function wrapSlides(S){
   return sl;
 }
 function wQuiz(q, opts, f){
-  const right = opts[0], L = [...new Set(opts.map(String))].map(Number), sh = L.map((v, i) => [v, (i * 7 + q.length) % 5]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+  const right = opts[0], L = [...new Set(opts.map(String))].map(Number), sh = L.sort((a, b) => a - b);
   return `<span class="wk">Tahmin et</span><h2 class="wq">${esc(q)}</h2><div class="wopts" data-quiz>${sh.map(v => `<button class="wopt" data-ok="${v === right ? 1 : 0}">${esc(f(v))}</button>`).join("")}</div><p class="wqr" aria-live="polite"></p>`;
 }
 document.addEventListener("click", e => {
