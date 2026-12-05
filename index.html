@@ -2462,7 +2462,7 @@ $("dWrap").onclick = () => setTab("wrapped");
 $("taskBtn").onclick = () => setTab("gorev");
 function fillDWrap(){
   if(!root || !$("dWrap")) return; const td = today(), pm = shift(td.slice(0, 7) + "-01", -1).slice(0, 7), L = wrapMonths(), fresh = L.includes(pm) && !(root.wrapSeen || {})[pm];
-  $("dWrSub").textContent = fresh ? `${TRM[+pm.slice(5) - 1]} özetin hazır` : L.length ? `${TRM[+td.slice(5) - 1]} · devam ediyor` : "Aylık özetin";
+  $("dWrSub").textContent = fresh ? `${TRM[+pm.slice(5) - 1]} özetin hazır` : L.length ? `${TRM[+td.slice(5, 7) - 1]} · devam ediyor` : "Aylık özetin";
   $("dWrDot").hidden = !fresh; $("dWrap").classList.toggle("on", tab === "wrapped");
 }
 function fillDProf(){ fillDWrap(); const n = label() || "Hesap"; $("dName").textContent = n; $("dAv").textContent = (n.trim()[0] || "?").toLocaleUpperCase("tr");
