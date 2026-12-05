@@ -1268,6 +1268,15 @@
   #dnav button.dwr,#dnav button.dwr.on,#dnav button.dwr:hover{color:#4ade80!important}
   #dnav button.dwr .dwrt{color:#86efac!important}
   body.app-on #dnav button.dwr.on::before{display:none!important}
+
+  /* Wrapped: menüde profil kartı gibi */
+  .dprof.dwrap{position:relative;background:linear-gradient(135deg,rgba(34,197,94,.18),rgba(163,230,53,.07));border:1px solid rgba(74,222,128,.22);margin-top:-2px}
+  .dprof.dwrap:hover{background:linear-gradient(135deg,rgba(34,197,94,.28),rgba(163,230,53,.12))}
+  .dprof.dwrap.on{border-color:#4ade80;background:linear-gradient(135deg,rgba(34,197,94,.3),rgba(163,230,53,.14))}
+  .dprof.dwrap .dav{background:linear-gradient(135deg,#22c55e,#a3e635)!important;color:#052e16}
+  .dprof.dwrap .dav svg.i{width:20px;height:20px;color:#052e16!important}
+  .dprof.dwrap b{color:#4ade80} .dprof.dwrap small{color:#86efac;opacity:.85}
+  .dwdot{position:absolute;top:12px;right:12px;width:9px;height:9px;border-radius:50%;background:#a3e635;box-shadow:0 0 0 4px rgba(163,230,53,.2)}
 </style>
 </head>
 <body>
@@ -1677,6 +1686,7 @@
 <aside id="drawer" class="drawer" aria-label="Menü" aria-hidden="true">
   <div class="drawer-h"><b>Spor Defteri</b><button class="icon" id="drawerClose" aria-label="Menüyü kapat">✕</button></div>
   <button class="dprof" id="dProf" data-v="hesap"><span class="dav" id="dAv">?</span><span><b id="dName"></b><small id="dSub"></small></span></button>
+  <button class="dprof dwrap" id="dWrap"><span class="dav"><i data-i="trophy"></i></span><span><b>Wrapped</b><small id="dWrSub">Aylık özetin</small></span><i class="dwdot" id="dWrDot" hidden></i></button>
   <nav id="dnav">
     <div class="dlab" data-v="ana-g" data-grp="ana" role="button" tabindex="0">Ana menü<span class="dlgo">›</span></div>
     <button data-v="ozet"><i data-i="home"></i> Günün özeti</button>
@@ -1699,7 +1709,6 @@
     <button data-v="lib"><i data-i="dumbbell"></i> Hareketler</button>
     <button data-v="prog"><i data-i="trend"></i> İlerleme</button>
     <div class="sep"></div>
-    <button data-v="wrapped" class="dwr"><i data-i="trophy"></i> Wrapped<span class="dwrt">Aylık özet</span></button>
     <button data-v="hesap"><i data-i="user"></i> Hesap</button>
   </nav>
 </aside>
@@ -2449,8 +2458,14 @@ function setTab(t){
   closeDrawer(); fillDProf(); renderAll(); if(t === "hesap") renderAccount(); window.scrollTo({top: 0});
 }
 $("dProf").onclick = () => setTab("hesap");
+$("dWrap").onclick = () => setTab("wrapped");
 $("taskBtn").onclick = () => setTab("gorev");
-function fillDProf(){ const n = label() || "Hesap"; $("dName").textContent = n; $("dAv").textContent = (n.trim()[0] || "?").toLocaleUpperCase("tr");
+function fillDWrap(){
+  if(!root || !$("dWrap")) return; const td = today(), pm = shift(td.slice(0, 7) + "-01", -1).slice(0, 7), L = wrapMonths(), fresh = L.includes(pm) && !(root.wrapSeen || {})[pm];
+  $("dWrSub").textContent = fresh ? `${TRM[+pm.slice(5) - 1]} özetin hazır` : L.length ? `${TRM[+td.slice(5) - 1]} · devam ediyor` : "Aylık özetin";
+  $("dWrDot").hidden = !fresh; $("dWrap").classList.toggle("on", tab === "wrapped");
+}
+function fillDProf(){ fillDWrap(); const n = label() || "Hesap"; $("dName").textContent = n; $("dAv").textContent = (n.trim()[0] || "?").toLocaleUpperCase("tr");
   const P = root && root.profile || {}; $("dSub").textContent = P.h ? `${P.h} cm · ${String(Math.round((weightOn(today()) || +P.w || 0) * 10) / 10).replace(".", ",")} kg` : "Vücut bilgilerini gir"; }
 function openDrawer(){ fillDProf();
   document.body.classList.add("drawer-open"); $("drawer").setAttribute("aria-hidden", "false"); $("drawerClose").focus(); }
@@ -2718,7 +2733,7 @@ function openWrap(ym){
   tap.addEventListener("pointerup", up); tap.addEventListener("pointercancel", () => { down = false; wrPause(false); });
   tap.addEventListener("pointermove", e => { if(!down) return; const dy = e.clientY - y0; el.querySelector(".wstage").style.transform = dy > 0 ? `translateY(${dy * .5}px) scale(${1 - Math.min(dy, 300) / 3000})` : ""; });
   tap.addEventListener("pointerup", () => { const st = el.querySelector(".wstage"); if(st) st.style.transform = ""; });
-  renderWrapped();
+  renderWrapped(); fillDWrap();
 }
 const WDUR = 6500;
 function wrGo(i){
