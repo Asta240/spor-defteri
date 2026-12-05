@@ -1283,6 +1283,51 @@
   .dprof:not(.dwrap):hover{background:linear-gradient(135deg,rgba(251,146,60,.26),rgba(236,72,153,.16))}
   .dprof:not(.dwrap).on{border-color:#fb923c;background:linear-gradient(135deg,rgba(251,146,60,.3),rgba(236,72,153,.18))}
   .dprof:not(.dwrap) b{color:#fdba74} .dprof:not(.dwrap) small{color:#fed7aa;opacity:.8}
+
+  /* ---- Wrapped bento ---- */
+  .wrlist{display:block!important}
+  .wyh{display:flex;align-items:baseline;gap:10px;margin:22px 2px 12px} .wyh:first-child{margin-top:4px}
+  .wyh h3{margin:0;font-size:26px;font-weight:800;letter-spacing:-.03em} .wyh span{font-size:13px;color:var(--muted)}
+  .wbento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:150px;grid-auto-flow:dense;gap:14px}
+  .wbento>.wyc{grid-column:span 2;grid-row:span 2}
+  .wbento>.s-b{grid-column:span 2;grid-row:span 2} .wbento>.s-w{grid-column:span 2} .wbento>.s-t{grid-row:span 2}
+  .wbento .wmc{min-height:0;padding:16px;gap:8px}
+  .wbento .wmc .wrm{font-size:24px} .wbento .s-b .wrm{font-size:40px} .wbento .s-t .wrm{font-size:28px}
+  .wbento .s-n .wrcs span:nth-child(n+2),.wbento .s-w .wrcs span:nth-child(n+4),.wbento .s-n .wrcf small{display:none}
+  .wbento .s-t .wrcs{flex-direction:column;gap:6px} .wbento .s-b .wrcs{font-size:15px;gap:10px 18px} .wbento .s-b .wrcs b{font-size:22px}
+  .wbento .s-n .wrgo,.wbento .s-w .wrgo{width:32px;height:32px;right:14px;bottom:14px}
+  .wbento .s-n .wrcf{padding-right:36px}
+  .wyc{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:26px;color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--w1) 60%,var(--wd)),var(--wd));border:1px solid color-mix(in srgb,var(--wa) 35%,transparent);transition:transform .15s}
+  .wyc:hover{transform:translateY(-3px)} .wyc:focus-visible{outline:3px solid var(--wa);outline-offset:3px}
+  .wyc .wraur{z-index:-1}
+  .wyk{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--wl);display:flex;align-items:center;gap:8px}
+  .wyy{font-size:clamp(64px,9vw,96px);font-weight:800;letter-spacing:-.05em;line-height:.95;background:linear-gradient(180deg,#fff,var(--wl));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .wyc .wrti{color:var(--wb)}
+  .wys{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto} .wys span{display:flex;flex-direction:column;padding:10px 14px;border-radius:16px;background:color-mix(in srgb,#fff 9%,transparent);font-size:12px;color:var(--wl)} .wys b{font-size:22px;color:#fff;font-weight:800}
+  .wyplay{position:absolute;right:20px;top:22px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;background:linear-gradient(135deg,var(--wa),var(--wb));color:var(--wd);font-weight:800;font-size:13px} .wyplay svg.i{width:16px;height:16px;color:var(--wd)}
+  .wyn{font-size:12px;color:var(--wl);opacity:.7}
+  .wlock{cursor:default!important} .wlock:hover{transform:none!important}
+  .wmc.wlock{--wa:#94a3b8;--wb:#cbd5e1;--wl:#e2e8f0;--wd:#0b1220;--w1:#334155;background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 12px,transparent 12px 24px),linear-gradient(150deg,#1e293b,#0f172a)!important;border:1.5px dashed rgba(148,163,184,.35)!important;color:#e2e8f0}
+  .wmc.wlock::after{display:none}
+  .wlk{display:flex;flex-direction:column;gap:2px} .wlk svg.i{width:22px;height:22px;color:var(--wb);margin-bottom:4px} .wlk b{font-size:22px} .wlk small{font-size:12px;color:var(--wl);opacity:.75}
+  .wlk.big{flex-direction:row;align-items:center;gap:10px;font-size:14px;color:var(--wl)} .wlk.big svg.i{margin:0} .wlk.big b{font-size:16px;color:#fff}
+  .wyc.wlock{filter:saturate(.7)}
+  .wybars{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;width:100%;max-width:400px;height:170px;margin:10px 0 4px}
+  .wybars>div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+  .wybars i{display:block;width:100%;min-height:3px;border-radius:6px 6px 3px 3px;background:color-mix(in srgb,var(--wa) 55%,transparent);animation:wgrow .8s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom}
+  .wybars .best i{background:linear-gradient(180deg,var(--wb),var(--wa))} .wybars b{font-size:11px;min-height:14px} .wybars small{font-size:10px;color:var(--wl);opacity:.75}
+  @keyframes wgrow{from{transform:scaleY(0)}}
+  @media (max-width:760px){
+    .wbento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px;gap:10px}
+    .wbento>.wyc{grid-column:span 2;grid-row:span 2}
+    .wbento>.s-b{grid-column:span 2;grid-row:span 1} .wbento .s-b .wrm{font-size:30px} .wbento .s-b .wrcs span:nth-child(n+3){display:none}
+    .wyplay{top:auto;bottom:20px} .wys span:nth-child(n+4){display:none}
+  }
+
+  .wyplay{top:auto!important;bottom:22px;right:22px}
+  .wyc .wys{padding-right:130px}
+  @media (max-width:760px){ .wyc .wys{padding-right:0;margin-bottom:46px} .wyplay{bottom:18px;right:18px} }
+  @media (max-width:760px){ .wyc.wlock .wys{margin-bottom:0} .wyc.wlock{padding-bottom:18px} }
 </style>
 </head>
 <body>
@@ -1909,7 +1954,7 @@ const yt = e => "https://www.youtube.com/results?search_query=" + encodeURICompo
 // Çalışan kas haritası (kendi çizimimiz). Kas listesi free-exercise-db'den: [ana, yardımcı]
 const MUS = {"Leverage_Incline_Chest_Press":[["ch"],["sh","tri"]],"Leverage_Chest_Press":[["ch"],["sh","tri"]],"Barbell_Bench_Press_-_Medium_Grip":[["ch"],["sh","tri"]],"Dumbbell_Flyes":[["ch"],[]],"Cable_Crossover":[["ch"],["sh"]],"Leverage_Shoulder_Press":[["sh"],["tri"]],"Dumbbell_Shoulder_Press":[["sh"],["tri"]],"Side_Lateral_Raise":[["sh"],[]],"Face_Pull":[["sh"],["mb"]],"Cable_Rope_Overhead_Triceps_Extension":[["tri"],[]],"Triceps_Pushdown":[["tri"],[]],"Dips_-_Triceps_Version":[["tri"],["ch","sh"]],"Wide-Grip_Lat_Pulldown":[["la"],["bi","mb","sh"]],"Leverage_Iso_Row":[["la"],["bi","mb"]],"Seated_Cable_Rows":[["mb"],["bi","la","sh"]],"Rope_Straight-Arm_Pulldown":[["la"],[]],"Hyperextensions_Back_Extensions":[["lb"],["gl","ha"]],"Bent_Over_Barbell_Row":[["mb"],["bi","la","sh"]],"Pullups":[["la"],["bi","mb"]],"EZ-Bar_Curl":[["bi"],[]],"Hammer_Curls":[["bi"],[]],"Incline_Dumbbell_Curl":[["bi"],[]],"Barbell_Squat":[["qu"],["ca","gl","ha","lb"]],"Leg_Press":[["qu"],["ca","gl","ha"]],"Leg_Extensions":[["qu"],[]],"Lying_Leg_Curls":[["ha"],[]],"Romanian_Deadlift":[["ha"],["ca","gl","lb"]],"Thigh_Abductor":[["abd"],["gl"]],"Thigh_Adductor":[["add"],["gl","ha"]],"Seated_Calf_Raise":[["ca"],[]],"Crunches":[["ab"],[]],"Weighted_Crunches":[["ab"],[]],"Reverse_Crunch":[["ab"],[]],"Air_Bike":[["ab"],[]],"Cable_Crunch":[["ab"],[]],"Flat_Bench_Lying_Leg_Raise":[["ab"],[]],"Hanging_Leg_Raise":[["ab"],[]],"Plank":[["ab"],[]],"Barbell_Deadlift":[["lb"],["ca","fa","gl","ha","la","mb","qu","tr"]],"Incline_Dumbbell_Press":[["ch"],["sh","tri"]],"Dumbbell_Bench_Press":[["ch"],["sh","tri"]],"Pushups":[["ch"],["sh","tri"]],"Close-Grip_Barbell_Bench_Press":[["tri"],["ch","sh"]],"Butterfly":[["ch"],[]],"Barbell_Curl":[["bi"],["fa"]],"Preacher_Curl":[["bi"],[]],"Concentration_Curls":[["bi"],["fa"]],"Standing_Dumbbell_Triceps_Extension":[["tri"],[]],"Bench_Dips":[["tri"],["ch","sh"]],"Arnold_Dumbbell_Press":[["sh"],["tri"]],"Barbell_Shoulder_Press":[["sh"],["ch","tri"]],"Front_Dumbbell_Raise":[["sh"],[]],"Reverse_Flyes":[["sh"],[]],"Dumbbell_Shrug":[["tr"],[]],"Upright_Barbell_Row":[["sh"],["tr"]],"One-Arm_Dumbbell_Row":[["mb"],["bi","la","sh"]],"T-Bar_Row_with_Handle":[["mb"],["bi","la"]],"Chin-Up":[["la"],["bi","fa","mb"]],"Close-Grip_Front_Lat_Pulldown":[["la"],["bi","mb","sh"]],"Dumbbell_Lunges":[["qu"],["ca","gl","ha"]],"Goblet_Squat":[["qu"],["ca","gl","ha","sh"]],"Hack_Squat":[["qu"],["ca","gl","ha"]],"Smith_Machine_Squat":[["qu"],["ca","gl","ha","lb"]],"Barbell_Hip_Thrust":[["gl"],["ca","ha"]],"Standing_Calf_Raises":[["ca"],[]],"Seated_Leg_Curl":[["ha"],[]],"Dumbbell_Step_Ups":[["qu"],["ca","gl","ha"]],"Glute_Kickback":[["gl"],["ha"]],"Russian_Twist":[["ab"],["lb"]],"Ab_Roller":[["ab"],["sh"]],"Mountain_Climbers":[["qu"],["ch","ha","sh"]],"Side_Bridge":[["ab"],["sh"]],"Rowing_Stationary":[["qu"],["bi","ca","gl","ha","lb","mb"]],"Bicycling_Stationary":[["qu"],["ca","gl","ha"]],"Elliptical_Trainer":[["qu"],["ca","gl","ha"]],"Stairmaster":[["qu"],["ca","gl","ha"]],"Walking_Treadmill":[["qu"],["ca","gl","ha"]]};
 // Çizgi ikonlar (emoji yerine)
-const ICONS = {"home":"<path d=\"M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>","utensils":"<path d=\"M7 3v8a2 2 0 0 0 2 2v8M5 3v6M9 3v6M17 3c-2 2-2.5 6 0 8v10\"/>","flame":"<path d=\"M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 2 3 0-2 0-4 1-6z\"/>","droplet":"<path d=\"M12 3l5.5 7a7 7 0 1 1-11 0z\"/>","shoe":"<path d=\"M3 16h18v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 16V8l5 1 2 3 6 1a4 4 0 0 1 4 3\"/>","pill":"<path d=\"M10.5 4.5a4.95 4.95 0 0 1 7 7l-6 6a4.95 4.95 0 0 1-7-7zM7.5 7.5l9 9\" transform=\"rotate(0)\"/>","scale":"<path d=\"M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0zM8 21h8\"/>","layers":"<path d=\"M12 3l9 5-9 5-9-5zM3 13l9 5 9-5\"/>","dumbbell":"<path d=\"M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12\"/>","trend":"<path d=\"M3 17l6-6 4 4 8-8M15 7h6v6\"/>","trenddown":"<path d=\"M3 7l6 6 4-4 8 8M15 17h6v-6\"/>","user":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>","heart":"<path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"/><path d=\"M8 12h2l1-2 2 4 1-2h2\"/>","ruler":"<path d=\"M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2\"/>","bell":"<path d=\"M6 9a6 6 0 0 1 12 0c0 6 3 7 3 7H3s3-1 3-7M10 20a2 2 0 0 0 4 0\"/>","camera":"<path d=\"M4 8h3l2-3h6l2 3h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>","bulb":"<path d=\"M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z\"/>","trophy":"<path d=\"M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4v4h-4z\"/>","medal":"<circle cx=\"12\" cy=\"15\" r=\"5\"/><path d=\"M8 3l4 7 4-7M12 13v4\"/>","calendar":"<rect x=\"4\" y=\"5\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M4 10h16M9 3v4M15 3v4\"/>","egg":"<path d=\"M12 3c3.5 0 6 6 6 10a6 6 0 0 1-12 0c0-4 2.5-10 6-10z\"/>","zap":"<path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/>","run":"<path d=\"M3 12h4l3-8 4 16 3-8h4\"/>","moon":"<path d=\"M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z\"/>","chartbar":"<path d=\"M4 20V10M10 20V4M16 20v-7M2 20h20\"/>","pin":"<path d=\"M12 21s-6-6.5-6-11a6 6 0 0 1 12 0c0 4.5-6 11-6 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2\"/>","msg":"<path d=\"M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z\"/>","wind":"<path d=\"M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>","alert":"<path d=\"M12 3l9 16H3zM12 10v4M12 17v.5\"/>","edit":"<path d=\"M4 20h4L19 9l-4-4L4 16zM14 6l4 4\"/>","check":"<path d=\"M4 12l5 5L20 6\"/>","list":"<path d=\"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01\"/>","menu":"<path d=\"M4 6h16M4 12h16M4 18h16\"/>","flask":"<path d=\"M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 15h10\"/>","sliders":"<path d=\"M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0\"/><circle cx=\"16\" cy=\"6\" r=\"2\"/><circle cx=\"10\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/>","bottle":"<path d=\"M10 2h4v3l2 3v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8l2-3zM8 12h8\"/>","cup":"<path d=\"M5 4h14l-2 16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1zM6 9h12\"/>"};
+const ICONS = {"lock":"<rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/>","home":"<path d=\"M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>","utensils":"<path d=\"M7 3v8a2 2 0 0 0 2 2v8M5 3v6M9 3v6M17 3c-2 2-2.5 6 0 8v10\"/>","flame":"<path d=\"M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 2 3 0-2 0-4 1-6z\"/>","droplet":"<path d=\"M12 3l5.5 7a7 7 0 1 1-11 0z\"/>","shoe":"<path d=\"M3 16h18v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 16V8l5 1 2 3 6 1a4 4 0 0 1 4 3\"/>","pill":"<path d=\"M10.5 4.5a4.95 4.95 0 0 1 7 7l-6 6a4.95 4.95 0 0 1-7-7zM7.5 7.5l9 9\" transform=\"rotate(0)\"/>","scale":"<path d=\"M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0zM8 21h8\"/>","layers":"<path d=\"M12 3l9 5-9 5-9-5zM3 13l9 5 9-5\"/>","dumbbell":"<path d=\"M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12\"/>","trend":"<path d=\"M3 17l6-6 4 4 8-8M15 7h6v6\"/>","trenddown":"<path d=\"M3 7l6 6 4-4 8 8M15 17h6v-6\"/>","user":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>","heart":"<path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"/><path d=\"M8 12h2l1-2 2 4 1-2h2\"/>","ruler":"<path d=\"M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2\"/>","bell":"<path d=\"M6 9a6 6 0 0 1 12 0c0 6 3 7 3 7H3s3-1 3-7M10 20a2 2 0 0 0 4 0\"/>","camera":"<path d=\"M4 8h3l2-3h6l2 3h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>","bulb":"<path d=\"M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z\"/>","trophy":"<path d=\"M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4v4h-4z\"/>","medal":"<circle cx=\"12\" cy=\"15\" r=\"5\"/><path d=\"M8 3l4 7 4-7M12 13v4\"/>","calendar":"<rect x=\"4\" y=\"5\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M4 10h16M9 3v4M15 3v4\"/>","egg":"<path d=\"M12 3c3.5 0 6 6 6 10a6 6 0 0 1-12 0c0-4 2.5-10 6-10z\"/>","zap":"<path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/>","run":"<path d=\"M3 12h4l3-8 4 16 3-8h4\"/>","moon":"<path d=\"M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z\"/>","chartbar":"<path d=\"M4 20V10M10 20V4M16 20v-7M2 20h20\"/>","pin":"<path d=\"M12 21s-6-6.5-6-11a6 6 0 0 1 12 0c0 4.5-6 11-6 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2\"/>","msg":"<path d=\"M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z\"/>","wind":"<path d=\"M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>","alert":"<path d=\"M12 3l9 16H3zM12 10v4M12 17v.5\"/>","edit":"<path d=\"M4 20h4L19 9l-4-4L4 16zM14 6l4 4\"/>","check":"<path d=\"M4 12l5 5L20 6\"/>","list":"<path d=\"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01\"/>","menu":"<path d=\"M4 6h16M4 12h16M4 18h16\"/>","flask":"<path d=\"M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 15h10\"/>","sliders":"<path d=\"M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0\"/><circle cx=\"16\" cy=\"6\" r=\"2\"/><circle cx=\"10\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/>","bottle":"<path d=\"M10 2h4v3l2 3v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8l2-3zM8 12h8\"/>","cup":"<path d=\"M5 4h14l-2 16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1zM6 9h12\"/>"};
 const I = (n, c) => ICONS[n] ? `<svg class="i ${c || ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>` : "";
 const fillIcons = root => { for(const el of (root || document).querySelectorAll("i[data-i]")) el.outerHTML = I(el.dataset.i); };
 fillIcons();
@@ -2102,7 +2147,8 @@ const shift = (s, n) => { const d = new Date(s+"T12:00"); d.setDate(d.getDate()+
 const dayName = (s, o) => new Date(s+"T12:00").toLocaleDateString("tr-TR", o);
 const blankDay = () => ({f:[], w:0, wo:"", ca:"", st:"", bu:"", kg:""});
 // Yenilikler: okunmamış maddeler siteyi açınca çıkar, "Tamam"a basınca o maddeler bir daha çıkmaz. Yeni madde EN ÜSTE, başlığı benzersiz olsun.
-const NEWS = {id:"2026-12-05d", items:[
+const NEWS = {id:"2026-12-05e", items:[
+  ["trophy", "Yıllık Wrapped", "Her yılın kendi büyük özet kartı var (aylara göre antrenman grafiği ve yılın en iyi ayıyla). Aylar artık farklı boyutlarda kutularla diziliyor. Bitmemiş ay ve yıl kilitli; açılmasına kaç gün kaldığı yazıyor."],
   ["trophy", "Wrapped yenilendi", "Menüde Hesap'ın üstünde ayrı yerde. Hikâye ortada açılır; dokun (sağ: ileri, sol: geri), kaydır, basılı tutarak durdur, aşağı kaydırarak kapat. Araya tahmin soruları girdi (kaç kilo verdin, kaç adım attın…). Her ayın rengi o ayın havasına göre değişiyor."],
   ["trophy", "Wrapped", "Menüde yeni Wrapped sayfası: her ayın özeti tam ekran hikâye olarak (antrenman, kaldırdığın toplam kilo, rekorlar, beslenme, su, adım, kilo, seriler, ayın unvanı). Eski aylar tarihleriyle orada kalır; özet kartını resim olarak kaydedip paylaşabilirsin."],
   ["bulb", "Karşılama ve akıllı öneri", "Ana sayfanın tepesinde saate göre selam, bugünkü durumun ve o an yapman gereken tek şey (kahvaltını ekle, su gerideysin +500 ml, alışkanlığı işaretle…). Tek dokunuşla yapılır."],
@@ -2468,7 +2514,7 @@ $("dWrap").onclick = () => setTab("wrapped");
 $("taskBtn").onclick = () => setTab("gorev");
 function fillDWrap(){
   if(!root || !$("dWrap")) return; const td = today(), pm = shift(td.slice(0, 7) + "-01", -1).slice(0, 7), L = wrapMonths(), fresh = L.includes(pm) && !(root.wrapSeen || {})[pm];
-  $("dWrSub").textContent = fresh ? `${TRM[+pm.slice(5) - 1]} özetin hazır` : L.length ? `${TRM[+td.slice(5, 7) - 1]} · devam ediyor` : "Aylık özetin";
+  $("dWrSub").textContent = fresh ? `${TRM[+pm.slice(5) - 1]} özetin hazır` : `${TRM[+td.slice(5, 7) - 1]} özeti 1 ${TRM[+td.slice(5, 7) % 12]}'ta`;
   $("dWrDot").hidden = !fresh; $("dWrap").classList.toggle("on", tab === "wrapped"); $("dProf").classList.toggle("on", tab === "hesap");
 }
 function fillDProf(){ fillDWrap(); const n = label() || "Hesap"; $("dName").textContent = n; $("dAv").textContent = (n.trim()[0] || "?").toLocaleUpperCase("tr");
@@ -2529,6 +2575,7 @@ function heroAction(){
   const ds = today(), d = root.days[ds] || blankDay(), g = root.goals, s = sum(d), h = new Date().getHours() + new Date().getMinutes() / 60;
   const has = m => (d.f || []).some(x => x.m === m), H = root.habits || [], hb = d.hb || {};
   const expW = g.w * Math.min(1, Math.max(0, (h - 8) / 13)), behind = Math.floor(expW - (+d.w || 0));
+  { const py = String(+ds.slice(0, 4) - 1); if(ds.slice(5, 7) === "01" && +ds.slice(8) <= 20 && !(root.wrapSeen || {})[py] && wrapMonths().some(m => m.startsWith(py))) return {ic: "trophy", t: `${py} yıllık Wrapped'ın hazır`, sub: "Bütün yılın özetini izle", a: "wr:" + py}; }
   { const pm = shift(ds.slice(0, 7) + "-01", -1).slice(0, 7); if(+ds.slice(8) <= 10 && !(root.wrapSeen || {})[pm] && wrapMonths().includes(pm)) return {ic: "trophy", t: `${wrapMonthName(pm, true)} Wrapped'ın hazır`, sub: "Geçen ayın özetini izle", a: "wr:" + pm}; }
   if(h >= 5 && h < 11 && !has("k") && !(d.f || []).length) return {ic: "utensils", t: "Kahvaltını ekle", sub: "Güne kayıtla başla", a: "go:yemek"};
   if(behind >= 2) return {ic: "droplet", t: "+500 ml su ekle", sub: `Saate göre ${behind} bardak gerideysin`, a: "ml:500"};
@@ -2612,14 +2659,16 @@ function celebrate(k){
 
 // ================= WRAPPED (aylık özet) =================
 const TRM = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
-const wrapMonthName = (ym, short) => TRM[+ym.slice(5) - 1] + (short ? "" : " " + ym.slice(0, 4));
+const wrapMonthName = (ym, short) => ym.length === 4 ? (short ? ym : ym + " yılı") : TRM[+ym.slice(5, 7) - 1] + (short ? "" : " " + ym.slice(0, 4));
 const dayLogged = d => !!(d && ((d.f || []).length || +d.w > 0 || +d.st > 0 || +d.kg > 0 || d.wo || Object.keys(d.hb || {}).length));
 function wrapMonths(){
   const S = new Set(Object.keys(root.days).filter(k => dayLogged(root.days[k])).map(k => k.slice(0, 7)));
   for(const id in root.lifts) for(const l of root.lifts[id]) S.add(l.d.slice(0, 7));
-  return [...S].filter(m => m <= today().slice(0, 7)).sort().reverse();
+  return [...S].filter(m => m < today().slice(0, 7)).sort().reverse();
 }
+const wrapYears = () => { const td = today(), ys = new Set(wrapMonths().map(m => m.slice(0, 4))); ys.add(td.slice(0, 4)); return [...ys].sort().reverse(); };
 function wrapStats(ym){
+  const Y = ym.length === 4, start = Y ? ym + "-01-01" : ym + "-01";
   const ds = Object.keys(root.days).filter(k => k.startsWith(ym) && k <= today()).sort(), D = k => root.days[k], g = root.goals;
   const logged = ds.filter(k => dayLogged(D(k))), woDays = ds.filter(k => D(k).wo), cardN = {};
   for(const k of woDays) cardN[D(k).wo] = (cardN[D(k).wo] || 0) + 1;
@@ -2627,8 +2676,8 @@ function wrapStats(ym){
   let vol = 0, sets = 0, reps = 0; const exSets = {}, prs = [];
   for(const id in root.lifts){ const e = EXM[id]; if(!e || e.u === "dk") continue; let before = 0, inM = 0;
     for(const l of root.lifts[id]){ const mx = Math.max(0, ...l.s.map(x => +x[0] || 0));
-      if(l.d < ym + "-01") before = Math.max(before, mx);
-      else if(l.d.startsWith(ym)){ inM = Math.max(inM, mx); for(const [kg, r] of l.s){ vol += (+kg || 0) * (+r || 0); sets++; reps += +r || 0; exSets[id] = (exSets[id] || 0) + 1; } } }
+      if(l.d < start) before = Math.max(before, mx);
+      else if(l.d.startsWith(ym)){ inM = Math.max(inM, mx); for(const [kg, r] of l.s){ vol += Math.max(0, +kg || 0) * Math.max(0, +r || 0); sets++; reps += +r || 0; exSets[id] = (exSets[id] || 0) + 1; } } }
     if(before > 0 && inM > before) prs.push({n: e.tr, from: before, to: inM, up: inM - before}); }
   prs.sort((a, b) => b.up / b.from - a.up / a.from);
   const topEx = Object.entries(exSets).sort((a, b) => b[1] - a[1])[0];
@@ -2638,20 +2687,23 @@ function wrapStats(ym){
   const avg = f => fDays.length ? Math.round(fDays.reduce((a, k) => a + f(sum(D(k))), 0) / fDays.length) : 0;
   const water = ds.reduce((a, k) => a + (+D(k).w || 0), 0) * .25, steps = ds.reduce((a, k) => a + (+D(k).st || 0), 0), cardio = ds.reduce((a, k) => a + (+D(k).ca || 0), 0);
   const kgs = ds.filter(k => +D(k).kg > 0).map(k => +D(k).kg);
-  const runBest = ok => { let b = 0, c = 0; for(let k = ym + "-01"; k.startsWith(ym) && k <= today(); k = shift(k, 1)){ if(ok(k)){ c++; b = Math.max(b, c); } else c = 0; } return b; };
+  const runBest = ok => { let b = 0, c = 0; for(let k = start; k.startsWith(ym) && k <= today(); k = shift(k, 1)){ if(ok(k)){ c++; b = Math.max(b, c); } else c = 0; } return b; };
   const stW = runBest(okWater), stP = runBest(okProt), stL = runBest(k => dayLogged(root.days[k]));
   const habN = ds.reduce((a, k) => a + Object.keys(D(k).hb || {}).length, 0);
-  const pm = shift(ym + "-01", -1).slice(0, 7), pWo = Object.keys(root.days).filter(k => k.startsWith(pm) && root.days[k].wo).length;
+  const pm = Y ? String(+ym - 1) : shift(ym + "-01", -1).slice(0, 7), pWo = Object.keys(root.days).filter(k => k.startsWith(pm) && root.days[k].wo).length;
   const wHit = ds.filter(okWater).length, pHit = ds.filter(okProt).length, sHit = ds.filter(k => +D(k).st >= g.st).length, L = Math.max(1, logged.length);
+  const mList = Y ? [...new Set(logged.map(k => k.slice(0, 7)))].sort() : [ym], mN = Math.max(1, mList.length);
+  const months = Y ? Array.from({length: 12}, (_, i) => { const m = ym + "-" + String(i + 1).padStart(2, "0"); return {m, wo: woDays.filter(k => k.startsWith(m)).length}; }) : [];
+  const bestM = Y ? months.slice().sort((a, b) => b.wo - a.wo)[0] : null;
   let title = ["Yolun başında", "Her büyük yolculuk ilk adımla başlar.", "seed"];
-  if(woDays.length >= 12) title = ["Demir disiplin", "Salonu evin gibi gördün.", "dumbbell"];
+  if(woDays.length / mN >= 12) title = ["Demir disiplin", "Salonu evin gibi gördün.", "dumbbell"];
   else if(pHit / L >= .6) title = ["Protein avcısı", "Kasların sana teşekkür ediyor.", "egg"];
   else if(wHit / L >= .6) title = ["Su ustası", "Hücrelerin bayram etti.", "droplet"];
   else if(sHit / L >= .5) title = ["Adım makinesi", "Ayakkabıların yorgun düştü.", "shoe"];
-  else if(woDays.length >= 6) title = ["İstikrarlı sporcu", "Düzenli gitmek her şeyden önemli.", "trend"];
-  else if(logged.length >= 15) title = ["Kayıt kralı", "Ölçemediğini yönetemezsin; sen ölçtün.", "list"];
-  return {ym, days: ds.length, logged: logged.length, wo: woDays.length, pWo, topCard, vol: Math.round(vol), sets, reps, topEx, prs, fDays: fDays.length, avgK: avg(s => s.k), avgP: avg(s => s.p), topFood, foodN: Object.values(foods).reduce((a, b) => a + b, 0),
-    water, steps, km: steps * .00075, cardio, kg0: kgs[0], kg1: kgs[kgs.length - 1], kgN: kgs.length, stW, stP, stL, habN, title, done: ym < today().slice(0, 7)};
+  else if(woDays.length / mN >= 6) title = ["İstikrarlı sporcu", "Düzenli gitmek her şeyden önemli.", "trend"];
+  else if(logged.length / mN >= 15) title = ["Kayıt kralı", "Ölçemediğini yönetemezsin; sen ölçtün.", "list"];
+  return {ym, Y, months, bestM, mN, days: ds.length, logged: logged.length, wo: woDays.length, pWo, topCard, vol: Math.round(vol), sets, reps, topEx, prs, fDays: fDays.length, avgK: avg(s => s.k), avgP: avg(s => s.p), topFood, foodN: Object.values(foods).reduce((a, b) => a + b, 0),
+    water, steps, km: steps * .00075, cardio, kg0: kgs[0], kg1: kgs[kgs.length - 1], kgN: kgs.length, stW, stP, stL, habN, title, done: ym < today().slice(0, ym.length)};
 }
 const f1 = v => (Math.round(v * 10) / 10).toLocaleString("tr-TR");
 // Ayın havasına göre renk (unvana göre)
@@ -2662,23 +2714,43 @@ const VIBES = {dumbbell: ["Ateş", "#fb923c", "#facc15", "#ffedd5", "#1a0802", "
 const vibeOf = S => VIBES[S.title[2]] || VIBES.shoe;
 const vibeCss = S => { const v = vibeOf(S); return `--wa:${v[1]};--wb:${v[2]};--wl:${v[3]};--wd:${v[4]};--w1:${v[5]};--w2:${v[6]};--w3:${v[7]}`; };
 function renderWrapped(){
-  const L = wrapMonths(), seen = root.wrapSeen || {};
-  $("wrList").innerHTML = L.length ? L.map(ym => { const S = wrapStats(ym), ready = S.done ? shift(ym + "-01", 0).slice(0, 7) : "";
-    const nx = shift(ym + "-28", 7).slice(0, 7) + "-01", isNew = S.done && !seen[ym];
-    return `<button class="wmc ${S.done ? "" : "live"}" data-wr="${ym}" style="${vibeCss(S)}">
-      <div class="wrct"><span class="wrm">${TRM[+ym.slice(5) - 1]}</span><span class="wry">${ym.slice(0, 4)}</span>${isNew ? `<span class="wrnew">Yeni</span>` : ""}</div>
-      <div class="wrcs"><span><b>${S.wo}</b> antrenman</span><span><b>${S.vol >= 1000 ? f1(S.vol / 1000) + " t" : fmt(S.vol) + " kg"}</b> kaldırıldı</span><span><b>${f1(S.water)} L</b> su</span></div>
-      <div class="wrcf"><span class="wrti">${I(S.title[2] === "seed" ? "zap" : S.title[2])} ${S.title[0]}</span><small>${S.done ? `${dayName(nx, {day: "numeric", month: "long", year: "numeric"})} tarihinde hazırlandı` : "Devam ediyor · şimdiye kadarki hali"}</small></div>
-      <span class="wrgo">${I("trend")}</span></button>`; }).join("")
-    : `<div class="card"><p class="muted" style="margin:0">Henüz kayıt yok. Yemek, su, antrenman girdikçe ayın Wrapped'ı burada oluşur.</p></div>`;
+  const L = wrapMonths(), seen = root.wrapSeen || {}, td = today(), curM = td.slice(0, 7), curY = td.slice(0, 4);
+  const daysTo = d => Math.max(1, Math.round((new Date(d + "T00:00") - new Date(td + "T00:00")) / 864e5));
+  const nextM = shift(curM + "-28", 7).slice(0, 7) + "-01", nextY = (+curY + 1) + "-01-01";
+  const PAT = ["b", "n", "t", "n", "w", "n", "n", "t", "w", "n", "n", "n"];
+  const stat = (S, k) => ({wo: `<span><b>${S.wo}</b> antrenman</span>`, vol: `<span><b>${S.vol >= 1000 ? f1(S.vol / 1000) + " t" : fmt(S.vol) + " kg"}</b> kaldırıldı</span>`, su: `<span><b>${f1(S.water)} L</b> su</span>`, km: `<span><b>${f1(S.km)} km</b> yürüdün</span>`})[k];
+  const month = (ym, sz) => { const S = wrapStats(ym), isNew = !seen[ym], nx = shift(ym + "-28", 7).slice(0, 7) + "-01";
+    return `<button class="wmc s-${sz}" data-wr="${ym}" style="${vibeCss(S)}">
+      <div class="wrct"><span class="wrm">${TRM[+ym.slice(5) - 1]}</span>${isNew ? `<span class="wrnew">Yeni</span>` : ""}</div>
+      <div class="wrcs">${["wo", "vol", "su", "km"].map(k => stat(S, k)).join("")}</div>
+      <div class="wrcf"><span class="wrti">${I(S.title[2] === "seed" ? "zap" : S.title[2])} ${S.title[0]}</span><small>${dayName(nx, {day: "numeric", month: "long"})} tarihinde hazırlandı</small></div>
+      <span class="wrgo">${I("trend")}</span></button>`; };
+  const lockM = sz => `<div class="wmc s-${sz} wlock"><div class="wrct"><span class="wrm">${TRM[+curM.slice(5) - 1]}</span></div><div class="wlk">${I("lock")}<b>${daysTo(nextM)} gün</b><small>${dayName(nextM, {day: "numeric", month: "long"})} tarihinde açılır</small></div><div class="wrcf"><small>Ay bitince hazırlanır. Kayıt girmeye devam!</small></div></div>`;
+  const yearCard = y => { const done = y < curY, S = wrapStats(y), V = vibeCss(S), isNew = done && !seen[y];
+    if(!done) return `<div class="wyc wlock" style="${V}"><div class="wraur" aria-hidden="true"><i></i><i></i><i></i></div><span class="wyk">Yıllık Wrapped</span><b class="wyy">${y}</b>
+      <div class="wlk big">${I("lock")}<span><b>${daysTo(nextY)} gün</b> kaldı · 1 Ocak ${+y + 1}'de açılır</span></div><div class="wys"><span><b>${S.wo}</b>antrenman</span><span><b>${S.vol >= 1000 ? f1(S.vol / 1000) + " t" : fmt(S.vol)}</b>kaldırıldı</span><span><b>${S.logged}</b>gün kayıt</span></div><small class="wyn">Şimdiye kadar</small></div>`;
+    return `<button class="wyc" data-wr="${y}" style="${V}"><div class="wraur" aria-hidden="true"><i></i><i></i><i></i></div><span class="wyk">Yıllık Wrapped${isNew ? ` <span class="wrnew">Yeni</span>` : ""}</span><b class="wyy">${y}</b>
+      <span class="wrti">${I(S.title[2] === "seed" ? "zap" : S.title[2])} ${S.title[0]}</span><div class="wys"><span><b>${S.wo}</b>antrenman</span><span><b>${S.vol >= 1000 ? f1(S.vol / 1000) + " t" : fmt(S.vol)}</b>kaldırıldı</span><span><b>${f1(S.water)} L</b>su</span><span><b>${fmt(Math.round(S.km))} km</b>yürüdün</span></div><span class="wyplay">${I("trend")} Yılı izle</span></button>`; };
+  const Ys = wrapYears();
+  $("wrList").innerHTML = Ys.map(y => { const ms = L.filter(m => m.startsWith(y)); let i = 0;
+    const cells = [yearCard(y)]; if(y === curY) cells.push(lockM(PAT[i++ % PAT.length] === "b" ? "w" : "n"));
+    for(const m of ms){ let sz = PAT[i++ % PAT.length]; if(sz === "b" && i > 1) sz = "w"; cells.push(month(m, sz)); }
+    return `<div class="wyh"><h3>${y}</h3><span>${ms.length} ay${y === curY ? " · devam ediyor" : ""}</span></div><div class="wbento">${cells.join("")}</div>`; }).join("")
+    || `<div class="card"><p class="muted" style="margin:0">Henüz kayıt yok. Yemek, su, antrenman girdikçe Wrapped'ın burada oluşur.</p></div>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-wr]"); if(b) openWrap(b.dataset.wr); });
 
 // --- Hikâye görünümü ---
 let WR = null;
-function wrapSlides(S){
+const yearize = h => h.replace(/Bu ayki/g, "Bu yılki").replace(/Bu ayın/g, "Bu yılın").replace(/Bu ay/g, "Bu yıl").replace(/bu ay/g, "bu yıl").replace(/Geçen aydan/g, "Geçen yıldan").replace(/Geçen ayla/g, "Geçen yılla").replace(/Geçen ay /g, "Geçen yıl ").replace(/Ayı <b>/g, "Yılı <b>").replace(/Ayın nasıl/g, "Yılın nasıl").replace(/Ay daha/g, "Yıl daha");
+function wrapSlides(S){ const sl = wrapSlides0(S); if(!S.Y) return sl;
+  const mx = Math.max(1, ...S.months.map(m => m.wo));
+  sl.splice(Math.min(3, sl.length - 1), 0, `<span class="wk">Yılın grafiği</span><p class="wlead">Aylara göre antrenman</p><div class="wybars">${S.months.map(m => `<div class="${S.bestM && m.m === S.bestM.m && m.wo ? "best" : ""}"><i style="height:${m.wo / mx * 100}%"></i><b>${m.wo || ""}</b><small>${TRM[+m.m.slice(5) - 1].slice(0, 3)}</small></div>`).join("")}</div>${S.bestM && S.bestM.wo ? `<div class="wpill">${I("trophy")} En iyi ayın: <b>${TRM[+S.bestM.m.slice(5) - 1]}</b> · ${S.bestM.wo} antrenman</div>` : ""}`);
+  return sl.map(yearize);
+}
+function wrapSlides0(S){
   const M = wrapMonthName(S.ym), sl = [], n = (v, cls) => `<b class="wnum ${cls || ""}" data-cnt="${v}">${fmt(v)}</b>`;
-  sl.push(`<span class="wk">Spor Defteri</span><h1 class="wtitle">${TRM[+S.ym.slice(5) - 1]}<br><span>${S.ym.slice(0, 4)}</span></h1><p class="wlead">${S.done ? "Ayın nasıl geçti, birlikte bakalım." : "Ay daha bitmedi ama şimdiye kadar fena değil. Bakalım."}</p><p class="wsm">${S.logged} gün kayıt tuttun.</p><div class="wvibe"><i></i><i></i><i></i> Bu ayın rengi: <b>${vibeOf(S)[0]}</b></div>`);
+  sl.push(`<span class="wk">Spor Defteri</span><h1 class="wtitle">${S.Y ? S.ym : TRM[+S.ym.slice(5, 7) - 1]}<br><span>${S.Y ? "Yılın özeti" : S.ym.slice(0, 4)}</span></h1><p class="wlead">${S.done ? "Ayın nasıl geçti, birlikte bakalım." : "Ay daha bitmedi ama şimdiye kadar fena değil. Bakalım."}</p><p class="wsm">${S.logged} gün kayıt tuttun.</p><div class="wvibe"><i></i><i></i><i></i> Bu ayın rengi: <b>${vibeOf(S)[0]}</b></div>`);
   const pick = (seed, A) => A[Math.abs(Math.round(seed)) % A.length];
   if(S.wo >= 2) { const d = pick(S.wo + S.logged, [[2, 4], [-2, 3], [-3, -1], [1, 3], [-4, -2]]).map(x => S.wo + x).filter(v => v > 0);
     sl.push(wQuiz("Sence bu ay kaç kez salona gittin?", [S.wo, ...d, S.wo + 5].slice(0, 3), v => v + " kez")); }
@@ -2769,10 +2841,10 @@ async function wrImage(S){
   const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, V[4]); g.addColorStop(.55, hx(V[5], .35)); g.addColorStop(1, hx(V[5], .6)); x.fillStyle = V[4]; x.fillRect(0, 0, W, H); x.fillStyle = g; x.fillRect(0, 0, W, H);
   for(const [cx, cy, r, col] of [[180, 160, 420, hx(V[1], .38)], [950, 420, 380, hx(V[2], .25)], [600, 1250, 520, hx(V[7], .32)]]){ const rg = x.createRadialGradient(cx, cy, 0, cx, cy, r); rg.addColorStop(0, col); rg.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = rg; x.fillRect(0, 0, W, H); }
   x.fillStyle = V[3]; x.font = `800 30px ${F}`; x.letterSpacing = "6px"; x.fillText("SPOR DEFTERİ · WRAPPED", 80, 130); x.letterSpacing = "0px";
-  x.fillStyle = "#fff"; x.font = `800 128px ${F}`; x.fillText(TRM[+S.ym.slice(5) - 1], 74, 270);
-  x.fillStyle = V[1]; x.font = `800 64px ${F}`; x.fillText(S.ym.slice(0, 4), 80, 350); x.fillStyle = V[3]; x.font = `700 28px ${F}`; x.fillText(`Ayın rengi: ${V[0]}`, W - 80 - x.measureText(`Ayın rengi: ${V[0]}`).width, 350);
+  x.fillStyle = "#fff"; x.font = `800 128px ${F}`; x.fillText(S.Y ? S.ym : TRM[+S.ym.slice(5, 7) - 1], 74, 270);
+  x.fillStyle = V[1]; x.font = `800 64px ${F}`; x.fillText(S.Y ? "Yılın özeti" : S.ym.slice(0, 4), 80, 350); x.fillStyle = V[3]; x.font = `700 28px ${F}`; const rk = `${S.Y ? "Yılın" : "Ayın"} rengi: ${V[0]}`; x.fillText(rk, W - 80 - x.measureText(rk).width, 350);
   x.fillStyle = "rgba(255,255,255,.12)"; const rr = (X, Y, w, h, r) => { x.beginPath(); x.roundRect(X, Y, w, h, r); x.fill(); };
-  rr(80, 400, W - 160, 120, 28); x.fillStyle = V[3]; x.font = `600 28px ${F}`; x.fillText("Bu ayki unvanın", 120, 450); x.fillStyle = "#fff"; x.font = `800 44px ${F}`; x.fillText(S.title[0], 120, 500);
+  rr(80, 400, W - 160, 120, 28); x.fillStyle = V[3]; x.font = `600 28px ${F}`; x.fillText(S.Y ? "Bu yılki unvanın" : "Bu ayki unvanın", 120, 450); x.fillStyle = "#fff"; x.font = `800 44px ${F}`; x.fillText(S.title[0], 120, 500);
   const cells = [[String(S.wo), "antrenman"], [S.vol >= 1000 ? f1(S.vol / 1000) + " t" : fmt(S.vol) + " kg", "kaldırıldı"], [f1(S.water) + " L", "su"], [fmt(S.steps), "adım"], [String(S.prs.length), "rekor"], [String(S.logged), "gün kayıt"]];
   cells.forEach(([v, t], i) => { const cx = 80 + (i % 2) * 470, cy = 570 + Math.floor(i / 2) * 210; x.fillStyle = "rgba(255,255,255,.08)"; rr(cx, cy, 450, 185, 28);
     x.fillStyle = "#fff"; x.font = `800 72px ${F}`; x.fillText(v, cx + 36, cy + 100); x.fillStyle = V[1]; x.font = `600 30px ${F}`; x.fillText(t, cx + 38, cy + 148); });
