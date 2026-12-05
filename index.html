@@ -1277,6 +1277,12 @@
   .dprof.dwrap .dav svg.i{width:20px;height:20px;color:#052e16!important}
   .dprof.dwrap b{color:#4ade80} .dprof.dwrap small{color:#86efac;opacity:.85}
   .dwdot{position:absolute;top:12px;right:12px;width:9px;height:9px;border-radius:50%;background:#a3e635;box-shadow:0 0 0 4px rgba(163,230,53,.2)}
+
+  /* Hesap kartı: Wrapped gibi parlak */
+  .dprof:not(.dwrap){background:linear-gradient(135deg,rgba(251,146,60,.16),rgba(236,72,153,.1));border:1px solid rgba(251,146,60,.24)}
+  .dprof:not(.dwrap):hover{background:linear-gradient(135deg,rgba(251,146,60,.26),rgba(236,72,153,.16))}
+  .dprof:not(.dwrap).on{border-color:#fb923c;background:linear-gradient(135deg,rgba(251,146,60,.3),rgba(236,72,153,.18))}
+  .dprof:not(.dwrap) b{color:#fdba74} .dprof:not(.dwrap) small{color:#fed7aa;opacity:.8}
 </style>
 </head>
 <body>
@@ -2463,7 +2469,7 @@ $("taskBtn").onclick = () => setTab("gorev");
 function fillDWrap(){
   if(!root || !$("dWrap")) return; const td = today(), pm = shift(td.slice(0, 7) + "-01", -1).slice(0, 7), L = wrapMonths(), fresh = L.includes(pm) && !(root.wrapSeen || {})[pm];
   $("dWrSub").textContent = fresh ? `${TRM[+pm.slice(5) - 1]} özetin hazır` : L.length ? `${TRM[+td.slice(5, 7) - 1]} · devam ediyor` : "Aylık özetin";
-  $("dWrDot").hidden = !fresh; $("dWrap").classList.toggle("on", tab === "wrapped");
+  $("dWrDot").hidden = !fresh; $("dWrap").classList.toggle("on", tab === "wrapped"); $("dProf").classList.toggle("on", tab === "hesap");
 }
 function fillDProf(){ fillDWrap(); const n = label() || "Hesap"; $("dName").textContent = n; $("dAv").textContent = (n.trim()[0] || "?").toLocaleUpperCase("tr");
   const P = root && root.profile || {}; $("dSub").textContent = P.h ? `${P.h} cm · ${String(Math.round((weightOn(today()) || +P.w || 0) * 10) / 10).replace(".", ",")} kg` : "Vücut bilgilerini gir"; }
