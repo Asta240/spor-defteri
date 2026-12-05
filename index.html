@@ -1106,7 +1106,8 @@
   #vApp.swr>section:not([hidden]),#vApp.swr>#hero{animation:swr .28s ease}
   @keyframes swl{from{opacity:.3;transform:translateX(28px)}} @keyframes swr{from{opacity:.3;transform:translateX(-28px)}}
 
-  /* ================= WRAPPED (yeşil tema) ================= */
+  /* ================= WRAPPED (ayın rengine göre) ================= */
+  :root{--wa:#4ade80;--wb:#a3e635;--wl:#dcfce7;--wd:#03170c;--w1:#16a34a;--w2:#84cc16;--w3:#10b981}
   body[data-tab=wrapped]{--accent:#22c55e!important;--accent-soft:rgba(34,197,94,.14)!important}
   #dnav [data-v=wrapped] svg.i{color:#22c55e!important}
   .wrhero{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;padding:28px;margin-bottom:18px;background:#052e16;color:#ecfdf5}
@@ -1114,22 +1115,22 @@
   .wrhero h2{margin:2px 0 6px;font-size:clamp(34px,6vw,56px);font-weight:800;letter-spacing:-.04em;background:linear-gradient(90deg,#bbf7d0,#4ade80 45%,#a3e635);-webkit-background-clip:text;background-clip:text;color:transparent}
   .wrhero p{margin:0;max-width:560px;color:#d1fae5;opacity:.85}
   .wraur{position:absolute;inset:0;z-index:-1;filter:blur(50px);opacity:.7} .wraur i{position:absolute;border-radius:50%;width:45%;aspect-ratio:1}
-  .wraur i:nth-child(1){background:#16a34a;left:-10%;top:-50%;animation:aur1 13s ease-in-out infinite alternate}
-  .wraur i:nth-child(2){background:#84cc16;right:-8%;top:-30%;width:36%;opacity:.6;animation:aur2 16s ease-in-out infinite alternate}
-  .wraur i:nth-child(3){background:#10b981;left:30%;bottom:-70%;animation:aur3 18s ease-in-out infinite alternate}
+  .wraur i:nth-child(1){background:var(--w1);left:-10%;top:-50%;animation:aur1 13s ease-in-out infinite alternate}
+  .wraur i:nth-child(2){background:var(--w2);right:-8%;top:-30%;width:36%;opacity:.6;animation:aur2 16s ease-in-out infinite alternate}
+  .wraur i:nth-child(3){background:var(--w3);left:30%;bottom:-70%;animation:aur3 18s ease-in-out infinite alternate}
   .wrlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-  .wmc{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:22px;min-height:200px;background:linear-gradient(150deg,#0f3d24,#0a2a19 60%,#071d11);border:1px solid rgba(74,222,128,.18);color:#ecfdf5;transition:transform .15s,border-color .15s;overflow:hidden}
-  .wmc::after{content:"";position:absolute;width:220px;height:220px;right:-70px;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(74,222,128,.35),transparent 70%)}
-  .wmc:hover{transform:translateY(-3px);border-color:rgba(74,222,128,.55)} .wmc:focus-visible{outline:3px solid #4ade80;outline-offset:3px}
-  .wmc.live{background:linear-gradient(150deg,#14532d,#0f3d24 55%,#0a2a19);border-color:rgba(163,230,53,.4)}
-  .wrct{display:flex;align-items:baseline;gap:8px} .wrm{font-size:30px;font-weight:800;letter-spacing:-.03em} .wry{font-size:16px;font-weight:700;color:#86efac}
-  .wrnew{margin-left:auto;font-size:11px;font-weight:800;color:#052e16;background:#a3e635;border-radius:99px;padding:3px 9px;position:relative;z-index:1}
-  .wrcs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#bbf7d0} .wrcs b{color:#fff;font-size:15px}
-  .wrcf{margin-top:auto;display:flex;flex-direction:column;gap:4px} .wrcf small{font-size:12px;color:rgba(209,250,229,.7)}
-  .wrti{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:#4ade80;font-size:14px} .wrti svg.i{width:16px;height:16px}
-  .wrgo{position:absolute;right:18px;bottom:18px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(74,222,128,.15)} .wrgo svg.i{width:18px;height:18px;color:#4ade80}
+  .wmc{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:22px;min-height:200px;background:linear-gradient(150deg,color-mix(in srgb,var(--w1) 38%,var(--wd)),color-mix(in srgb,var(--w1) 20%,var(--wd)) 60%,var(--wd));border:1px solid color-mix(in srgb,var(--wa) 18%,transparent);color:#ecfdf5;transition:transform .15s,border-color .15s;overflow:hidden}
+  .wmc::after{content:"";position:absolute;width:220px;height:220px;right:-70px;top:-90px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--wa) 35%,transparent),transparent 70%)}
+  .wmc:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--wa) 55%,transparent)} .wmc:focus-visible{outline:3px solid var(--wa);outline-offset:3px}
+  .wmc.live{background:linear-gradient(150deg,color-mix(in srgb,var(--w1) 55%,var(--wd)),color-mix(in srgb,var(--w1) 38%,var(--wd)) 55%,color-mix(in srgb,var(--w1) 20%,var(--wd)));border-color:color-mix(in srgb,var(--wb) 40%,transparent)}
+  .wrct{display:flex;align-items:baseline;gap:8px} .wrm{font-size:30px;font-weight:800;letter-spacing:-.03em} .wry{font-size:16px;font-weight:700;color:var(--wl)}
+  .wrnew{margin-left:auto;font-size:11px;font-weight:800;color:var(--wd);background:var(--wb);border-radius:99px;padding:3px 9px;position:relative;z-index:1}
+  .wrcs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--wl)} .wrcs b{color:#fff;font-size:15px}
+  .wrcf{margin-top:auto;display:flex;flex-direction:column;gap:4px} .wrcf small{font-size:12px;color:color-mix(in srgb,var(--wl) 70%,transparent)}
+  .wrti{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--wa);font-size:14px} .wrti svg.i{width:16px;height:16px}
+  .wrgo{position:absolute;right:18px;bottom:18px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--wa) 15%,transparent)} .wrgo svg.i{width:18px;height:18px;color:var(--wa)}
 
-  #wrStory{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;position:fixed;inset:0;z-index:9000;background:#03170c;color:#f0fdf4;isolation:isolate;overflow:hidden;animation:wfade .35s ease}
+  #wrStory{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;position:fixed;inset:0;z-index:9000;background:var(--wd);color:#f0fdf4;isolation:isolate;overflow:hidden;animation:wfade .35s ease}
   @keyframes wfade{from{opacity:0;transform:scale(1.03)}}
   #wrStory .wraur.big{filter:blur(70px);opacity:.75} #wrStory .wraur.big i{width:60%}
   .wbars{position:absolute;top:max(14px,env(safe-area-inset-top));left:16px;right:60px;display:flex;gap:5px;z-index:3;max-width:640px;margin:0 auto}
@@ -1142,33 +1143,108 @@
   .wsl.on{opacity:1;transform:none} .wsl.on button{pointer-events:auto}
   .wsl.on>*{animation:wup .6s cubic-bezier(.2,.8,.2,1) both} .wsl.on>*:nth-child(2){animation-delay:.08s} .wsl.on>*:nth-child(3){animation-delay:.16s} .wsl.on>*:nth-child(4){animation-delay:.24s} .wsl.on>*:nth-child(5){animation-delay:.32s} .wsl.on>*:nth-child(6){animation-delay:.4s}
   @keyframes wup{from{opacity:0;transform:translateY(18px)}}
-  .wk{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#86efac;margin-bottom:12px}
-  .wtitle{margin:0;font-size:clamp(64px,16vw,120px);font-weight:800;line-height:.9;letter-spacing:-.05em;background:linear-gradient(180deg,#fff,#bbf7d0);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .wtitle span{background:linear-gradient(90deg,#4ade80,#a3e635);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .wlead{font-size:clamp(20px,4.6vw,28px);font-weight:700;line-height:1.25;margin:6px 0;color:#ecfdf5} .wlead b{color:#a3e635}
-  .wsm{font-size:16px;color:rgba(220,252,231,.75);margin:8px 0 0} .wsm b{color:#fff}
-  .wnum{font-size:clamp(80px,22vw,150px);font-weight:800;line-height:1;letter-spacing:-.05em;margin:4px 0;background:linear-gradient(180deg,#d9f99d,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
-  .wunit{font-size:22px;font-weight:700;color:#86efac;margin:-4px 0 14px}
+  .wk{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--wl);margin-bottom:12px}
+  .wtitle{margin:0;font-size:clamp(64px,16vw,120px);font-weight:800;line-height:.9;letter-spacing:-.05em;background:linear-gradient(180deg,#fff,var(--wl));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .wtitle span{background:linear-gradient(90deg,var(--wa),var(--wb));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .wlead{font-size:clamp(20px,4.6vw,28px);font-weight:700;line-height:1.25;margin:6px 0;color:#ecfdf5} .wlead b{color:var(--wb)}
+  .wsm{font-size:16px;color:color-mix(in srgb,var(--wl) 75%,transparent);margin:8px 0 0} .wsm b{color:#fff}
+  .wnum{font-size:clamp(80px,22vw,150px);font-weight:800;line-height:1;letter-spacing:-.05em;margin:4px 0;background:linear-gradient(180deg,var(--wl),var(--wa));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+  .wunit{font-size:22px;font-weight:700;color:var(--wl);margin:-4px 0 14px}
   .wname{font-size:clamp(34px,8vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0}
-  .wpill{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.1);font-size:15px} .wpill b{color:#a3e635} .wpill svg.i{width:18px;height:18px;color:#4ade80}
-  .wprs{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:10px} .wpr{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.08);font-size:15px} .wpr b{color:#a3e635;white-space:nowrap}
-  .wduo{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%} .wduo div{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.08);display:flex;flex-direction:column} .wduo b{font-size:28px} .wduo small{color:#86efac}
-  .wrow{display:flex;align-items:center;gap:16px;margin:10px 0} .wrow div{display:flex;flex-direction:column} .wrow small{color:rgba(220,252,231,.75);font-size:15px}
+  .wpill{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.1);font-size:15px} .wpill b{color:var(--wb)} .wpill svg.i{width:18px;height:18px;color:var(--wa)}
+  .wprs{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:10px} .wpr{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.08);font-size:15px} .wpr b{color:var(--wb);white-space:nowrap}
+  .wduo{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%} .wduo div{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.08);display:flex;flex-direction:column} .wduo b{font-size:28px} .wduo small{color:var(--wl)}
+  .wrow{display:flex;align-items:center;gap:16px;margin:10px 0} .wrow div{display:flex;flex-direction:column} .wrow small{color:color-mix(in srgb,var(--wl) 75%,transparent);font-size:15px}
   .wmid{font-size:clamp(40px,10vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1}
-  .wico{width:54px;height:54px;border-radius:16px;flex:none;display:grid;place-items:center;background:rgba(74,222,128,.16)} .wico svg.i{width:26px;height:26px;color:#4ade80}
+  .wico{width:54px;height:54px;border-radius:16px;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--wa) 16%,transparent)} .wico svg.i{width:26px;height:26px;color:var(--wa)}
   .wstk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;width:100%;margin-top:10px}
-  .wstk>div{padding:16px;border-radius:20px;background:rgba(255,255,255,.08);display:flex;flex-direction:column;gap:6px} .wstk b{font-size:44px;font-weight:800;line-height:1} .wstk small{color:#86efac}
-  .wbadge{width:120px;height:120px;border-radius:36px;display:grid;place-items:center;background:linear-gradient(135deg,#4ade80,#a3e635);margin:6px 0 20px;box-shadow:0 20px 60px rgba(74,222,128,.35);animation:wspin 1s cubic-bezier(.2,.8,.2,1) both}
-  .wbadge svg.i{width:60px;height:60px;color:#052e16;stroke-width:2.2}
+  .wstk>div{padding:16px;border-radius:20px;background:rgba(255,255,255,.08);display:flex;flex-direction:column;gap:6px} .wstk b{font-size:44px;font-weight:800;line-height:1} .wstk small{color:var(--wl)}
+  .wbadge{width:120px;height:120px;border-radius:36px;display:grid;place-items:center;background:linear-gradient(135deg,var(--wa),var(--wb));margin:6px 0 20px;box-shadow:0 20px 60px color-mix(in srgb,var(--wa) 35%,transparent);animation:wspin 1s cubic-bezier(.2,.8,.2,1) both}
+  .wbadge svg.i{width:60px;height:60px;color:var(--wd);stroke-width:2.2}
   @keyframes wspin{from{transform:rotate(-20deg) scale(.6);opacity:0}}
   .wgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%} .wgrid div{padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.08);display:flex;flex-direction:column}
-  .wgrid b{font-size:clamp(26px,6vw,36px);font-weight:800;letter-spacing:-.02em} .wgrid small{color:#86efac;font-size:14px}
+  .wgrid b{font-size:clamp(26px,6vw,36px);font-weight:800;letter-spacing:-.02em} .wgrid small{color:var(--wl);font-size:14px}
   .wacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;width:100%}
-  .wbtn{flex:1;min-width:180px;display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:16px;min-height:52px;font-size:16px;font-weight:800;background:linear-gradient(135deg,#4ade80,#a3e635);color:#052e16;cursor:pointer}
-  .wbtn svg.i{width:20px;height:20px;color:#052e16} .wbtn.ghost2{background:rgba(255,255,255,.12);color:#fff}
+  .wbtn{flex:1;min-width:180px;display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:16px;min-height:52px;font-size:16px;font-weight:800;background:linear-gradient(135deg,var(--wa),var(--wb));color:var(--wd);cursor:pointer}
+  .wbtn svg.i{width:20px;height:20px;color:var(--wd)} .wbtn.ghost2{background:rgba(255,255,255,.12);color:#fff}
   #wrStory .wnav{position:absolute;top:60px;bottom:0;width:34%;z-index:1;background:transparent!important;border:0!important;box-shadow:none!important;min-height:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent} #wrStory .wnav:focus-visible{outline:2px solid rgba(255,255,255,.4)} .wprev{left:0} .wnext{right:0;width:66%}
   #wrStory.last .wnext{display:none}
   @media (prefers-reduced-motion:reduce){ .wsl,.wsl.on>*,.wbadge,#wrStory,.wraur i{animation:none!important;transition:none!important} .wbars span.run i{animation:none;width:100%} }
+
+  /* ---- Wrapped hikâye v2: ortada kart, oklar, ortalı yazı ---- */
+  #wrStory{display:flex;align-items:center;justify-content:center;gap:22px;background:rgba(2,12,6,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  #wrStory.closing{animation:wout .22s ease forwards} @keyframes wout{to{opacity:0;transform:scale(.97)}}
+  .wstage{position:relative;overflow:hidden;isolation:isolate;width:min(460px,100vw);height:min(860px,100dvh);background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--w1) 45%,var(--wd)),var(--wd) 60%,var(--wd));border-radius:30px;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 1px color-mix(in srgb,var(--wl) 15%,transparent);transition:transform .25s ease;touch-action:none}
+  .wstage .wraur{z-index:0}
+  .wtop{position:absolute;top:0;left:0;right:0;z-index:5;padding:14px 14px 0;padding-top:max(14px,env(safe-area-inset-top))}
+  #wrStory .wbars{position:static;max-width:none;margin:0}
+  .wmeta{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+  .wmeta span{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:var(--wl)} .wmeta span svg.i{width:16px;height:16px;color:var(--wa)}
+  #wrStory .wclose{position:static;width:36px;height:36px;font-size:16px}
+  #wrStory .wslides{position:absolute;inset:0;z-index:2;padding:96px 26px 56px;display:grid;place-items:center;pointer-events:none}
+  #wrStory .wsl{align-items:center;text-align:center;width:100%;transform:translateX(40px) scale(.97)}
+  #wrStory .wsl.back{transform:translateX(-40px) scale(.97)}
+  #wrStory .wsl.on{transform:none}
+  #wrStory .wsl.on button{pointer-events:auto}
+  #wrStory .wtitle{font-size:clamp(64px,19vw,96px)}
+  #wrStory .wnum{font-size:clamp(76px,22vw,118px)}
+  #wrStory .wlead{font-size:clamp(20px,5.4vw,25px)}
+  #wrStory .wname{font-size:clamp(32px,9vw,44px)}
+  #wrStory .wrow{justify-content:center;text-align:left;width:100%;max-width:340px}
+  #wrStory .wprs,#wrStory .wduo,#wrStory .wgrid,#wrStory .wstk{max-width:400px}
+  #wrStory .wpr{text-align:left}
+  #wrStory .wgrid div,#wrStory .wduo div,#wrStory .wstk>div{align-items:center;text-align:center}
+  #wrStory .wstk>div .wico{margin:0 auto}
+  #wrStory .wacts{max-width:400px}
+  .wtap{position:absolute;inset:80px 0 0 0;z-index:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .whint{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;color:color-mix(in srgb,var(--wl) 55%,transparent);z-index:3;pointer-events:none;transition:opacity .4s}
+  #wrStory:not(.first) .whint{opacity:0}
+  #wrStory.paused .wbars span.run i{animation-play-state:paused}
+  #wrStory.paused .wstage{transform:scale(.985)}
+  .warr{width:54px;height:54px;border-radius:50%;flex:none;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--wl) 25%,transparent)!important;background:rgba(255,255,255,.08)!important;color:#ecfdf5!important;font-size:30px;line-height:1;padding:0 0 3px;min-height:0;cursor:pointer;transition:background .15s,transform .15s,opacity .2s;box-shadow:none}
+  .warr:hover{background:color-mix(in srgb,var(--wa) 25%,transparent)!important;transform:scale(1.06)}
+  #wrStory.first .warr.wl,#wrStory.last .warr.wr{opacity:.25;pointer-events:none}
+  @media (max-width:620px){ .warr{display:none} #wrStory{background:var(--wd)} .wstage{width:100vw;height:100dvh;border-radius:0;box-shadow:none} }
+
+  /* ---- Menüde ayrı Wrapped ---- */
+  #dnav button.dwr{background:linear-gradient(135deg,rgba(34,197,94,.16),rgba(163,230,53,.08));border:1px solid rgba(74,222,128,.25);margin-top:10px}
+  #dnav button.dwr svg.i{color:#4ade80!important}
+  #dnav button.dwr .dwrt{margin-left:auto;font-size:11px;font-weight:700;color:#86efac;opacity:.85}
+  #dnav button.dwr.on{background:linear-gradient(135deg,rgba(34,197,94,.3),rgba(163,230,53,.15))}
+  body.app-on #dnav button.dwr{margin:14px 0 0!important} body.app-on #dnav button.dwr::before{display:none}
+  body.app-on #dnav button.dwr+button[data-v=hesap]{margin-top:6px!important}
+
+  /* ---- Geçişler ---- */
+  #wrStory .wsl{transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1),filter .5s ease;filter:blur(8px)}
+  #wrStory .wsl.on{filter:none}
+  #wrStory .wsl.out{opacity:0;transform:translateX(-60px) scale(.92);filter:blur(10px)}
+  #wrStory .wsl.outb{opacity:0;transform:translateX(60px) scale(.92);filter:blur(10px)}
+  #wrStory .wsl.on>*{animation:wup2 .7s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes wup2{from{opacity:0;transform:translateY(26px) scale(.96);filter:blur(6px)}}
+  .wstage .wraur i{transition:transform 1.4s cubic-bezier(.2,.8,.2,1),background 1.2s ease}
+  .wstage[data-bg="1"] .wraur i:nth-child(1){transform:translate(60%,40%) scale(1.2);background:var(--w1)} .wstage[data-bg="1"] .wraur i:nth-child(2){transform:translate(-40%,90%)}
+  .wstage[data-bg="2"] .wraur i:nth-child(1){transform:translate(20%,120%) scale(.9)} .wstage[data-bg="2"] .wraur i:nth-child(3){transform:translate(-30%,-120%) scale(1.3);background:var(--w2)}
+  .wstage[data-bg="3"] .wraur i:nth-child(2){transform:translate(-120%,60%) scale(1.4);background:var(--w3)} .wstage[data-bg="3"] .wraur i:nth-child(1){transform:translate(80%,10%)}
+  .wstage[data-bg="4"] .wraur i:nth-child(3){transform:translate(40%,-60%) scale(1.1);background:var(--w2)} .wstage[data-bg="4"] .wraur i:nth-child(1){transform:translate(10%,60%) scale(1.3);background:var(--w1)}
+  .wstage .wraur i{animation:none!important}
+
+  /* ---- Tahmin oyunu ---- */
+  .wq{font-size:clamp(26px,7vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:4px 0 22px;max-width:380px}
+  .wopts{display:flex;flex-direction:column;gap:10px;width:100%;max-width:340px}
+  .wopt{min-height:58px;border-radius:18px;border:1.5px solid color-mix(in srgb,var(--wl) 30%,transparent)!important;background:rgba(255,255,255,.07)!important;color:#f0fdf4!important;font-size:20px;font-weight:800;cursor:pointer;transition:transform .15s,background .2s,border-color .2s,opacity .3s}
+  .wopt:hover{background:color-mix(in srgb,var(--wa) 16%,transparent)!important;transform:translateY(-2px)}
+  .wopts.ans .wopt{pointer-events:none;opacity:.45}
+  .wopts.ans .wopt.pick{opacity:1;border-color:#f87171!important;background:rgba(248,113,113,.18)!important;animation:wshake .4s ease}
+  .wopts.ans .wopt.right{opacity:1;border-color:var(--wa)!important;background:linear-gradient(135deg,var(--wa),var(--wb))!important;color:var(--wd)!important;transform:scale(1.04);animation:wpop .45s cubic-bezier(.2,.8,.2,1)}
+  @keyframes wshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  @keyframes wpop{0%{transform:scale(.9)}60%{transform:scale(1.08)}100%{transform:scale(1.04)}}
+  .wqr{min-height:28px;margin:16px 0 0;font-size:18px;font-weight:800} .wqr.good{color:var(--wb)} .wqr.bad{color:#fca5a5}
+  #wrStory.quiz .wbars span.run i{animation-play-state:paused}
+  #wrStory.quiz .whint{opacity:0}
+  @media (prefers-reduced-motion:reduce){ #wrStory .wsl{filter:none!important} .wstage .wraur i{transition:none} }
+
+  .wvibe{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:8px 14px 8px 10px;border-radius:99px;background:color-mix(in srgb,var(--wl) 10%,transparent);font-size:14px;color:var(--wl)}
+  .wvibe i{width:14px;height:14px;border-radius:50%;background:var(--wa);margin-right:-12px;border:2px solid var(--wd)} .wvibe i:nth-child(2){background:var(--wb)} .wvibe i:nth-child(3){background:var(--w1);margin-right:2px} .wvibe b{color:var(--wb)}
 </style>
 </head>
 <body>
@@ -1583,7 +1659,6 @@
     <button data-v="ozet"><i data-i="home"></i> Günün özeti</button>
     <button data-v="gorev"><i data-i="target"></i> Görevler</button>
     <button data-v="hedef"><i data-i="sliders"></i> Hedefler</button>
-    <button data-v="wrapped"><i data-i="trophy"></i> Wrapped</button>
     <div class="sep"></div>
     <div class="dlab" data-v="kalori-g" data-grp="kalori" role="button" tabindex="0">Kalori<span class="dlgo">›</span></div>
     <button data-v="yemek"><i data-i="utensils"></i> Kalori alımı</button>
@@ -1601,6 +1676,7 @@
     <button data-v="lib"><i data-i="dumbbell"></i> Hareketler</button>
     <button data-v="prog"><i data-i="trend"></i> İlerleme</button>
     <div class="sep"></div>
+    <button data-v="wrapped" class="dwr"><i data-i="trophy"></i> Wrapped<span class="dwrt">Aylık özet</span></button>
     <button data-v="hesap"><i data-i="user"></i> Hesap</button>
   </nav>
 </aside>
@@ -1988,7 +2064,8 @@ const shift = (s, n) => { const d = new Date(s+"T12:00"); d.setDate(d.getDate()+
 const dayName = (s, o) => new Date(s+"T12:00").toLocaleDateString("tr-TR", o);
 const blankDay = () => ({f:[], w:0, wo:"", ca:"", st:"", bu:"", kg:""});
 // Yenilikler: okunmamış maddeler siteyi açınca çıkar, "Tamam"a basınca o maddeler bir daha çıkmaz. Yeni madde EN ÜSTE, başlığı benzersiz olsun.
-const NEWS = {id:"2026-12-05c", items:[
+const NEWS = {id:"2026-12-05d", items:[
+  ["trophy", "Wrapped yenilendi", "Menüde Hesap'ın üstünde ayrı yerde. Hikâye ortada açılır; dokun (sağ: ileri, sol: geri), kaydır, basılı tutarak durdur, aşağı kaydırarak kapat. Araya tahmin soruları girdi (kaç kilo verdin, kaç adım attın…). Her ayın rengi o ayın havasına göre değişiyor."],
   ["trophy", "Wrapped", "Menüde yeni Wrapped sayfası: her ayın özeti tam ekran hikâye olarak (antrenman, kaldırdığın toplam kilo, rekorlar, beslenme, su, adım, kilo, seriler, ayın unvanı). Eski aylar tarihleriyle orada kalır; özet kartını resim olarak kaydedip paylaşabilirsin."],
   ["bulb", "Karşılama ve akıllı öneri", "Ana sayfanın tepesinde saate göre selam, bugünkü durumun ve o an yapman gereken tek şey (kahvaltını ekle, su gerideysin +500 ml, alışkanlığı işaretle…). Tek dokunuşla yapılır."],
   ["flame", "Hedef kutlaması", "Su, protein ya da adım hedefini tamamlayınca halka parlıyor ve konfeti patlıyor."],
@@ -2367,7 +2444,7 @@ document.addEventListener("keydown", e => { const g = e.target.closest && e.targ
 
 // ================= BÖLÜM GİRİŞ SAYFALARI (menüde grup başlığına basınca) =================
 const GRPS = {
-  ana: {t: "Ana menü", d: "Günün özeti, görevler ve hedeflerin", it: [["ozet","home","Günün özeti","Halkalar, antrenman seçimi, seriler"],["gorev","target","Görevler","Günlük ve haftalık görevler, rozetler"],["hedef","sliders","Hedefler","Kalori, protein, su, adım, antrenman hedefleri"],["wrapped","trophy","Wrapped","Her ayın özeti, eski aylar arşivi"]]},
+  ana: {t: "Ana menü", d: "Günün özeti, görevler ve hedeflerin", it: [["ozet","home","Günün özeti","Halkalar, antrenman seçimi, seriler"],["gorev","target","Görevler","Günlük ve haftalık görevler, rozetler"],["hedef","sliders","Hedefler","Kalori, protein, su, adım, antrenman hedefleri"]]},
   kalori: {t: "Kalori", d: "Ne yediğin ve ne yaktığın", it: [["yemek","utensils","Kalori alımı","Listeden, elle ya da yapay zekâ ile yemek ekle"],["kalori","flame","Kalori yakımı","Bazal, adım, antrenman ve kardiyo hesabı"]]},
   gun: {t: "Günlük giriş", d: "Her gün işaretlediğin şeyler", it: [["su","droplet","Su","Bardak bardak su takibi ve hatırlatma"],["adim","shoe","Adım","Günlük adım, Apple Sağlık senkronu"],["hab","check","Alışkanlıklar","Sabah, gün içi ve akşam rutinlerin"],["supp","pill","Takviyeler","Kreatin, vitamin ve diğerleri"],["hareket","scale","Kilo ve ölçüler","Tartı, ölçüler, vücut analizi, tahlil"]]},
   antr: {t: "Antrenman", d: "Kartların, hareketler ve gelişimin", it: [["cards","layers","Antrenman","Kartlar, antrenman modu, kardiyo"],["lib","dumbbell","Hareketler","Fotoğraflı yapılış, çalışan kaslar"],["prog","trend","İlerleme","Rekorlar, gelişim, takvim, rozetler"]]}
@@ -2533,11 +2610,18 @@ function wrapStats(ym){
     water, steps, km: steps * .00075, cardio, kg0: kgs[0], kg1: kgs[kgs.length - 1], kgN: kgs.length, stW, stP, stL, habN, title, done: ym < today().slice(0, 7)};
 }
 const f1 = v => (Math.round(v * 10) / 10).toLocaleString("tr-TR");
+// Ayın havasına göre renk (unvana göre)
+const VIBES = {dumbbell: ["Ateş", "#fb923c", "#facc15", "#ffedd5", "#1a0802", "#ea580c", "#dc2626", "#f59e0b"], egg: ["Güç", "#c084fc", "#f472b6", "#f3e8ff", "#12051f", "#7c3aed", "#db2777", "#a855f7"],
+  droplet: ["Okyanus", "#38bdf8", "#67e8f9", "#e0f2fe", "#020b1a", "#2563eb", "#0891b2", "#0ea5e9"], shoe: ["Orman", "#4ade80", "#a3e635", "#dcfce7", "#03170c", "#16a34a", "#84cc16", "#10b981"],
+  trend: ["İstikrar", "#2dd4bf", "#a3e635", "#ccfbf1", "#021614", "#0d9488", "#65a30d", "#14b8a6"], list: ["Gece", "#818cf8", "#c084fc", "#e0e7ff", "#070820", "#4f46e5", "#7c3aed", "#2563eb"],
+  seed: ["Gün doğumu", "#fbbf24", "#fb7185", "#fef3c7", "#1a0d03", "#f59e0b", "#e11d48", "#f97316"]};
+const vibeOf = S => VIBES[S.title[2]] || VIBES.shoe;
+const vibeCss = S => { const v = vibeOf(S); return `--wa:${v[1]};--wb:${v[2]};--wl:${v[3]};--wd:${v[4]};--w1:${v[5]};--w2:${v[6]};--w3:${v[7]}`; };
 function renderWrapped(){
   const L = wrapMonths(), seen = root.wrapSeen || {};
   $("wrList").innerHTML = L.length ? L.map(ym => { const S = wrapStats(ym), ready = S.done ? shift(ym + "-01", 0).slice(0, 7) : "";
     const nx = shift(ym + "-28", 7).slice(0, 7) + "-01", isNew = S.done && !seen[ym];
-    return `<button class="wmc ${S.done ? "" : "live"}" data-wr="${ym}">
+    return `<button class="wmc ${S.done ? "" : "live"}" data-wr="${ym}" style="${vibeCss(S)}">
       <div class="wrct"><span class="wrm">${TRM[+ym.slice(5) - 1]}</span><span class="wry">${ym.slice(0, 4)}</span>${isNew ? `<span class="wrnew">Yeni</span>` : ""}</div>
       <div class="wrcs"><span><b>${S.wo}</b> antrenman</span><span><b>${S.vol >= 1000 ? f1(S.vol / 1000) + " t" : fmt(S.vol) + " kg"}</b> kaldırıldı</span><span><b>${f1(S.water)} L</b> su</span></div>
       <div class="wrcf"><span class="wrti">${I(S.title[2] === "seed" ? "zap" : S.title[2])} ${S.title[0]}</span><small>${S.done ? `${dayName(nx, {day: "numeric", month: "long", year: "numeric"})} tarihinde hazırlandı` : "Devam ediyor · şimdiye kadarki hali"}</small></div>
@@ -2550,12 +2634,16 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-wr]"
 let WR = null;
 function wrapSlides(S){
   const M = wrapMonthName(S.ym), sl = [], n = (v, cls) => `<b class="wnum ${cls || ""}" data-cnt="${v}">${fmt(v)}</b>`;
-  sl.push(`<span class="wk">Spor Defteri</span><h1 class="wtitle">${TRM[+S.ym.slice(5) - 1]}<br><span>${S.ym.slice(0, 4)}</span></h1><p class="wlead">${S.done ? "Ayın nasıl geçti, birlikte bakalım." : "Ay daha bitmedi ama şimdiye kadar fena değil. Bakalım."}</p><p class="wsm">${S.logged} gün kayıt tuttun.</p>`);
+  sl.push(`<span class="wk">Spor Defteri</span><h1 class="wtitle">${TRM[+S.ym.slice(5) - 1]}<br><span>${S.ym.slice(0, 4)}</span></h1><p class="wlead">${S.done ? "Ayın nasıl geçti, birlikte bakalım." : "Ay daha bitmedi ama şimdiye kadar fena değil. Bakalım."}</p><p class="wsm">${S.logged} gün kayıt tuttun.</p><div class="wvibe"><i></i><i></i><i></i> Bu ayın rengi: <b>${vibeOf(S)[0]}</b></div>`);
+  if(S.wo >= 2) sl.push(wQuiz("Sence bu ay kaç kez salona gittin?", [S.wo, S.wo + 3, Math.max(1, S.wo - 3)], v => v + " kez"));
   if(S.wo) sl.push(`<span class="wk">Antrenman</span><p class="wlead">Bu ay salona</p>${n(S.wo)}<p class="wlead">kez gittin.</p>${S.pWo ? `<p class="wsm">${S.wo > S.pWo ? `Geçen aydan <b>${S.wo - S.pWo} fazla</b>. Yükseliştesin.` : S.wo === S.pWo ? "Geçen ayla aynı tempo." : `Geçen ay ${S.pWo} kezdi; bu ay toparlarsın.`}</p>` : ""}${S.topCard ? `<div class="wpill">${I("layers")} En çok: <b>${esc(S.topCard[0])}</b> · ${S.topCard[1]} kez</div>` : ""}`);
   if(S.vol) { const car = S.vol / 1400; sl.push(`<span class="wk">Toplam kaldırdığın</span>${n(S.vol)}<p class="wunit">kilogram</p><p class="wlead">${car >= 1 ? `Bu, yaklaşık <b>${f1(car)} otomobil</b> demek.` : `Bu, yaklaşık <b>${f1(S.vol / 70)} insan</b> ağırlığı demek.`}</p><p class="wsm">${fmt(S.sets)} set · ${fmt(S.reps)} tekrar</p>`); }
   if(S.topEx || S.prs.length) sl.push(`<span class="wk">Favorin</span>${S.topEx ? `<h2 class="wname">${esc(EXM[S.topEx[0]].tr)}</h2><p class="wsm">${S.topEx[1]} set yaptın</p>` : ""}${S.prs.length ? `<p class="wlead" style="margin-top:22px">${S.prs.length} harekette <b>rekor</b> kırdın</p><div class="wprs">${S.prs.slice(0, 3).map(r => `<div class="wpr"><span>${esc(r.n)}</span><b>${f1(r.from)} → ${f1(r.to)} kg</b></div>`).join("")}</div>` : ""}`);
   if(S.fDays) sl.push(`<span class="wk">Beslenme</span><p class="wlead">Günde ortalama</p>${n(S.avgK)}<p class="wunit">kcal</p><div class="wduo"><div><b>${fmt(S.avgP)} g</b><small>ort. protein</small></div><div><b>${fmt(S.foodN)}</b><small>yemek kaydı</small></div></div>${S.topFood ? `<div class="wpill">${I("utensils")} En çok yediğin: <b>${esc(S.topFood[0])}</b> · ${S.topFood[1]} kez</div>` : ""}`);
+  if(S.steps >= 5000) { const r = v => Math.round(v / 1000) * 1000; sl.push(wQuiz("Sence bu ay kaç adım attın?", [S.steps, r(S.steps * 1.4), r(S.steps * .65)], v => fmt(v))); }
   if(S.water || S.steps) sl.push(`<span class="wk">Su ve adım</span>${S.water ? `<div class="wrow"><span class="wico">${I("droplet")}</span><div><b class="wmid">${f1(S.water)} L</b><small>su içtin · ${fmt(Math.round(S.water / 1.5))} tane 1,5 L şişe</small></div></div>` : ""}${S.steps ? `<div class="wrow"><span class="wico">${I("shoe")}</span><div><b class="wmid">${fmt(S.steps)}</b><small>adım attın · yaklaşık ${f1(S.km)} km</small></div></div>` : ""}${S.cardio ? `<div class="wrow"><span class="wico">${I("run")}</span><div><b class="wmid">${fmt(S.cardio)} dk</b><small>kardiyo yaptın</small></div></div>` : ""}`);
+  if(S.kgN >= 2) { const dk0 = Math.round((S.kg1 - S.kg0) * 10) / 10, sg = v => (v > 0 ? "+" : "") + f1(v) + " kg";
+    sl.push(wQuiz(dk0 <= 0 ? "Sence bu ay kaç kilo verdin?" : "Sence bu ay kilon ne kadar değişti?", [dk0, Math.round((dk0 - 1.2) * 10) / 10, Math.round((dk0 + 1.1) * 10) / 10], sg)); }
   if(S.kgN >= 2) { const dk = Math.round((S.kg1 - S.kg0) * 10) / 10; sl.push(`<span class="wk">Kilo</span><p class="wlead">${f1(S.kg0)} kg ile başladın</p><b class="wnum">${dk > 0 ? "+" : ""}${f1(dk)}</b><p class="wunit">kg</p><p class="wlead">Ayı <b>${f1(S.kg1)} kg</b> ile ${S.done ? "bitirdin" : "sürdürüyorsun"}.</p><p class="wsm">${S.kgN} kez tartıldın.</p>`); }
   if(S.stW || S.stP || S.stL) sl.push(`<span class="wk">Seriler</span><p class="wlead">En uzun serilerin</p><div class="wstk">${[["droplet", S.stW, "gün su"], ["egg", S.stP, "gün protein"], ["calendar", S.stL, "gün kayıt"]].filter(x => x[1]).map(([ic, v, t]) => `<div><span class="wico">${I(ic)}</span><b>${v}</b><small>${t}</small></div>`).join("")}</div>${S.habN ? `<p class="wsm" style="margin-top:20px">Alışkanlıklarını <b>${S.habN}</b> kez işaretledin.</p>` : ""}`);
   sl.push(`<span class="wk">Bu ayki unvanın</span><div class="wbadge">${I(S.title[2] === "seed" ? "zap" : S.title[2])}</div><h2 class="wname">${S.title[0]}</h2><p class="wlead">${S.title[1]}</p>`);
@@ -2563,42 +2651,83 @@ function wrapSlides(S){
     <div class="wacts"><button class="wbtn" id="wrSave">${I("camera")} Resim olarak kaydet</button><button class="wbtn ghost2" id="wrAgain">Baştan izle</button></div>`);
   return sl;
 }
+function wQuiz(q, opts, f){
+  const right = opts[0], L = [...new Set(opts.map(String))].map(Number), sh = L.map((v, i) => [v, (i * 7 + q.length) % 5]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+  return `<span class="wk">Tahmin et</span><h2 class="wq">${esc(q)}</h2><div class="wopts" data-quiz>${sh.map(v => `<button class="wopt" data-ok="${v === right ? 1 : 0}">${esc(f(v))}</button>`).join("")}</div><p class="wqr" aria-live="polite"></p>`;
+}
+document.addEventListener("click", e => {
+  const o = e.target.closest(".wopt"); if(!o || !WR) return; const box = o.parentElement; if(box.classList.contains("ans")) return;
+  box.classList.add("ans"); o.classList.add("pick"); const ok = o.dataset.ok === "1"; box.querySelector('[data-ok="1"]').classList.add("right");
+  const r = box.parentElement.querySelector(".wqr"); r.textContent = ok ? "Doğru bildin!" : `Az kaldı! Doğrusu: ${box.querySelector('[data-ok="1"]').textContent}`; r.className = "wqr " + (ok ? "good" : "bad");
+  if(ok) { const vv = getComputedStyle(WR.el), b = o.getBoundingClientRect(), c = document.createElement("div"); c.className = "confetti"; c.style.left = b.left + b.width / 2 + "px"; c.style.top = b.top + b.height / 2 + "px";
+    for(let i = 0; i < 22; i++){ const k = document.createElement("i"), a = Math.random() * Math.PI * 2, rr = 50 + Math.random() * 80; k.style.cssText = `--dx:${Math.cos(a) * rr}px;--dy:${Math.sin(a) * rr - 40}px;--rt:${Math.random() * 720 - 360}deg;background:${[vv.getPropertyValue("--wa"), vv.getPropertyValue("--wb"), vv.getPropertyValue("--wl")][i % 3]}`; c.appendChild(k); }
+    document.body.appendChild(c); setTimeout(() => c.remove(), 1400); }
+  const at = WR.i; setTimeout(() => { if(WR && WR.i === at) wrGo(at + 1); }, 1900);
+});
 function openWrap(ym){
   const S = wrapStats(ym); root.wrapSeen = root.wrapSeen || {}; if(S.done && !root.wrapSeen[ym]){ root.wrapSeen[ym] = today(); save(); }
-  const sl = wrapSlides(S), el = document.createElement("div"); el.id = "wrStory"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", wrapMonthName(ym) + " Wrapped");
-  el.innerHTML = `<div class="wraur big" aria-hidden="true"><i></i><i></i><i></i></div><div class="wbars">${sl.map(() => `<span><i></i></span>`).join("")}</div><button class="wclose" aria-label="Kapat">✕</button>
-    <div class="wslides">${sl.map((h, i) => `<div class="wsl" data-i="${i}">${h}</div>`).join("")}</div><button class="wnav wprev" aria-label="Önceki"></button><button class="wnav wnext" aria-label="Sonraki"></button>`;
+  const sl = wrapSlides(S), el = document.createElement("div"); el.id = "wrStory"; el.style.cssText = vibeCss(S); el.setAttribute("role", "dialog"); el.setAttribute("aria-label", wrapMonthName(ym) + " Wrapped");
+  el.innerHTML = `<button class="warr wl" aria-label="Önceki">‹</button>
+    <div class="wstage"><div class="wraur big" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="wtop"><div class="wbars">${sl.map(() => `<span><i></i></span>`).join("")}</div><div class="wmeta"><span>${I("trophy")} ${esc(wrapMonthName(ym))} Wrapped</span><button class="wclose" aria-label="Kapat">✕</button></div></div>
+      <div class="wslides">${sl.map((h, i) => `<div class="wsl" data-i="${i}">${h}</div>`).join("")}</div>
+      <div class="wtap" aria-hidden="true"></div><div class="whint">Dokun: ileri · Basılı tut: durdur</div></div>
+    <button class="warr wr" aria-label="Sonraki">›</button>`;
   document.body.appendChild(el); document.body.style.overflow = "hidden";
-  WR = {el, i: -1, n: sl.length, S, t: null}; wrGo(0);
-  el.querySelector(".wclose").onclick = wrClose; el.querySelector(".wprev").onclick = () => wrGo(WR.i - 1); el.querySelector(".wnext").onclick = () => wrGo(WR.i + 1);
+  WR = {el, i: -1, n: sl.length, S, t: null, left: 0, st: 0, paused: false}; wrGo(0);
+  el.querySelector(".wclose").onclick = wrClose;
+  el.querySelector(".warr.wl").onclick = () => wrGo(WR.i - 1); el.querySelector(".warr.wr").onclick = () => wrGo(WR.i + 1);
   el.querySelector("#wrSave").onclick = e => { e.stopPropagation(); wrImage(S); }; el.querySelector("#wrAgain").onclick = e => { e.stopPropagation(); wrGo(0); };
+  el.addEventListener("click", e => { if(e.target === el) wrClose(); });
+  // dokun / basılı tut / kaydır
+  const tap = el.querySelector(".wtap"); let x0 = 0, y0 = 0, t0 = 0, down = false;
+  tap.addEventListener("pointerdown", e => { down = true; x0 = e.clientX; y0 = e.clientY; t0 = Date.now(); wrPause(true); });
+  const up = e => { if(!down || !WR) return; down = false; const dx = e.clientX - x0, dy = e.clientY - y0, dt = Date.now() - t0, r = tap.getBoundingClientRect();
+    if(dy > 110 && Math.abs(dy) > Math.abs(dx)) return wrClose();
+    if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) return wrGo(WR.i + (dx < 0 ? 1 : -1));
+    if(dt < 280) return wrGo(WR.i + (e.clientX - r.left < r.width * .33 ? -1 : 1));
+    wrPause(false); };
+  tap.addEventListener("pointerup", up); tap.addEventListener("pointercancel", () => { down = false; wrPause(false); });
+  tap.addEventListener("pointermove", e => { if(!down) return; const dy = e.clientY - y0; el.querySelector(".wstage").style.transform = dy > 0 ? `translateY(${dy * .5}px) scale(${1 - Math.min(dy, 300) / 3000})` : ""; });
+  tap.addEventListener("pointerup", () => { const st = el.querySelector(".wstage"); if(st) st.style.transform = ""; });
   renderWrapped();
 }
+const WDUR = 6500;
 function wrGo(i){
-  if(!WR) return; if(i >= WR.n) return; i = Math.max(0, i); WR.i = i; clearTimeout(WR.t);
-  WR.el.querySelectorAll(".wsl").forEach((x, j) => x.classList.toggle("on", j === i));
-  WR.el.querySelectorAll(".wbars span").forEach((x, j) => { x.className = j < i ? "done" : j === i ? "run" : ""; });
-  WR.el.classList.toggle("last", i === WR.n - 1);
+  if(!WR) return; if(i >= WR.n || i < 0) { if(i < 0) i = 0; else return; }
+  const back = i < WR.i, prev = WR.i; WR.i = i; clearTimeout(WR.t); WR.paused = false; WR.el.classList.remove("paused");
+  WR.el.querySelectorAll(".wsl").forEach((x, j) => { x.classList.remove("out", "outb"); if(j === prev && j !== i) x.classList.add(back ? "outb" : "out"); x.classList.toggle("on", j === i); x.classList.toggle("back", back && j === i); });
+  WR.el.querySelector(".wstage").dataset.bg = i % 5;
+  WR.el.querySelectorAll(".wbars span").forEach((x, j) => { x.className = j < i ? "done" : ""; const bar = x.firstElementChild; bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; if(j === i) x.className = "run"; });
+  WR.el.classList.toggle("last", i === WR.n - 1); WR.el.classList.toggle("first", i === 0);
   const sl = WR.el.querySelector(`.wsl[data-i="${i}"]`);
   for(const b of sl.querySelectorAll("[data-cnt]")){ const v = +b.dataset.cnt, t0 = performance.now(); const st = t => { const k = Math.min(1, (t - t0) / 1000); b.textContent = fmt(v * (1 - Math.pow(1 - k, 3))); if(k < 1 && WR) requestAnimationFrame(st); }; requestAnimationFrame(st); }
-  if(i < WR.n - 1) WR.t = setTimeout(() => wrGo(WR.i + 1), 6500);
+  const quiz = !!sl.querySelector("[data-quiz]"); WR.el.classList.toggle("quiz", quiz);
+  if(quiz){ const box = sl.querySelector("[data-quiz]"); box.classList.remove("ans"); box.querySelectorAll(".wopt").forEach(b => b.classList.remove("pick", "right")); const r = sl.querySelector(".wqr"); r.textContent = ""; r.className = "wqr"; }
+  WR.left = WDUR; WR.st = Date.now(); if(i < WR.n - 1 && !quiz) WR.t = setTimeout(() => wrGo(WR.i + 1), WR.left);
 }
-function wrClose(){ if(!WR) return; clearTimeout(WR.t); WR.el.remove(); WR = null; document.body.style.overflow = ""; }
-document.addEventListener("keydown", e => { if(!WR) return; if(e.key === "Escape") wrClose(); else if(e.key === "ArrowRight") wrGo(WR.i + 1); else if(e.key === "ArrowLeft") wrGo(WR.i - 1); });
+function wrPause(on){
+  if(!WR || WR.i >= WR.n - 1 || WR.el.classList.contains("quiz")) return;
+  if(on && !WR.paused){ clearTimeout(WR.t); WR.left -= Date.now() - WR.st; WR.paused = true; WR.el.classList.add("paused"); }
+  else if(!on && WR.paused){ WR.paused = false; WR.el.classList.remove("paused"); WR.st = Date.now(); WR.t = setTimeout(() => wrGo(WR.i + 1), Math.max(300, WR.left)); }
+}
+function wrClose(){ if(!WR) return; clearTimeout(WR.t); const el = WR.el; WR = null; el.classList.add("closing"); setTimeout(() => el.remove(), 220); document.body.style.overflow = ""; }
+document.addEventListener("keydown", e => { if(!WR) return; if(e.key === "Escape") wrClose(); else if(e.key === "ArrowRight") wrGo(WR.i + 1); else if(e.key === "ArrowLeft") wrGo(WR.i - 1); else if(e.key === " "){ e.preventDefault(); wrPause(!WR.paused); } });
 async function wrImage(S){
   try{ await document.fonts.ready; }catch(e){}
   const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d"), F = '"Plus Jakarta Sans",system-ui,sans-serif';
-  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#03170c"); g.addColorStop(.55, "#0b3d22"); g.addColorStop(1, "#14532d"); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  for(const [cx, cy, r, col] of [[180, 160, 420, "rgba(74,222,128,.35)"], [950, 420, 380, "rgba(190,242,100,.22)"], [600, 1250, 520, "rgba(16,185,129,.3)"]]){ const rg = x.createRadialGradient(cx, cy, 0, cx, cy, r); rg.addColorStop(0, col); rg.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = rg; x.fillRect(0, 0, W, H); }
-  x.fillStyle = "#bbf7d0"; x.font = `800 30px ${F}`; x.letterSpacing = "6px"; x.fillText("SPOR DEFTERİ · WRAPPED", 80, 130); x.letterSpacing = "0px";
+  const V = vibeOf(S), hx = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, V[4]); g.addColorStop(.55, hx(V[5], .35)); g.addColorStop(1, hx(V[5], .6)); x.fillStyle = V[4]; x.fillRect(0, 0, W, H); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  for(const [cx, cy, r, col] of [[180, 160, 420, hx(V[1], .38)], [950, 420, 380, hx(V[2], .25)], [600, 1250, 520, hx(V[7], .32)]]){ const rg = x.createRadialGradient(cx, cy, 0, cx, cy, r); rg.addColorStop(0, col); rg.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = rg; x.fillRect(0, 0, W, H); }
+  x.fillStyle = V[3]; x.font = `800 30px ${F}`; x.letterSpacing = "6px"; x.fillText("SPOR DEFTERİ · WRAPPED", 80, 130); x.letterSpacing = "0px";
   x.fillStyle = "#fff"; x.font = `800 128px ${F}`; x.fillText(TRM[+S.ym.slice(5) - 1], 74, 270);
-  x.fillStyle = "#86efac"; x.font = `800 64px ${F}`; x.fillText(S.ym.slice(0, 4), 80, 350);
+  x.fillStyle = V[1]; x.font = `800 64px ${F}`; x.fillText(S.ym.slice(0, 4), 80, 350); x.fillStyle = V[3]; x.font = `700 28px ${F}`; x.fillText(`Ayın rengi: ${V[0]}`, W - 80 - x.measureText(`Ayın rengi: ${V[0]}`).width, 350);
   x.fillStyle = "rgba(255,255,255,.12)"; const rr = (X, Y, w, h, r) => { x.beginPath(); x.roundRect(X, Y, w, h, r); x.fill(); };
-  rr(80, 400, W - 160, 120, 28); x.fillStyle = "#dcfce7"; x.font = `600 28px ${F}`; x.fillText("Bu ayki unvanın", 120, 450); x.fillStyle = "#fff"; x.font = `800 44px ${F}`; x.fillText(S.title[0], 120, 500);
+  rr(80, 400, W - 160, 120, 28); x.fillStyle = V[3]; x.font = `600 28px ${F}`; x.fillText("Bu ayki unvanın", 120, 450); x.fillStyle = "#fff"; x.font = `800 44px ${F}`; x.fillText(S.title[0], 120, 500);
   const cells = [[String(S.wo), "antrenman"], [S.vol >= 1000 ? f1(S.vol / 1000) + " t" : fmt(S.vol) + " kg", "kaldırıldı"], [f1(S.water) + " L", "su"], [fmt(S.steps), "adım"], [String(S.prs.length), "rekor"], [String(S.logged), "gün kayıt"]];
   cells.forEach(([v, t], i) => { const cx = 80 + (i % 2) * 470, cy = 570 + Math.floor(i / 2) * 210; x.fillStyle = "rgba(255,255,255,.08)"; rr(cx, cy, 450, 185, 28);
-    x.fillStyle = "#fff"; x.font = `800 72px ${F}`; x.fillText(v, cx + 36, cy + 100); x.fillStyle = "#86efac"; x.font = `600 30px ${F}`; x.fillText(t, cx + 38, cy + 148); });
-  x.fillStyle = "rgba(220,252,231,.7)"; x.font = `600 26px ${F}`; x.fillText(S.topCard ? `En çok: ${S.topCard[0]}` : "spor-defteri", 80, 1250);
+    x.fillStyle = "#fff"; x.font = `800 72px ${F}`; x.fillText(v, cx + 36, cy + 100); x.fillStyle = V[1]; x.font = `600 30px ${F}`; x.fillText(t, cx + 38, cy + 148); });
+  x.fillStyle = hx(V[3], .7); x.font = `600 26px ${F}`; x.fillText(S.topCard ? `En çok: ${S.topCard[0]}` : "spor-defteri", 80, 1250);
   const blob = await new Promise(r => c.toBlob(r, "image/png")), name = `Spor Defteri Wrapped ${wrapMonthName(S.ym)}.png`, file = new File([blob], name, {type: "image/png"});
   try{ if(navigator.canShare && navigator.canShare({files: [file]})){ await navigator.share({files: [file], title: name}); return; } }catch(e){ if(e && e.name === "AbortError") return; }
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast("Resim indirildi");
