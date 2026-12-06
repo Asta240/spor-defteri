@@ -36,6 +36,7 @@ Yasin'in kişisel kalori/su/antrenman takip sitesi: **https://spor-defteri-v1.ve
 - API: `api/new.js`, `api/data.js` (Vercel fonksiyonları). Kendi ayrı Upstash veritabanı (Vercel Storage → Upstash, env `KV_REST_API_URL`/`KV_REST_API_TOKEN`). Anahtarlar `fit:` önekli.
 - Hareketler `EX` dizisinde; görseller `img/<id>/0.jpg,1.jpg` (free-exercise-db, kamu malı). Video: YouTube arama linki (`yt()`).
 - Yeni hesaba kart YÜKLENMEZ (`defaultCards()` boş). Kartlar sayfasında ve kartsız ana sayfada "✦ Hazır kartlardan ekle" → `showTemplates()`: `TEMPLATES` (Claude'un hazırladığı 7 program: Yeni başlayan tam vücut A/B, İtiş·Çekiş·Bacak (+Kol+Karın), Üst/Alt, Kol ve omuz, Karın, Vücut ağırlığı, Kardiyo + karın). Tek kart "Ekle" ya da "Hepsini ekle"; aynı adlı kart varsa "(2)" eklenir (`addTemplateCard`). Herkes ayrıca "+ Yeni kart" ile kendi kartını kurar.
+- Arka plan (Sınav Asistanı ile aynı mantık): `html{background:var(--bg)}`, `body::before` tema renklerinden (`--accent`/`--good`) bulanık lekeler, `body::after` soluk spor çizimleri (dambıl, kettlebell, plaka, kronometre, ayakkabı, şişe, ip; SVG mask, `</style>` öncesi). Kartlar hafif saydam.
 - Telefonda çift dokunma yakınlaştırmaz: `*{touch-action:manipulation}`; inputlar 16px (odakta yakınlaştırma da yok).
 
 ## Vücut bilgileri + BMR
