@@ -12,6 +12,9 @@
   body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:radial-gradient(700px 380px at -10% -8%,rgba(247,131,172,.13),transparent 60%),radial-gradient(600px 320px at 110% -5%,rgba(255,159,28,.08),transparent 60%),var(--bg) fixed;color:var(--ink);line-height:1.45;overflow-x:clip;-webkit-font-smoothing:antialiased}
   .wrap{max-width:640px;margin:0 auto;padding:18px 14px 60px}
   .top{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+  .lang-btn{margin-left:auto;display:flex;gap:3px;padding:4px;min-height:34px;height:34px;border-radius:10px;background:var(--card);border:1px solid rgba(255,255,255,.07);cursor:pointer;width:auto}
+  .lang-btn span{display:flex;align-items:center;padding:0 8px;border-radius:7px;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
+  .lang-btn span.on{background:var(--accent);color:#fff}
   .mb{width:44px;height:44px;min-height:0;padding:0;border-radius:14px;background:var(--card);border:1px solid rgba(255,255,255,.07)}
   h1{font-size:25px;font-weight:800;margin:0;letter-spacing:-.025em} h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   h2{font-size:15px;font-weight:700;margin:0 0 4px;display:flex;align-items:center;gap:8px}
@@ -124,7 +127,7 @@
   <button data-go="dan"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg> Seçenekler</button>
   <button data-go="dres"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h14v12H9l-4 4z"/><path d="M9 9h6M9 12h4"/></svg> Önerim</button></div><button class="bg" id="drawBg" aria-label="Kapat"></button></div>
 <div class="wrap">
-  <div class="top"><button class="mb" id="menuBtn" aria-label="Menü"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><h1 id="ttl">Fotoğraftan <span>Kalori</span></h1></div>
+  <div class="top"><button class="mb" id="menuBtn" aria-label="Menü"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><h1 id="ttl">Fotoğraftan <span>Kalori</span></h1><button class="lang-btn" id="langBtn" type="button" title="Dil / Language" data-noi18n><span class="on">TR</span><span>EN</span></button></div>
   <div class="warn" id="noClaude" hidden>Bu sayfa senin Claude hesabınla çalışır (fotoğrafı Claude okur). claude.ai'ye giriş yapıp sayfayı yenile.</div>
 
   <div id="vKal">
@@ -210,6 +213,107 @@
 {
 const SPOR_URL = "https://spor-defteri-v1.vercel.app";
 const $ = id => document.getElementById(id);
+// ===== DİL (TR / EN) — Sınav Asistanı ile aynı motor: ekrandaki Türkçe metinler EN sözlüğüyle çevrilir; kullanıcının yazdıkları değişmez.
+const EN = /*EN-START*/{"(2. porsiyon)":"(2nd serving)","+ Yemek ekle":"+ Add food","1 · Fotoğraf":"1 · Photo","1 · Fotoğraf / Anlat":"1 · Photo / Describe","3 · Sonuç":"3 · Result","3 · Sonuç ve ekle":"3 · Result and add","Anlatımda yemek bulunamadı.":"No food found in the description.","Aynı tabak, bir kez say":"Same plate, count it once","Aynı yemeği birden fazla fotoğrafta gördüm. Hangisi olduğunu seç, ona göre hesaplayayım.":"I saw the same food in more than one photo. Pick which it is and I'll calculate accordingly.","Ayrı porsiyon, ikisini de yedim":"Separate servings, I ate both","Ayrıntı":"Details","Ayrıntıyı gizle":"Hide details","Az ye":"Eat less","Açılmazsa kodu kopyala, Spor Defteri → Kalori alımı →":"If it doesn't open, copy the code: Spor Defteri → Calories in →","Bu sayfa senin Claude hesabınla çalışır (fotoğrafı Claude okur). claude.ai'ye giriş yapıp sayfayı yenile.":"This page runs on your Claude account (Claude reads the photo). Sign in to claude.ai and reload the page.","Bugün kalan kalori":"Calories left today","Bugünkü yemeklerime ekle":"Add to today's foods","Cevabını yaz":"Type your answer","Claude bakıyor…":"Claude is looking…","Claude düşünüyor…":"Claude is thinking…","Claude fotoğraflarda bunları gördü. Ad ya da miktar yanlışsa üstüne dokunup düzelt, sonra Claude'un sorularını cevapla.":"Claude saw these in the photos. If a name or amount is wrong, tap it to fix it, then answer Claude's questions.","Claude'a erişim izni verilmedi.":"Claude access wasn't allowed.","Claude'a yaz: ne kadar vardı, kaç kişi yediniz…":"Write to Claude: how much there was, how many people ate…","Danışma":"Advice","Devam":"Continue","Düzelt":"Fix","En fazla 4 fotoğraf · tabakların tamamı görünsün":"Up to 4 photos · make sure the whole plate is visible","Fotoğraf":"Photo","Fotoğraf çek ya da seç":"Take or pick a photo","Fotoğrafla":"With photo","Fotoğraflar hakkında not (isteğe bağlı)":"Note about the photos (optional)","Fotoğraflar yeterince net, sorum yok. Miktarlar doğruysa hesaplayabilirim.":"The photos are clear enough, no questions. If the amounts are right I can calculate.","Fotoğrafta yemek bulunamadı.":"No food found in the photo.","Fotoğrafta yemek seçeneği bulunamadı.":"No food options found in the photo.","Fotoğraftan":"Photo","Fotoğraftan kalori":"Calories from photo","Fotoğrafı at ya da ne yediğini anlat. Claude yemekleri çıkarsın, bilmediklerini sorsun, kaloriyi hesaplasın.":"Send a photo or describe what you ate. Claude picks out the foods, asks what it doesn't know and calculates the calories.","Fırın / tepsi":"Oven / tray","Gönder":"Send","Güçlü (daha doğru, biraz yavaş)":"Strong (more accurate, a bit slower)","Haşlama / su":"Boiled / in water","Hepsi için aynı":"Same for all","Hesap bu. Yanlış bir şey varsa yaz: ne kadar vardı, kaç kişi yediniz, ne kadar yağ kondu, ne kadarını yedin. Gerekirse ben de soru sorarım.":"That's the calculation. If something's wrong, write it: how much there was, how many people ate, how much oil went in, how much you ate. I'll ask questions too if needed.","Hesaplanamadı, tekrar dene.":"Couldn't calculate, try again.","Hesaplanıyor…":"Calculating…","Kalan protein (g)":"Protein left (g)","Kaldır":"Remove","Kalori":"Calories","Kalori hesapla":"Calculate calories","Kilo vermek":"Lose weight","Kod yapıştır":"Paste code","Kopyalandı":"Copied","Kullanıcı":"User","Kızartma (bol yağ)":"Fried (lots of oil)","Menü":"Menu","Menü, tepsi, vitrin… en fazla 4 fotoğraf":"Menu, tray, display case… up to 4 photos","Ne kadar yediğini biliyorsan yaz (ör. “ekmeğin yarısı”, “3 dilim sucuk”). Bilmediklerini Claude soracak.":"If you know how much you ate, write it (e.g. “half the bread”, “3 slices of sucuk”). Claude will ask what it doesn't know.","Ne yedin? Anlat":"What did you eat? Describe it","Ne yiyeyim?":"What should I eat?","Nerede yedin?":"Where did you eat?","Normal (hızlı)":"Normal (fast)","Not (isteğe bağlı)":"Note (optional)","Olmadı, tekrar dene.":"That didn't work, try again.","Protein":"Protein","Seçenekler":"Options","Seçeneklere dön":"Back to options","Seçildi, kopyala":"Selected, copy","Sil":"Delete","Sonuç":"Result","Sorulara dön":"Back to questions","Spor Defteri'ne ekle":"Add to Spor Defteri","Su:":"Water:","Su: {*} ml (Spor Defteri'ne su olarak eklenir).":"Water: {*} ml (added to Spor Defteri as water).","Tamam":"OK","Tamam, hepsi bu kadar. Eklemek istediğin bir şey varsa yaz, yoksa hesapla.":"OK, that's all. If you want to add anything write it, otherwise calculate.","Tamam.":"OK.","Tava (az yağ)":"Pan (little oil)","Tek fotoğraf var (Foto 1).":"There's one photo (Photo 1).","Tekrar hesapla":"Recalculate","Toplam":"Total","Yanlış bir şey varsa aşağıda Claude'a yaz (ör. “tavada 1 kg tavuk vardı, 4 kişi yedik”), ya da satırdaki “Düzelt”i kullan.":"If something's wrong, write to Claude below (e.g. “there was 1 kg chicken in the pan, 4 of us ate”), or use “Fix” on the row.","Yağ":"Fat","Yağ {*} g · Karb. {*} g":"Fat {*} g · Carbs {*} g","Yedikten sonra fotoğrafını “Fotoğraftan kalori”ye atıp siteye ekleyebilirsin.":"After eating, send its photo to “Calories from photo” and add it to the site.","Yemeden önce sor: önündeki seçeneklerin (yemekhane tepsisi, menü, büfe, market rafı) fotoğrafını at, Claude kalan kalorine ve hedefine göre neyi ne kadar yemen gerektiğini söylesin.":"Ask before eating: send a photo of your options (cafeteria tray, menu, buffet, store shelf) and Claude tells you what to eat and how much based on your remaining calories and goal.","Yemek":"Food","Yemek adı":"Food name","Yemek danışma":"Food advice","Yemekleri tanı":"Recognize foods","Yemekleri çıkar":"Find the foods","Yeni fotoğraf":"New photo","az":"less","değiştir":"change","g protein":"g protein","g · Karb.":"g · Carbs","ml (Spor Defteri'ne su olarak eklenir).":"ml (added to Spor Defteri as water).","ml su":"ml water","soru cevaplandı. İstersen cevaplamadan hesaplat, Claude tahmin eder.":"questions answered. You can calculate without answering if you like; Claude will estimate.","yemeği: standart tariflerle hesaplayacağım, sorum yok. Miktarlar doğruysa hesaplayabilirim.":"food: I'll calculate with standard recipes, no questions. If the amounts are right I can calculate.","{*} / {*} soru cevaplandı. İstersen cevaplamadan hesaplat, Claude tahmin eder.":"{*} / {*} questions answered. You can calculate without answering if you like; Claude will estimate.","{*} kcal · {*} g protein":"{*} kcal · {*} g protein","{*} yemeği: standart tariflerle hesaplayacağım, sorum yok. Miktarlar doğruysa hesaplayabilirim.":"{*} food: I'll calculate with standard recipes, no questions. If the amounts are right I can calculate.","· {*} g protein":"· {*} g protein","· {*} ml su":"· {*} ml water","· ~{*} kcal · {*} g protein":"· ~{*} kcal · {*} g protein","Çiğ / pişmemiş":"Raw / uncooked","Çok sık istek gitti, biraz bekleyip tekrar dene.":"Too many requests, wait a bit and try again.","Önce bir şey sorayım":"Let me ask something first","Önerilen tabak":"Suggested plate","Önerim":"My suggestion","çinko":"zinc","ör. 4 köfte, tepsiye 1 yemek kaşığı zeytinyağı, 4 kişilik":"e.g. 4 meatballs, 1 tablespoon olive oil on the tray, for 4 people","ör. 60":"e.g. 60","ör. 900":"e.g. 900","ör. File'den uzun baget aldım, kaşarlı sucuklu tost yaptım, yanına avokado ve lutenitsa sosu, yeşil zeytin. 2 çay içtim, sonra 2 çikolatalı mısır patlağı yedim.":"e.g. I bought a long baguette from the store, made a sucuk and cheese toastie, with avocado and lutenitsa sauce and green olives. Had 2 teas, then 2 chocolate rice cakes.","ör. antrenmandan yeni çıktım, çok açım; tatlı da almak istiyorum":"e.g. I just finished training and I'm very hungry; I'd like a dessert too","ör. “2. foto ikinci tabak yoğurdum”, “2. foto yedikten sonraki hali”, yemekhanede “köfte menüde 389 kcal”":"e.g. “photo 2 is my second plate of yogurt”, “photo 2 is after eating”, at a cafeteria “meatballs are 389 kcal on the menu”","İkisi arasındaki ilişki ne?":"How are the two related?","İsteğe bağlı not (ör. pilavı yarım bıraktım)":"Optional note (e.g. I left half the rice)","Kahvaltı":"Breakfast","Öğle":"Lunch","Akşam":"Evening","Ara öğün":"Snack","Ekle":"Add","Vazgeç":"Cancel","Düzenle":"Edit","Hedef":"Goal","Ev":"Home","Yemekhane":"Cafeteria","Restoran":"Restaurant","Fast food":"Fast food","Kiloyu korumak":"Maintain weight","Kas yapmak":"Build muscle","Kopyala":"Copy","Ye":"Eat","Yeme":"Skip it","Foto {#}":"Photo {#}","{#}. foto":"photo {#}","Anlat":"Describe","Anlatarak hesapla":"Calculate by describing","Bilmiyorum, direkt hesapla":"I don't know, just calculate","lif {*} g":"fiber {*} g","C vit. {*} mg":"vit. C {*} mg","D vit. {*} µg":"vit. D {*} µg","demir {*} mg":"iron {*} mg","kalsiyum {*} mg":"calcium {*} mg","magnezyum {*} mg":"magnesium {*} mg","potasyum {*} mg":"potassium {*} mg","çinko {*} mg":"zinc {*} mg","sodyum {*} mg":"sodium {*} mg","2 · Sorular":"2 · Questions","Sorular":"Questions","Anlatarak":"By describing","Claude modeli":"Claude model","Geri":"Back","Hedefin":"Your goal","Kapat":"Close","Kodu kopyala":"Copy code","Hiç":"None"}/*EN-END*/;
+const LANG_KEY = "fk-lang";
+let LANG = (() => { const h = (location.hash || "").toLowerCase(); if(/(^|[-#])en($|-)/.test(h)) return "en"; if(/(^|[-#])tr($|-)/.test(h)) return "tr"; try{ return localStorage.getItem(LANG_KEY) || "tr"; }catch(e){ return "tr"; } })();
+const LOC = () => LANG === "en" ? "en-GB" : "tr-TR";
+const DEC = () => LANG === "en" ? "." : ",";
+const I18N = (() => {
+  const exact = new Map(), pats = [];
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  for(const [k, v] of Object.entries(EN)){
+    if(!/\{[#*]\}/.test(k)){ exact.set(k, v); continue; }
+    // {*}: harfe yapışık yerde kelimenin ortasından yakalamasın ("ay{*}" → "ayın" olmasın)
+    const LT = "A-Za-zÇĞİÖŞÜçğıöşü";
+    const src = esc(k).replace(/\\\{#\\\}/g, "([-−+]?\\d+(?:[.,]\\d+)*)")
+      .replace(new RegExp("([" + LT + "])\\\\\\{\\\\\\*\\\\\\}", "g"), "$1((?:[^" + LT + "].*?)?)")
+      .replace(new RegExp("\\\\\\{\\\\\\*\\\\\\}([" + LT + "])", "g"), "((?:.*?[^" + LT + "])?)$1")
+      .replace(/\\\{\\\*\\\}/g, "(.+?)");
+    const re = new RegExp("^" + src + "$");
+    pats.push([re, v, (k.match(/\{[#*]\}/g) || []), k.replace(/\{[#*]\}/g, "").length]);
+  }
+  pats.sort((a, b) => b[3] - a[3]);   // en çok sabit yazısı olan (en özel) kalıp önce
+  const fill = (v, caps, kinds) => { let i = 0; return v.replace(/\{[#*]\}/g, () => { const c = caps[i], k = kinds[i++]; if(c == null) return ""; if(k === "{#}") return c; const t = c.trim(); if(!t) return c; const x = tr(t); return x == null ? c : c.replace(t, x); }); };
+  const SEPS = [" · ", " • ", " — ", ": ", " + ", ", "];
+  function tr(s){
+    if(exact.has(s)) return exact.get(s);
+    const pm = s.match(/^([+−✓▶·•→‹›✦]+\s*)(.+)$/); if(pm && exact.has(pm[2])) return pm[1] + exact.get(pm[2]);
+    for(const sep of SEPS){   // önce: her parçası birebir sözlükte olan birleşik metin
+      if(!s.includes(sep)) continue; const parts = s.split(sep);
+      if(parts.every(p => !p.trim() || exact.has(p.trim()) || !/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(p))) return parts.map(p => exact.has(p.trim()) ? p.replace(p.trim(), exact.get(p.trim())) : p).join(sep);
+    }
+    for(const [re, v, kinds] of pats){ const m = s.match(re); if(m) return fill(v, m.slice(1), kinds); }
+    for(const sep of SEPS){
+      if(s.includes(sep)){ const parts = s.split(sep); const out = parts.map(p => p.trim() ? tr(p.trim()) : null); if(out.some(x => x != null)) return parts.map((p, i) => out[i] ?? p).join(sep); }
+    }
+    return null;
+  }
+  const orig = new WeakMap(); let busy = false;
+  const SKIP = "script,style,svg,textarea,input,[data-noi18n]";
+  function doText(n){
+    if(!n.parentElement || n.parentElement.closest(SKIP)) return;
+    const raw = orig.has(n) ? orig.get(n) : n.nodeValue;
+    const core = raw.replace(/\s+/g, " ").trim(); if(!core || !/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(core)) return;
+    const t = tr(core); if(t == null) return;
+    if(!orig.has(n)) orig.set(n, raw);
+    const lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0];
+    const nv = lead + t + trail; if(n.nodeValue !== nv) n.nodeValue = nv;
+  }
+  const ATTRS = ["placeholder", "title", "aria-label", "data-label"];
+  function doAttrs(el){
+    for(const a of ATTRS){
+      if(!el.hasAttribute || !el.hasAttribute(a)) continue;
+      const ok = "data-i18n-" + a; const raw = el.getAttribute(ok) ?? el.getAttribute(a);
+      const t = tr(raw.replace(/\s+/g, " ").trim()); if(t == null) continue;
+      if(!el.hasAttribute(ok)) el.setAttribute(ok, raw); if(el.getAttribute(a) !== t) el.setAttribute(a, t);
+    }
+  }
+  function walk(r){
+    if(r.nodeType === 3){ doText(r); return; }
+    if(r.nodeType !== 1 || r.closest?.("script,style")) return;
+    doAttrs(r); r.querySelectorAll?.("[placeholder],[title],[aria-label],[data-label]").forEach(doAttrs);
+    const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT); let n; while(n = w.nextNode()) doText(n);
+  }
+  function restore(){
+    busy = true;
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+    while(n = w.nextNode()){ if(orig.has(n)){ n.nodeValue = orig.get(n); orig.delete(n); } }
+    document.querySelectorAll(ATTRS.map(a => "[data-i18n-" + a + "]").join(",")).forEach(el => {
+      for(const a of ATTRS){ const ok = "data-i18n-" + a; if(el.hasAttribute(ok)){ el.setAttribute(a, el.getAttribute(ok)); el.removeAttribute(ok); } }
+    });
+    busy = false;
+  }
+  const mo = new MutationObserver(list => {
+    if(LANG !== "en" || busy) return; busy = true;
+    for(const m of list){
+      if(m.type === "childList") m.addedNodes.forEach(walk);
+      else if(m.type === "characterData"){ orig.delete(m.target); doText(m.target); }
+      else if(m.type === "attributes" && !m.attributeName.startsWith("data-i18n")){ m.target.removeAttribute("data-i18n-" + m.attributeName); doAttrs(m.target); }
+    }
+    mo.takeRecords(); busy = false;
+  });
+  function apply(){
+    document.documentElement.lang = LANG;
+    if(LANG === "en"){ busy = true; walk(document.body); busy = false; mo.observe(document.body, {childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS}); }
+    else { mo.disconnect(); restore(); }
+  }
+  return { tr, apply };
+})();
+const T = s => LANG === "en" ? (I18N.tr(s) ?? s) : s;   // JS içinde (toast, bildirim, ask) gerekirse
+function setLang(l){
+  LANG = l === "en" ? "en" : "tr";
+  try{ localStorage.setItem(LANG_KEY, LANG); }catch(e){}
+  I18N.apply(); updateLangBtn();
+}
+function updateLangBtn(){
+  const b = document.getElementById("langBtn"); if(b) b.innerHTML = `<span class="${LANG === "tr" ? "on" : ""}">TR</span><span class="${LANG === "en" ? "on" : ""}">EN</span>`;
+  document.querySelectorAll("[data-lang-set]").forEach(x => x.classList.toggle("on", x.dataset.langSet === LANG));
+}
+const EN_NOTE = "\n\nDİL: Kullanıcı İngilizce okuyor. JSON anahtarlarını aynen koru ama bütün metin değerlerini (yemek adları, miktarlar, sorular, hazır cevaplar, gerekçeler, öneriler) İNGİLİZCE yaz. Kod alanları (\"pis\", \"karar\") istendiği gibi aynen kalsın.";
+const aiJson = (prompt, opts) => sample.json(LANG === "en" ? prompt + EN_NOTE : prompt, opts);
+$("langBtn").onclick = () => setLang(LANG === "tr" ? "en" : "tr");
+updateLangBtn();
 const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let page = "p1";
 const avail = g => g === "p2" ? foods.length > 0 && !foods.some(x => x.es != null) : g === "pm" ? foods.some(x => x.es != null) : g === "p3" ? items.length > 0 : g === "dres" ? !!dDone : true;
@@ -314,7 +418,7 @@ $("idBtn").onclick = async () => {
   if(!canGo()) return;
   const b = $("idBtn"); b.disabled = true; b.innerHTML = `<span class="spin"></span> ${anlat() ? "Claude okuyor…" : "Claude bakıyor…"}`; $("st1").textContent = "";
   try{
-    const r = await sample.json(ID_PROMPT(), {images: anlat() ? [] : await getImgs(), modelTier: tier()});
+    const r = await aiJson(ID_PROMPT(), {images: anlat() ? [] : await getImgs(), modelTier: tier()});
     foods = (Array.isArray(r && r.items) ? r.items : []).map(x => ({n: String(x.n || "Yemek").slice(0, 60), foto: Array.isArray(x.foto) ? x.foto.filter(n => +n > 0).map(Number) : [], miktar: String(x.miktar || "").slice(0, 60), yag: !!x.yag, tepsi: !!x.tepsi, es: Number.isInteger(x.es) ? x.es : null, soru: String(x.soru || "").slice(0, 160), pis: PIS.includes(x.pis) ? x.pis : "", pisG: PIS.includes(x.pis), oil: "", oilT: "", kisi: "", pay: "", ek: ""}));
     const all = foods; qs = (Array.isArray(r && r.sorular) ? r.sorular : []).slice(0, 5).map(q => ({f: Number.isInteger(q.y) && q.y >= 0 ? all[q.y] || null : null, s: String(q.s || "").slice(0, 160), c: (Array.isArray(q.c) ? q.c : []).map(c => String(c).slice(0, 30)).filter(Boolean).slice(0, 5), a: ""})).filter(q => q.s); qOpen = qW = -1; qExtra = "";
     suMl = Math.max(0, Math.round(+(r && r.su_ml) || 0));
@@ -418,7 +522,7 @@ $("calcBtn").onclick = async () => {
   if(!foods.length || !sample) return;
   const b = $("calcBtn"); b.disabled = true; b.innerHTML = '<span class="spin"></span> Hesaplanıyor…'; $("st2").textContent = "";
   try{
-    const r = await sample.json(CALC_PROMPT(), {images: anlat() ? [] : await getImgs(), modelTier: tier()});
+    const r = await aiJson(CALC_PROMPT(), {images: anlat() ? [] : await getImgs(), modelTier: tier()});
     items = (Array.isArray(r && r.items) ? r.items : []).map(toItem);
     $("calcNote").hidden = !(r && r.not); $("calcNote").textContent = (r && r.not) || "";
     if(!items.length) $("st2").textContent = "Hesaplanamadı, tekrar dene.";
@@ -451,7 +555,7 @@ function draw(){
 }
 function upd(){
   const k = items.reduce((a, x) => a + (+x.k || 0), 0), p = items.reduce((a, x) => a + (+x.p || 0), 0);
-  $("tot").innerHTML = `${k.toLocaleString("tr-TR")} kcal <span>· ${p} g protein${suMl ? ` · ${suMl} ml su` : ""}</span>`;
+  $("tot").innerHTML = `${k.toLocaleString(LOC())} kcal <span>· ${p} g protein${suMl ? ` · ${suMl} ml su` : ""}</span>`;
   const c = code(); $("code").value = c; $("goBtn").href = SPOR_URL + "/#ymk=" + c; $("goBtn").classList.toggle("off", !items.length);
 }
 $("items").oninput = e => { const t = e.target; if(t.dataset.dtxt != null){ items[+t.dataset.dtxt].d = t.value; return; } if(t.dataset.i == null) return;
@@ -463,13 +567,13 @@ $("items").onclick = async e => { const b = e.target.closest("button"); if(!b) r
   if(b.dataset.det != null){ const x = items[+b.dataset.det]; x.open = !x.open; draw(); if(x.open) $("items").querySelector(`[data-dtxt="${b.dataset.det}"]`).focus(); return; }
   if(b.dataset.recalc != null){ const i = +b.dataset.recalc, x = items[i], d = (x.d || "").trim(); if(!d || x.busy || !sample) return;
     x.busy = true; draw();
-    try{ const r = await sample.json(ITEM_PROMPT(x, d), {images: anlat() ? [] : await getImgs(), modelTier: tier()}); if(r && r.n != null) items[i] = Object.assign(toItem(r), {d, info: true}); }
+    try{ const r = await aiJson(ITEM_PROMPT(x, d), {images: anlat() ? [] : await getImgs(), modelTier: tier()}); if(r && r.n != null) items[i] = Object.assign(toItem(r), {d, info: true}); }
     catch(err){ $("calcNote").hidden = false; $("calcNote").textContent = errTxt(err); }
     if(items[i]) items[i].busy = false; draw(); } };
 
 // Sonuçta mini sohbet: kullanıcı düzeltmeyi yazar, Claude eksik bilgiyi sorar ya da tüm listeyi yeniden hesaplar
 let rMsgs = [], rBusy = false; // {u: true|false, t: metin, q: {s, c} (Claude sorusu)}
-const sumTxt = () => { const k = items.reduce((a, x) => a + (+x.k || 0), 0), p = items.reduce((a, x) => a + (+x.p || 0), 0); return `${k.toLocaleString("tr-TR")} kcal · ${p} g protein`; };
+const sumTxt = () => { const k = items.reduce((a, x) => a + (+x.k || 0), 0), p = items.reduce((a, x) => a + (+x.p || 0), 0); return `${k.toLocaleString(LOC())} kcal · ${p} g protein`; };
 const CHAT_PROMPT = m => `Sen bir diyetisyen asistanısın. Kullanıcıyla kısa sohbet ederek ${anlat() ? "anlattığı" : "fotoğraftaki"} yemeğin kalori hesabını düzeltiyorsun.
 ${photoLine()}${userNote() ? `\nKullanıcının genel notu: "${userNote()}"` : ""}
 ${YER_RULE()}
@@ -502,7 +606,7 @@ async function rSend(m){
   rMsgs.push({u: true, t: m.slice(0, 400)}); rBusy = true; $("rTxt").value = ""; drawChat();
   $("rIn").scrollIntoView({block: "nearest", behavior: "smooth"});
   try{
-    const r = await sample.json(prompt, {images: anlat() ? [] : await getImgs(), modelTier: tier()});
+    const r = await aiJson(prompt, {images: anlat() ? [] : await getImgs(), modelTier: tier()});
     const q = r && r.soru && r.soru.s ? {s: String(r.soru.s).slice(0, 200), c: (Array.isArray(r.soru.c) ? r.soru.c : []).map(c => String(c).slice(0, 30)).filter(Boolean).slice(0, 4)} : null;
     const msg = {u: false, t: String((r && r.cevap) || (q ? "" : "Tamam.")).slice(0, 500), q};
     if(!q && Array.isArray(r && r.items) && r.items.length){ items = r.items.map(toItem); draw(); const after = sumTxt(); if(after !== before) msg.d = `${before} → ${after}`; }
@@ -540,7 +644,7 @@ $("dBtn").onclick = async () => {
   if(!dFiles.length || !sample) return;
   const b = $("dBtn"); b.disabled = true; b.innerHTML = '<span class="spin"></span> Claude bakıyor…'; $("dSt").textContent = "";
   try{
-    const r = await sample.json(D_PROMPT(), {images: await Promise.all(dFiles.map(shrink)), modelTier: tier()});
+    const r = await aiJson(D_PROMPT(), {images: await Promise.all(dFiles.map(shrink)), modelTier: tier()});
     const L = (Array.isArray(r && r.items) ? r.items : []).map(x => ({n: String(x.n || ""), karar: ["ye", "az", "yeme"].includes(x.karar) ? x.karar : "az", porsiyon: String(x.porsiyon || ""), k: Math.max(0, Math.round(+x.k || 0)), p: Math.max(0, Math.round(+x.p || 0)), neden: String(x.neden || "")}));
     if(!L.length){ $("dSt").textContent = "Fotoğrafta yemek seçeneği bulunamadı."; }
     else {
@@ -549,7 +653,7 @@ $("dBtn").onclick = async () => {
       $("dSum").textContent = (r && r.ozet) || "";
       $("dList").innerHTML = L.map(x => `<div class="dvi ${x.karar}"><div class="hd"><b>${esc(x.n)}</b><span class="tag ${x.karar}">${TG[x.karar]}</span></div>${x.neden ? `<p>${esc(x.neden)}</p>` : ""}${x.karar !== "yeme" ? `<small>${esc(x.porsiyon)}${x.k ? ` · ~${x.k} kcal · ${x.p} g protein` : ""}</small>` : ""}</div>`).join("");
       const S = L.filter(x => x.karar !== "yeme"), k = S.reduce((a, x) => a + x.k, 0), p = S.reduce((a, x) => a + x.p, 0);
-      $("dTot").innerHTML = `<div>Önerilen tabak</div><div>~${k.toLocaleString("tr-TR")} kcal <span>· ${p} g protein</span></div>`;
+      $("dTot").innerHTML = `<div>Önerilen tabak</div><div>~${k.toLocaleString(LOC())} kcal <span>· ${p} g protein</span></div>`;
       dDone = true; go("dres");
     }
   }catch(e){ $("dSt").textContent = errTxt(e); }
@@ -569,6 +673,8 @@ function fromHash(first){ let h = ""; try{ h = decodeURIComponent(location.hash 
   if(first){ let v = "p1"; try{ v = localStorage.getItem("fk-view") || "p1"; }catch(e){} go(v === "dan" ? "dan" : "p1"); } }
 { let g0 = ""; try{ g0 = localStorage.getItem("fk-goal") || ""; }catch(e){} setGoal(g0); }
 fromHash(true);
+I18N.apply();
+window.addEventListener("hashchange", () => { const h = (location.hash || "").toLowerCase(); if(/(^|[-#])en($|-)/.test(h) && LANG !== "en") setLang("en"); else if(/(^|[-#])tr($|-)/.test(h) && LANG !== "tr") setLang("tr"); });
 window.addEventListener("hashchange", () => fromHash(false));
 
 (async () => {
