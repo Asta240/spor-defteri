@@ -14,11 +14,12 @@ Yasin'in kişisel kalori/su/antrenman takip sitesi: **https://spor-defteri-v1.ve
 - Yasin her işe **yeni sohbet** açar; başlangıç metni "Sohbet Başlatıcı" sayfasından gelir (https://claude.ai/artifact/496TrRXXLFD4CyT7qdwRwh, kenar çubuğunda sabitli). Bu notu + aşağıdaki "Son durum"u okuyup başla. `index.html` çok büyük: tamamını okuma, `grep -n` ile gereken yeri bul.
 - Yasin **"bitti"** deyince: "Son durum"u güncelle (kalıcı bilgiyi "Yapı" ya da ilgili bölüme taşı; yarım kalan/sıradaki işler en fazla 5 kısa madde; eskiyen maddeleri sil, notu şişirme), aşağıdaki "Sohbet no"yu 1 artır, commit et ve main'e push et. Cevap tek satır: "Kaydedildi, yeni sohbete geçebilirsin. Yeni sohbetin adı: Spor Defteri - <yeni no>"
 - Sohbet adları "Spor Defteri - <no>" (Yasin elle koyar; en büyük no = en yeni). Bu sohbetin numarasını sorarsa "Sohbet no"yu söyle.
-- **Sohbet no: 2**
+- **Sohbet no: 3**
 
 ## Son durum
-- 6 Ara: ferah arka plan eklendi (tema renklerinden bulanık lekeler + soluk spor çizimleri, Sınav Asistanı sohbetinden).
-- Ana sayfa güzelleştirme önerileri hâlâ bekliyor (Yasin seçmedi): butonların altındaki boşluk, boş halkalarda "+ Ekle"/nötr renk, Seriler görünümü, tarih seçici + Gün/Hafta aynı satır, ana sayfada tek vurgu rengi.
+- 13 Ara: TR/EN dil seçeneği (site + Fotoğraftan Kalori), sol kenardan kaydırınca menü, telefonda tarih çubuğu tam genişlik (ayrıntı Yapı'da).
+- Bekleyen soru: antrenman sırasında sıradaki set / dinlenme süresi bildirimi (iPhone Canlı Etkinlik web'de yok; sadece site açıkken bildirim). Yasin cevap vermedi, ekleme.
+- Ana sayfa güzelleştirme önerileri hâlâ bekliyor (Yasin seçmedi): butonların altındaki boşluk, boş halkalarda "+ Ekle"/nötr renk, Seriler görünümü, ana sayfada tek vurgu rengi.
 
 ## Yapı
 - `index.html` tek dosya. Sol üstte ☰ menü (`#drawer`, `openDrawer/closeDrawer`), sayfalar `VIEWS` + `setTab(key)`: ozet (Günün özeti, ana sayfa: halkalar + sıradaki antrenman `renderHomeWo()` + Hedefler), yemek, su, hareket (bu dördü tarihli, ortak `#datebar`, hepsini `renderDay()` çizer), cards (`renderCards`, antrenman modu `renderSession`), lib (`renderLib`, detay `showEx`), prog (`renderProg`, `drawLift`).
