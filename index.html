@@ -1027,6 +1027,22 @@
   .tkring>b{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;font-weight:800} .tkring>b small{font-size:10px;font-weight:700;color:var(--muted)}
   .tkring>b{display:flex;align-items:center;justify-content:center;gap:1px}
   .tkht{flex:1;min-width:0} .tkht h2{margin:0} .tkht small{font-size:13px;color:var(--muted)} .tkht small b{color:var(--ink)}
+  #ozTrack .tkhead{cursor:pointer;margin-bottom:0}
+  .tkchev{display:inline-block;color:var(--muted);font-weight:400;transition:transform .25s;margin-left:2px}
+  #ozTrack.tkopen .tkchev{transform:rotate(90deg)}
+  .tkbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+  #ozTrack.tkopen .tkbody{grid-template-rows:1fr}
+  .tkin{overflow:hidden;min-height:0}
+  .tktabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 10px;scrollbar-width:none}
+  .tktabs button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--card-2);font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;position:relative;transition:background .2s,color .2s}
+  .tktabs button svg{width:15px;height:15px}
+  .tktabs button.on{background:var(--accent);color:#1a1205}
+  .tknow{width:6px;height:6px;border-radius:50%;background:var(--good,#51cf66);display:inline-block}
+  .tktabs button.on .tknow{background:#1a1205}
+  .tkgrid.one{grid-template-columns:1fr}
+  .tkgrid.slr{animation:tkslr .28s ease} .tkgrid.sll{animation:tksll .28s ease}
+  @keyframes tkslr{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+  @keyframes tksll{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
   .tkgrid{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
   .tkp{--tc:#fbbf24;background:var(--card-2);border-radius:18px;padding:12px;border:1px solid transparent;transition:border-color .2s}
   .tkp.tk-g{--tc:#38bdf8} .tkp.tk-a{--tc:#a78bfa} .tkp.tk-sp{--tc:#f472b6}
@@ -3722,11 +3738,29 @@ function renderTrack(){
     return `<div class="tkp tk-${key} ${n === L.length ? "full" : ""}"><div class="tkph"><span class="tkpi">${I(ic)}</span><b>${title}</b><span class="tkpn">${n}/${L.length}</span></div>
       <div class="tkpbar"><i style="width:${n / L.length * 100}%"></i></div><div class="tkl">${L.map(x => item(x, map[x.id], attr, stf(x.id), subf(x))).join("")}</div></div>`; };
   const hsub = x => habW(x) ? `Bu hafta ${habWeekN(x.id, monOf(cur))}/${x.f}` : habHint(x) ? habHint(x).split(":")[0].split(";")[0] : "";
+  const tabs = HSEG.filter(([k]) => H.some(x => habSeg(x) === k)).concat(S.length ? [["sp", "Takviyeler", "pill"]] : []);
+  if(!tabs.some(t => t[0] === trkSeg)) trkSeg = (tabs.find(t => t[0] === nowSeg) || tabs[0])[0];
   const R = 26, C = 2 * Math.PI * R;
   $("ozTrack").innerHTML = `<div class="tkhead"><div class="tkring"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="tkg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><circle cx="32" cy="32" r="${R}" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="url(#tkg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - pct)).toFixed(1)}" transform="rotate(-90 32 32)"/></svg><b>${Math.round(pct * 100)}<small>%</small></b></div>
-    <div class="tkht"><h2>Bugünkü takip</h2><small>${done === all ? "Hepsi tamam, harika gün!" : `${all - done} kaldı${nxt ? ` · sıradaki: <b>${esc(nxt.name)}</b>` : ""}`}</small></div><button class="ghost small-btn" data-go="hab">Düzenle</button></div>
-    <div class="tkgrid">${HSEG.map(([k, t, ic]) => panel(k, t, ic, H.filter(x => habSeg(x) === k), hb, "data-hb", habStreak, hsub)).join("")}${panel("sp", "Takviyeler", "pill", S, sp, "data-sp", suppStreak, x => esc(x.dose || ""))}</div>`;
+    <div class="tkht"><h2>Bugünkü takip <span class="tkchev">›</span></h2><small>${done === all ? "Hepsi tamam, harika gün!" : `${all - done} kaldı${nxt ? ` · sıradaki: <b>${esc(nxt.name)}</b>` : ""}`}</small></div><button class="ghost small-btn" data-go="hab">Düzenle</button></div>
+    <div class="tkbody"><div class="tkin"><div class="tktabs">${tabs.map(([k, t, ic]) => `<button type="button" class="${k === trkSeg ? "on" : ""}" data-tkseg="${k}">${I(ic)}${t}${k === nowSeg ? `<i class="tknow"></i>` : ""}</button>`).join("")}</div>
+    <div class="tkgrid one ${trkAnim}">${trkSeg === "sp" ? panel("sp", "Takviyeler", "pill", S, sp, "data-sp", suppStreak, x => esc(x.dose || "")) : panel(trkSeg, ...HSEG.find(h => h[0] === trkSeg).slice(1), H.filter(x => habSeg(x) === trkSeg), hb, "data-hb", habStreak, hsub)}</div></div></div>`;
+  trkAnim = ""; $("ozTrack").classList.toggle("tkopen", trkOpen);
 }
+// Bugünkü takip: başlığa basınca açılır/kapanır; açılınca şu anki saatin bölümü (Sabah/Gün içi/Akşam), sekmelerle geçiş
+let trkOpen = false, trkSeg = null, trkAnim = "";
+try{ trkOpen = localStorage.getItem("sd-trk") === "1"; }catch(e){}
+$("ozTrack").addEventListener("click", e => {
+  const tb = e.target.closest("[data-tkseg]");
+  if(tb){ const L = [...$("ozTrack").querySelectorAll("[data-tkseg]")].map(b => b.dataset.tkseg), k = tb.dataset.tkseg; if(k === trkSeg) return;
+    trkAnim = L.indexOf(k) > L.indexOf(trkSeg) ? "slr" : "sll"; trkSeg = k; renderTrack(); return; }
+  if(e.target.closest("button,a,input")) return;
+  if(!e.target.closest(".tkhead")) return;
+  const open = !trkOpen; try{ localStorage.setItem("sd-trk", open ? "1" : "0"); }catch(err){}
+  if(!open){ trkOpen = false; $("ozTrack").classList.remove("tkopen"); return; }
+  trkSeg = null; trkOpen = false; renderTrack(); trkOpen = true; // şu anki saatin bölümüyle aç
+  requestAnimationFrame(() => requestAnimationFrame(() => $("ozTrack").classList.add("tkopen")));
+});
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-hb],[data-hbrm],[data-hbadd],[data-hbmv],[data-hbup],[data-hbdn]"); if(!b) return;
   if(b.dataset.hbmv){ const x = (root.habits || []).find(y => y.id === b.dataset.hbmv); if(x){ const from = habSeg(x); x.t = b.dataset.seg; if(from !== x.t){ EDIT["hg-" + x.t] = true; if(!EDSNAP["hg-" + x.t]) EDSNAP["hg-" + x.t] = EDSNAP["hg-" + from]; } save(); renderHab(); renderTrack(); } return; }
