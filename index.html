@@ -3970,8 +3970,8 @@ renderFoods();
 
 // Fotoğraftan kalori kodu: YMK1.<base64url JSON [[ad,kcal,protein],...]>
 function decodeYmk(c){
-  c = String(c || "").trim().replace(/^#?ymk=/, "");
-  if(!c.startsWith("YMK1.")) throw "Kod YMK1. ile başlamalı.";
+  c = String(c || "").trim(); try{ c = decodeURIComponent(c); }catch(e){}
+  const mm = c.match(/YMK1\.[A-Za-z0-9_-]+/); if(!mm) throw "Kod YMK1. ile başlamalı."; c = mm[0]; // linkin sonundaki &d=… ya da fazlalıklar atılır
   const b = c.slice(5).replace(/-/g, "+").replace(/_/g, "/");
   const bytes = Uint8Array.from(atob(b + "===".slice((b.length + 3) % 4)), ch => ch.charCodeAt(0));
   const a = JSON.parse(new TextDecoder().decode(bytes));
@@ -3995,7 +3995,8 @@ $("ymkForm").onsubmit = e => { e.preventDefault(); try{ importYmk($("ymkIn").val
 for(const id of ["camLink", "txtLink"]) $(id).addEventListener("click", () => { fkLinks(); lsSet("sd-ymk-day", JSON.stringify({ds: cur, m: meal, at: Date.now()})); });
 function applyPendingYmk(){ let c = lsGet("sd-pending-ymk"); if(!c || !root) return; lsDel("sd-pending-ymk");
   let T = null; try{ T = JSON.parse(lsGet("sd-ymk-day")); }catch(e){} lsDel("sd-ymk-day");
-  const dm = c.match(/&d=(\d{4}-\d\d-\d\d)/); c = c.split("&")[0]; // fotoğraf sayfasında seçilen gün
+  try{ c = decodeURIComponent(c); }catch(e){}
+  const dm = c.match(/[&?]d=(\d{4}-\d\d-\d\d)/); // fotoğraf sayfasında seçilen gün
   if(dm){ T = {ds: dm[1], m: T && T.ds === dm[1] ? T.m : null, at: Date.now()}; }
   const ok = T && T.ds && T.ds <= today() && Date.now() - (+T.at || 0) < 12 * 36e5;
   try{ if(ok){ meal = T.m || mealNow(); importYmk(c, T.ds); } else importYmk(c); }catch(err){ toast(typeof err === "string" ? err : "Fotoğraf kodu okunamadı."); } }
