@@ -3990,7 +3990,12 @@ function importYmk(c, ds){
   toast(`${items.length} yemek eklendi (${cur === today() ? "bugün" : dayName(cur, {day:"numeric", month:"long"})}) · ${fmt(items.reduce((a, x) => a + x.k, 0))} kcal${suMl ? ` · ${suMl} ml su` : ""}`);
 }
 $("ymkForm").onsubmit = e => { e.preventDefault(); try{ importYmk($("ymkIn").value, cur); $("ymkIn").value = ""; }catch(err){ toast(typeof err === "string" ? err : "Kod okunamadı."); } };
-function applyPendingYmk(){ const c = lsGet("sd-pending-ymk"); if(!c || !root) return; lsDel("sd-pending-ymk"); try{ importYmk(c); }catch(err){ toast(typeof err === "string" ? err : "Fotoğraf kodu okunamadı."); } }
+// Yapay zekâ sayfasına giderken seçili gün + öğün saklanır; dönen kod o güne eklenir (12 saat geçerli)
+for(const id of ["camLink", "txtLink"]) $(id).addEventListener("click", () => lsSet("sd-ymk-day", JSON.stringify({ds: cur, m: meal, at: Date.now()})));
+function applyPendingYmk(){ const c = lsGet("sd-pending-ymk"); if(!c || !root) return; lsDel("sd-pending-ymk");
+  let T = null; try{ T = JSON.parse(lsGet("sd-ymk-day")); }catch(e){} lsDel("sd-ymk-day");
+  const ok = T && T.ds && T.ds <= today() && Date.now() - (+T.at || 0) < 12 * 36e5;
+  try{ if(ok){ if(T.m) meal = T.m; importYmk(c, T.ds); } else importYmk(c); }catch(err){ toast(typeof err === "string" ? err : "Fotoğraf kodu okunamadı."); } }
 
 // Veri aktarma linki: #veri=VRI1.<base64url JSON {days:{tarih:{f,w,wo,ca,st,bu,kg}}}>
 // Var olan kayıt silinmez: aynı yemek (ad + kcal) tekrar eklenmez, boş alanlar doldurulur.
