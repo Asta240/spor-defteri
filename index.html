@@ -2672,7 +2672,11 @@ function fillDWrap(){
 function fillDProf(){ fillDWrap(); const n = label() || "Hesap"; $("dName").textContent = n; $("dAv").textContent = (n.trim()[0] || "?").toLocaleUpperCase("tr");
   const P = root && root.profile || {}; $("dSub").textContent = P.h ? `${P.h} cm · ${String(Math.round((weightOn(today()) || +P.w || 0) * 10) / 10).replace(".", DEC())} kg` : "Vücut bilgilerini gir"; }
 function openDrawer(){ fillDProf();
-  document.body.classList.add("drawer-open"); $("drawer").setAttribute("aria-hidden", "false"); $("drawerClose").focus(); }
+  const dr = $("drawer"), y = dScroll; document.body.classList.add("drawer-open"); dr.setAttribute("aria-hidden", "false"); $("drawerClose").focus({preventScroll: true});
+  dr.scrollTop = y; requestAnimationFrame(() => { dr.scrollTop = y; }); }
+// Menü kaldığı yerden açılsın (kaydırma konumu saklanır)
+let dScroll = 0; try{ dScroll = +localStorage.getItem("sd-dscroll") || 0; }catch(e){}
+$("drawer").addEventListener("scroll", () => { if(!document.body.classList.contains("drawer-open")) return; dScroll = $("drawer").scrollTop; try{ localStorage.setItem("sd-dscroll", dScroll); }catch(e){} }, {passive: true});
 function closeDrawer(){ document.body.classList.remove("drawer-open"); $("drawer").setAttribute("aria-hidden", "true"); }
 $("menuBtn").onclick = openDrawer;
 $("drawerClose").onclick = closeDrawer;
